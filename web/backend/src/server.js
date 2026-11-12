@@ -10,6 +10,7 @@ const connectDB = require('./config/db');
 const { SyncIPOs } = require('./services/iposervices');
 const { discoverCompanyLogo } = require('./services/logoService');
 const { sendBroadcast, sendToTokens } = require('./services/notificationService');
+const { getAllotmentCapabilities, checkBulkAllotment } = require('./services/allotmentService');
 
 const app = express();
 
@@ -103,29 +104,60 @@ app.get(['/api/company-logo', '/api/v1/company-logo'], async (req, res) => {
   }
 });
 
-// Allotment checking is intentionally disabled until an official data
-// provider agreement and API credentials are available. Keep this contract
-// stable so mobile/web clients can ship the PAN-management UI without ever
-// fabricating a financial result or using an unapproved external source.
-const ALLOTMENT_UNAVAILABLE_MESSAGE =
-  'Automatic allotment checks are awaiting official data API approval.';
-
+// Live Allotment Capabilities & Checking
 app.get(['/api/allotment/capabilities', '/api/v1/allotment/capabilities'], (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.json({
-    available: false,
-    mode: 'disabled',
-    message: ALLOTMENT_UNAVAILABLE_MESSAGE
-  });
+  const caps = getAllotmentCapabilities();
+  return res.json(caps);
 });
 
-app.post(['/api/allotment/check', '/api/v1/allotment/check'], (req, res) => {
+app.post(['/api/allotment/check', '/api/v1/allotment/check'], async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  return res.status(503).json({
-    success: false,
-    code: 'ALLOTMENT_PROVIDER_NOT_CONFIGURED',
-    message: ALLOTMENT_UNAVAILABLE_MESSAGE
-  });
+  try {
+    const { symbol, companyName, ipoId, accounts } = req.body || {};
+
+    let targetSymbol = symbol;
+    if (!targetSymbol && ipoId) {
+      const cached = memoryCache.detailsMap.get(String(ipoId).toLowerCase());
+      if (cached && cached.data) {
+        targetSymbol = cached.data.Symbol || cached.data.symbol;
+      }
+    }
+
+    if (!targetSymbol && !companyName) {
+      return res.status(400).json({
+        success: false,
+        message: 'IPO symbol or company name is required.'
+      });
+    }
+
+    const rawAccounts = Array.isArray(accounts) ? accounts : [];
+    if (rawAccounts.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'At least one account with PAN is required.'
+      });
+    }
+
+    const results = await checkBulkAllotment({
+      symbol: targetSymbol,
+      companyName,
+      accounts: rawAccounts
+    });
+
+    return res.json({
+      success: true,
+      ipoId,
+      symbol: targetSymbol,
+      results
+    });
+  } catch (err) {
+    console.error('[Allotment API] Error:', err.message);
+    return res.status(500).json({
+      success: false,
+      message: err.message || 'Allotment check service encountered an error.'
+    });
+  }
 });
 
 // Single IPO Details - Sub-Millisecond In-Memory Cache
