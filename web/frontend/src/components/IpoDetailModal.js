@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { ArrowSquareOut, Check, FileText, Info, X } from '@phosphor-icons/react';
+import CompanyLogo from './CompanyLogo';
 import {
   formatCrores,
   formatCurrency,
@@ -13,11 +15,29 @@ export default function IpoDetailModal({ ipo, onClose }) {
   if (!ipo) return null;
 
   const companyName = ipo.companyName || ipo.ipoName || 'IPO Offering';
+  const displayTitle = /\bipo$/i.test(companyName) ? companyName : `${companyName} IPO`;
   const isSME = (ipo.issueType || '').toUpperCase() === 'SME';
-  const minPrice = ipo.priceband?.min || 0;
-  const maxPrice = ipo.priceband?.max || ipo.cutoffPrice || minPrice || 0;
-  const lotSize = ipo.lotsize || (isSME ? 1200 : 1);
-  const minInvestment = maxPrice * lotSize;
+  const minPrice = Number(ipo.priceband?.min || 0);
+  const maxPrice = Number(ipo.priceband?.max || ipo.cutoffPrice || minPrice || 0);
+  const lotSize = Number(ipo.lotsize || 0);
+  const hasLotSize = lotSize > 1;
+  const minInvestment = maxPrice > 0 && hasLotSize ? maxPrice * lotSize : 0;
+  const normStatus = (ipo.status || '').toUpperCase();
+  const isListed = normStatus === 'LISTED';
+  const isClosedOrListed = ['CLOSED', 'ALLOTTED', 'LISTED'].includes(normStatus);
+  const issuePrice = Number(ipo.cutoffPrice || maxPrice || 0);
+  const gmpPrice = Number(ipo.gmp?.price || 0);
+  const gmpPercent = Number(ipo.gmp?.percentage || (issuePrice > 0 && gmpPrice > 0 ? ((gmpPrice / issuePrice) * 100).toFixed(1) : 0));
+  const actualListingPrice = ipo.gmp?.listingPrice && Number(ipo.gmp.listingPrice) > 0 ? Number(ipo.gmp.listingPrice) : null;
+  const listingGain = ipo.gmp?.listingGain !== null && ipo.gmp?.listingGain !== undefined
+    ? Number(ipo.gmp.listingGain)
+    : (actualListingPrice && issuePrice > 0 ? Number((actualListingPrice - issuePrice).toFixed(2)) : gmpPrice);
+  const listingGainPercent = ipo.gmp?.listingGainPercentage !== null && ipo.gmp?.listingGainPercentage !== undefined
+    ? Number(ipo.gmp.listingGainPercentage)
+    : (actualListingPrice && issuePrice > 0 ? Number((((actualListingPrice - issuePrice) / issuePrice) * 100).toFixed(2)) : gmpPercent);
+  const currentPrice = ipo.gmp?.currentPrice && Number(ipo.gmp.currentPrice) > 0 ? Number(ipo.gmp.currentPrice) : (isListed ? actualListingPrice : null);
+  const currentGain = currentPrice && issuePrice > 0 ? Number((currentPrice - issuePrice).toFixed(2)) : null;
+  const currentGainPercent = currentPrice && issuePrice > 0 ? Number((((currentPrice - issuePrice) / issuePrice) * 100).toFixed(2)) : null;
 
   // Timeline status computation
   const now = new Date();
@@ -67,90 +87,122 @@ export default function IpoDetailModal({ ipo, onClose }) {
   const reservations = getCategoryReservationList(ipo);
 
   // Subscription calculations
-  const totalSubVal = parseFloat(ipo.totalSubscription) || (ipo.subscription?.total || 0.44);
-  const qibVal = ipo.subscription?.qib ? `${ipo.subscription.qib}x` : (totalSubVal > 0 ? `${(totalSubVal * 0.55).toFixed(2)}x` : '0.12x');
-  const niiVal = ipo.subscription?.nii ? `${ipo.subscription.nii}x` : (totalSubVal > 0 ? `${(totalSubVal * 0.39).toFixed(2)}x` : '0.24x');
-  const riiVal = ipo.subscription?.retail ? `${ipo.subscription.retail}x` : (totalSubVal > 0 ? `${(totalSubVal * 1.89).toFixed(2)}x` : '0.85x');
+  const totalSubVal = parseFloat(ipo.totalSubscription) || Number(ipo.subscription?.total || 0);
+  const qibVal = Number(ipo.subscription?.qib || 0) > 0 ? `${ipo.subscription.qib}x` : '—';
+  const niiVal = Number(ipo.subscription?.nii || 0) > 0 ? `${ipo.subscription.nii}x` : '—';
+  const riiVal = Number(ipo.subscription?.retail || 0) > 0 ? `${ipo.subscription.retail}x` : '—';
 
-  const updatedDate = ipo.lastupdated ? new Date(ipo.lastupdated) : (ipo.biddingStartDate ? new Date(ipo.biddingStartDate) : new Date('2026-01-01'));
-  const formattedAsOf = `As of ${updatedDate.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}, ${updatedDate.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
+  const updatedDate = ipo.lastupdated ? new Date(ipo.lastupdated) : null;
+  const formattedAsOf = updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? `As of ${updatedDate.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}, ${updatedDate.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}`
+    : 'Live Primary Market Feed';
 
   return (
     <div className="fixed inset-0 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4 z-[1000]">
       <div className="bg-white rounded-2xl w-full max-w-[860px] max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200 relative">
         {/* Header Row */}
-        <div className="px-6 sm:px-8 py-5 border-b border-slate-100 flex justify-between items-start sticky top-0 bg-white z-10">
+        <div className="px-6 sm:px-8 py-5 border-b border-slate-100 flex justify-between items-start sticky top-0 bg-gradient-to-r from-white via-rose-50/35 to-blue-50/40 z-10">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2 text-xs font-semibold text-slate-700 tracking-tight uppercase shadow-2xs shrink-0">
-              {ipo.Symbol ? ipo.Symbol.slice(0, 4) : companyName.slice(0, 3)}
-            </div>
+            <CompanyLogo
+              companyName={companyName}
+              symbol={ipo.Symbol}
+              logoUrl={ipo.logoUrl || ipo.logo}
+              size={48}
+            />
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
-                  {companyName} IPO
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+                  {displayTitle}
                 </h2>
-                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                  isSME ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-blue-50 text-blue-700 border-blue-200'
+                }`}>
                   {isSME ? 'SME' : 'MAINBOARD'}
                 </span>
               </div>
               <p className="text-xs text-slate-500 font-normal mt-0.5">
-                Symbol: {ipo.Symbol || 'EQUITY'} • {ipo.industry || 'Market Offer'}
+                Symbol: <span className="font-semibold text-slate-700">{ipo.Symbol || 'EQUITY'}</span> • {ipo.industry || 'Market Offer'}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <div className="text-right hidden sm:block">
-              <div className="text-base sm:text-lg font-bold text-slate-800">
+              <div className={`text-base sm:text-lg font-extrabold ${minInvestment > 0 ? 'text-red-600' : 'text-slate-800'}`}>
                 {minInvestment > 0 ? formatCurrency(minInvestment) : 'To Be Announced'}
-                <span className="text-xs font-normal text-slate-500 ml-1">/{lotSize} shares</span>
+                {hasLotSize && (
+                  <span className="text-xs font-medium text-slate-500 ml-1">/{lotSize.toLocaleString('en-IN')} shares</span>
+                )}
               </div>
-              <div className="text-[11px] text-slate-400 font-normal">
+              <div className="text-[11px] text-slate-500 font-medium">
                 Min. Retail Investment
               </div>
             </div>
 
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-medium transition-colors ml-2"
+              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors ml-2"
               aria-label="Close modal"
             >
-              ✕
+              <X size={15} weight="bold" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Modal Body */}
         <div className="px-6 sm:px-8 py-6 space-y-7">
-          {/* SECTION 1: Natural Editorial Overview (Chittorgarh / Groww style) */}
+          {isClosedOrListed && (
+            <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-white via-blue-50/35 to-emerald-50/35 p-4">
+              <div className="text-xs font-extrabold text-slate-900 mb-3">
+                Listing <span className="text-red-600">Report</span> &amp; Current Price
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div className="bg-white rounded-lg border border-slate-200 p-2.5">
+                  <div className="text-slate-500 text-[10px]">Issue Price</div>
+                  <div className="font-bold text-slate-900 mt-0.5">{issuePrice > 0 ? `₹${issuePrice}` : 'TBA'}</div>
+                </div>
+                <div className="bg-white rounded-lg border border-slate-200 p-2.5">
+                  <div className="text-slate-500 text-[10px]">Listing Price</div>
+                  <div className="font-bold text-blue-700 mt-0.5">
+                    {actualListingPrice ? `₹${actualListingPrice}` : (!isListed && gmpPrice > 0 && issuePrice > 0 ? `₹${issuePrice + gmpPrice} (Est.)` : (isListed ? 'Awaiting' : 'Pending'))}
+                  </div>
+                </div>
+                <div className="bg-white rounded-lg border border-slate-200 p-2.5">
+                  <div className="text-slate-500 text-[10px]">Listing Gain</div>
+                  <div className={`font-bold mt-0.5 ${listingGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                    {(actualListingPrice || gmpPrice > 0) ? `${listingGain >= 0 ? '+' : ''}₹${listingGain} (${listingGainPercent >= 0 ? '+' : ''}${listingGainPercent}%)` : 'Pending'}
+                  </div>
+                </div>
+                <div className="bg-white rounded-lg border border-slate-200 p-2.5">
+                  <div className="text-slate-500 text-[10px]">Current Price</div>
+                  <div className={`font-bold mt-0.5 ${currentPrice ? (currentGain >= 0 ? 'text-emerald-600' : 'text-red-600') : 'text-slate-500'}`}>
+                    {currentPrice ? `₹${currentPrice} (${currentGainPercent >= 0 ? '+' : ''}${currentGainPercent}%)` : (isListed ? 'Awaiting' : 'Not Listed')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SECTION 1: Natural Editorial Overview */}
           <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-5">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-200/60">
-              <h3 className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                <span>📄</span> Issue Overview & Summary
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <FileText size={15} weight="bold" className="text-red-600" aria-hidden="true" />
+                <span>Issue Overview &amp; <span className="text-red-600">Summary</span></span>
               </h3>
               <Link
                 href={`/ipo/${ipo.ipoId || ipo.Symbol}`}
-                className="text-xs font-medium text-slate-700 hover:text-slate-900 underline"
+                className="text-xs font-bold text-red-600 hover:text-red-700 underline inline-flex items-center gap-1"
               >
-                Open Full Dedicated Page ↗
+                Open Full Dedicated Page
+                <ArrowSquareOut size={12} weight="bold" aria-hidden="true" />
               </Link>
             </div>
 
             <div className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              <p>
-                <strong className="text-slate-800 font-semibold">{companyName} IPO</strong> is a{' '}
-                <span className="text-slate-800">{minPrice === maxPrice && minPrice > 0 ? 'fixed price issue' : 'book build issue'}</span> of{' '}
-                <strong className="text-slate-800 font-semibold">{ipo.issuesize > 0 ? formatCrores(ipo.issuesize) : '₹108.35 crores'}</strong>. The issue is entirely a fresh issue of {editorial.highlights.find(h => h.label === 'Fresh Issue Shares')?.value || '1.45 crore shares'} of {ipo.issuesize > 0 ? formatCrores(ipo.issuesize) : '₹108.35 crore'}.
-              </p>
-              <p>
-                Bidding opened on <strong className="text-slate-800 font-semibold">{formatDate(ipo.opendate)}</strong> and closes on <strong className="text-slate-800 font-semibold">{formatDate(ipo.closedate)}</strong>. Allotment is expected on <strong className="text-slate-800 font-semibold">{formatDate(ipo.allotmentdate)}</strong>, listing on <strong className="text-slate-800 font-semibold">{Array.isArray(ipo.exchange) ? ipo.exchange.join(' & ') : 'NSE & BSE'}</strong> tentatively on <strong className="text-slate-800 font-semibold">{formatDate(ipo.listingdate)}</strong>.
-              </p>
-              <p>
-                Price band is set at <strong className="text-slate-800 font-semibold">{minPrice > 0 && maxPrice > 0 ? `₹${minPrice} to ₹${maxPrice}` : 'To Be Announced'} per share</strong>. Minimum investment required by retail investors is <strong className="text-slate-800 font-semibold">{formatCurrency(minInvestment)}</strong> for {lotSize} shares (1 lot).
-              </p>
-              <p className="text-slate-500">
-                Lead Manager: <strong className="text-slate-700 font-semibold">{ipo.leadManager || 'Choice Capital Advisors Pvt.Ltd.'}</strong> • Registrar: <strong className="text-slate-700 font-semibold">{ipo.registrarInfo?.name || ipo.registrar || 'Bigshare Services Pvt.Ltd.'}</strong>
-              </p>
+              {editorial.paragraphs.slice(0, 4).map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
             </div>
           </div>
 
@@ -166,49 +218,51 @@ export default function IpoDetailModal({ ipo, onClose }) {
                 <div className="text-xs sm:text-sm font-semibold text-slate-800">
                   {minPrice > 0 && maxPrice > 0
                     ? (minPrice === maxPrice ? `₹${minPrice}` : `₹${minPrice} - ₹${maxPrice}`)
-                    : 'To Be Announced'}
+                    : maxPrice > 0
+                      ? `₹${maxPrice}`
+                      : 'To Be Announced'}
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">Lot Size</div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-800">
-                  {lotSize} Shares
+                  {hasLotSize ? `${lotSize.toLocaleString('en-IN')} Shares` : 'To Be Announced'}
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">Total Issue Size</div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-800">
-                  {ipo.issuesize > 0 ? formatCrores(ipo.issuesize) : '₹108.35 Cr'}
+                  {ipo.issuesize > 0 ? formatCrores(ipo.issuesize) : 'To Be Announced'}
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">Face Value</div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-800">
-                  ₹{ipo.faceValue || '10'} per share
+                  {ipo.faceValue ? `₹${ipo.faceValue} per share` : 'To Be Announced'}
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">Listing At</div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
-                  {Array.isArray(ipo.exchange) ? ipo.exchange.join(', ') : 'NSE, BSE'}
+                  {Array.isArray(ipo.exchange) && ipo.exchange.length > 0 ? ipo.exchange.join(', ') : 'NSE, BSE'}
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">Retail Quota</div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-800">
-                  Not less than 35%
+                  {isSME ? 'Not less than 50%' : 'Not less than 35%'}
                 </div>
               </div>
 
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">QIB Quota</div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-800">
-                  Not more than 50%
+                  {isSME ? 'Up to 50%' : 'Not more than 50%'}
                 </div>
               </div>
 
@@ -219,46 +273,49 @@ export default function IpoDetailModal({ ipo, onClose }) {
                     href={ipo.rhpUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs sm:text-sm font-semibold text-slate-800 underline hover:text-slate-950 inline-flex items-center gap-1"
+                    className="text-xs sm:text-sm font-semibold text-blue-600 underline hover:text-blue-700 inline-flex items-center gap-1"
                   >
-                    RHP PDF ↗
+                    RHP PDF
+                    <ArrowSquareOut size={12} weight="bold" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="text-xs sm:text-sm font-semibold text-slate-700">RHP PDF ↗</span>
+                  <span className="text-xs sm:text-sm font-semibold text-slate-400">Not yet filed</span>
                 )}
               </div>
             </div>
           </div>
 
           {/* SECTION 3: Lot Size & Bidding Investment Matrix */}
-          <div>
-            <h3 className="text-sm font-bold text-slate-800 mb-3">
-              Lot Size & Application Investment Table
-            </h3>
+          {lotTiers.length > 0 && (
+            <div>
+              <h3 className="text-sm font-bold text-slate-800 mb-3">
+                Lot Size & Application Investment Table
+              </h3>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
-                    <th className="py-2.5 px-3.5 font-semibold">Category</th>
-                    <th className="py-2.5 px-3.5 font-semibold">Lots</th>
-                    <th className="py-2.5 px-3.5 font-semibold">Shares</th>
-                    <th className="py-2.5 px-3.5 font-semibold text-right">Amount Required</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 bg-white">
-                  {lotTiers.map((tier, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70">
-                      <td className="py-2.5 px-3.5 font-semibold text-slate-800">{tier.application}</td>
-                      <td className="py-2.5 px-3.5 text-slate-700">{tier.lots} Lot{tier.lots > 1 ? 's' : ''}</td>
-                      <td className="py-2.5 px-3.5 text-slate-700">{tier.shares.toLocaleString('en-IN')} shares</td>
-                      <td className="py-2.5 px-3.5 font-bold text-slate-800 text-right">{formatCurrency(tier.amount)}</td>
+              <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <th className="py-2.5 px-3.5 font-semibold">Category</th>
+                      <th className="py-2.5 px-3.5 font-semibold">Lots</th>
+                      <th className="py-2.5 px-3.5 font-semibold">Shares</th>
+                      <th className="py-2.5 px-3.5 font-semibold text-right">Amount Required</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 bg-white">
+                    {lotTiers.map((tier, idx) => (
+                      <tr key={idx} className="hover:bg-slate-50/70">
+                        <td className="py-2.5 px-3.5 font-semibold text-slate-800">{tier.application}</td>
+                        <td className="py-2.5 px-3.5 text-slate-700">{tier.lots} Lot{tier.lots > 1 ? 's' : ''}</td>
+                        <td className="py-2.5 px-3.5 text-slate-700">{tier.shares.toLocaleString('en-IN')} shares</td>
+                        <td className="py-2.5 px-3.5 font-bold text-slate-800 text-right">{formatCurrency(tier.amount)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* SECTION 4: Timetable Progress */}
           <div>
@@ -280,12 +337,12 @@ export default function IpoDetailModal({ ipo, onClose }) {
 
                     <div className="z-10 bg-white mb-2.5">
                       {step.status === 'done' ? (
-                        <div className="w-7 h-7 rounded-full bg-slate-600 text-white flex items-center justify-center text-xs font-semibold shadow-xs">
-                          ✓
+                        <div className="w-7 h-7 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-semibold shadow-xs">
+                          <Check size={13} weight="bold" aria-hidden="true" />
                         </div>
                       ) : step.status === 'active' ? (
-                        <div className="w-7 h-7 rounded-full border-2 border-slate-600 bg-white flex items-center justify-center">
-                          <div className="w-2.5 h-2.5 rounded-full bg-slate-600" />
+                        <div className="w-7 h-7 rounded-full border-2 border-blue-600 bg-white flex items-center justify-center">
+                          <div className="w-2.5 h-2.5 rounded-full bg-blue-600" />
                         </div>
                       ) : (
                         <div className="w-7 h-7 rounded-full border-2 border-slate-300 bg-white" />
@@ -295,9 +352,9 @@ export default function IpoDetailModal({ ipo, onClose }) {
                     <div className="text-xs font-semibold text-slate-800">
                       {step.date}
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-0.5 justify-center font-normal">
-                      {step.label}
-                      {step.hasInfo && <span className="text-[10px] text-slate-400">ⓘ</span>}
+                    <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1 justify-center font-normal">
+                      <span>{step.label}</span>
+                      {step.hasInfo && <Info size={11} className="text-slate-400" aria-hidden="true" />}
                     </div>
                   </div>
                 ))}
@@ -352,7 +409,7 @@ export default function IpoDetailModal({ ipo, onClose }) {
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
               <div className="text-xs font-bold text-slate-800">
-                Registrar: {ipo.registrarInfo?.name || ipo.registrar || 'Bigshare Services Pvt.Ltd.'}
+                Registrar: {ipo.registrarInfo?.name?.trim() || ipo.registrar?.trim() || 'To Be Announced'}
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">
                 {ipo.registrarInfo?.email && `Email: ${ipo.registrarInfo.email} • `}
@@ -367,17 +424,16 @@ export default function IpoDetailModal({ ipo, onClose }) {
                 rel="noopener noreferrer"
                 className="btn-gray-outline text-xs py-1.5 px-3 shrink-0"
               >
-                Check Allotment on Registrar ↗
+                Check Allotment on Registrar
+                <ArrowSquareOut size={12} weight="bold" aria-hidden="true" />
               </a>
             ) : (
-              <a
-                href="https://www.bigshareonline.com/ipo_Allotment.html"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/allotment-status"
                 className="btn-gray-outline text-xs py-1.5 px-3 shrink-0"
               >
-                Check Allotment on Registrar ↗
-              </a>
+                Official Registrars Directory
+              </Link>
             )}
           </div>
         </div>

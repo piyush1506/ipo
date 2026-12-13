@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240">
+  <rect width="880" height="240" fill="none" />
+  <text
+    x="420"
+    y="162"
+    text-anchor="middle"
+    font-family="Inter, 'Segoe UI', Arial, sans-serif"
+    font-size="126"
+    letter-spacing="-2"
+    fill="#0B1528"
+  ><tspan font-weight="900">PKC</tspan><tspan dx="16" font-weight="500">Techs</tspan></text>
+  <circle cx="752" cy="148" r="14" fill="#00A859" />
+</svg>

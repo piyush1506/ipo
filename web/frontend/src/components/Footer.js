@@ -1,29 +1,24 @@
 'use client';
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-slate-200 mt-20 px-6 pt-14 pb-8 text-slate-600" role="contentinfo">
+    <footer className="hidden md:block bg-white border-t border-slate-200 mt-20 text-slate-600" role="contentinfo">
+      <div className="h-[3px] w-full bg-gradient-to-r from-red-600 via-blue-600 to-emerald-500" />
+      <div className="px-6 pt-12 pb-8">
       <nav aria-label="Footer navigation" className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 mb-10">
         {/* Brand Col */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-7 h-7 rounded-lg bg-slate-700 flex items-center justify-center text-white">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                <polyline points="16 7 22 7 22 13" />
-              </svg>
-            </div>
-            <span className="text-base font-bold text-slate-900">
-              pkc<span className="text-slate-500 font-medium">techs</span>
-            </span>
+            <BrandLogo size="sm" />
           </div>
           <p className="text-xs text-slate-500 leading-relaxed font-normal max-w-sm mb-4">
             pkctechs is an independent Indian IPO intelligence engine streaming live primary market metrics, price bands, and direct registrar routing for retail investors.
           </p>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200">
             <span className="pulse-live"></span>
-            <span className="text-[11px] text-slate-600 font-medium">
+            <span className="text-[11px] text-emerald-700 font-semibold">
               Real-Time Upstox Market Stream
             </span>
           </div>
@@ -32,15 +27,13 @@ export default function Footer() {
         {/* Quick Links */}
         <div>
           <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3.5">
-            IPO Market & Guides
+            IPO Market
           </h4>
           <ul className="list-none flex flex-col gap-2.5 text-xs font-normal">
-            <li><Link href="/?tab=OPEN" className="text-slate-600 hover:text-slate-900 transition-colors">Open for Bidding</Link></li>
-            <li><Link href="/?tab=UPCOMING" className="text-slate-600 hover:text-slate-900 transition-colors">Upcoming Pipeline</Link></li>
-            <li><Link href="/?tab=CLOSED" className="text-slate-600 hover:text-slate-900 transition-colors">Recently Listed</Link></li>
-            <li><Link href="/?tab=SME" className="text-slate-600 hover:text-slate-900 transition-colors">SME Platform Issues</Link></li>
-            <li><Link href="/blog" className="text-slate-900 font-semibold hover:text-slate-700 transition-colors">IPO Blog & Analysis</Link></li>
-            <li><Link href="/ipo-guide" className="text-slate-600 hover:text-slate-900 transition-colors">IPO Master Guide</Link></li>
+            <li><Link href="/?tab=OPEN" className="text-slate-600 hover:text-red-600 transition-colors">Open for Bidding</Link></li>
+            <li><Link href="/?tab=UPCOMING" className="text-slate-600 hover:text-red-600 transition-colors">Upcoming Pipeline</Link></li>
+            <li><Link href="/?tab=CLOSED" className="text-slate-600 hover:text-red-600 transition-colors">Recently Listed</Link></li>
+            <li><Link href="/?tab=SME" className="text-slate-600 hover:text-red-600 transition-colors">SME Platform Issues</Link></li>
           </ul>
         </div>
 
@@ -50,7 +43,7 @@ export default function Footer() {
             Official Registrars
           </h4>
           <ul className="list-none flex flex-col gap-2.5 text-xs font-normal">
-            <li><Link href="/allotment-status" className="text-slate-900 font-semibold hover:text-slate-700 transition-colors">All Registrars Directory ➔</Link></li>
+            <li><Link href="/allotment-status" className="text-blue-600 font-semibold hover:text-red-600 transition-colors">All Registrars Directory ➔</Link></li>
             <li><a href="https://linkintime.co.in/initial_offer/public-issues.html" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-slate-900 transition-colors">Link Intime India ↗</a></li>
             <li><a href="https://ris.kfintech.com/ipostatus/" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-slate-900 transition-colors">KFin Technologies ↗</a></li>
             <li><a href="https://www.bigshareonline.com/ipo_Allotment.html" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-slate-900 transition-colors">Bigshare Services ↗</a></li>
@@ -92,6 +85,7 @@ export default function Footer() {
           <Link href="/delete-account" className="hover:text-rose-600 transition-colors">Delete Account</Link>
           <Link href="/contact" className="text-slate-500 hover:text-slate-800 transition-colors">Contact</Link>
         </div>
+      </div>
       </div>
     </footer>
   );

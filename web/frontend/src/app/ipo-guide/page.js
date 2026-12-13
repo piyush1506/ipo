@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BookOpen } from '@phosphor-icons/react/dist/ssr';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 
@@ -41,12 +42,13 @@ export default function IpoGuidePage() {
         </nav>
 
         {/* Header Hero */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-2xs mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 mb-4">
-            <span>📖 Comprehensive Investor Education</span>
+        <div className="bg-gradient-to-br from-white via-rose-50/40 to-blue-50/50 rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-600 mb-4">
+            <BookOpen size={14} weight="bold" className="text-red-600" aria-hidden="true" />
+            <span>Comprehensive Investor Education</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-            Indian IPO Master Guide: Allotment, Bidding & Timelines
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Indian IPO Master Guide: <span className="text-red-600">Allotment, Bidding</span> &amp; Timelines
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-2xl">
             Everything you need to know about Initial Public Offerings in India—from understanding the SEBI allotment lottery mechanism to checking your status across major registrars.

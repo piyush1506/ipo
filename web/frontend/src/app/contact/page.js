@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { Check, EnvelopeSimple, Lock } from '@phosphor-icons/react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 
@@ -38,12 +39,13 @@ export default function ContactPage() {
         </nav>
 
         {/* Header */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-2xs mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 mb-4">
-            <span>📬 Support & Inquiries</span>
+        <div className="bg-gradient-to-br from-white via-rose-50/40 to-blue-50/50 rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-600 mb-4">
+            <EnvelopeSimple size={14} weight="bold" className="text-red-600" aria-hidden="true" />
+            <span>Support &amp; Inquiries</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-            Contact pkctechs Team
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Contact <span className="text-red-600">PKC Techs.</span> Team
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-2xl">
             We are here to assist with platform questions, data correction requests, API queries, or general feedback. Our support team typically responds within 24–48 business hours.
@@ -113,8 +115,8 @@ export default function ContactPage() {
 
             {submitted ? (
               <div className="p-6 bg-slate-50 border border-slate-200 rounded-xl text-center">
-                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-3 text-xl">
-                  ✓
+                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                  <Check size={22} weight="bold" aria-hidden="true" />
                 </div>
                 <h3 className="text-sm font-bold text-slate-900 mb-1">Message Received!</h3>
                 <p className="text-xs text-slate-500 mb-4">
@@ -199,8 +201,9 @@ export default function ContactPage() {
                   >
                     {loading ? 'Submitting Message...' : 'Send Message to pkctechs Team'}
                   </button>
-                  <p className="text-[11px] text-slate-400 text-center mt-2.5">
-                    🔒 We respect your privacy. Your email will never be shared with third parties.
+                  <p className="text-[11px] text-slate-400 text-center mt-2.5 flex items-center justify-center gap-1.5">
+                    <Lock size={12} weight="bold" aria-hidden="true" />
+                    <span>We respect your privacy. Your email will never be shared with third parties.</span>
                   </p>
                 </div>
               </form>

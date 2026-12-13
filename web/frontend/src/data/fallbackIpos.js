@@ -3,216 +3,647 @@
 
 export const FALLBACK_IPOS = [
   {
-    "ipoId": "rkfashion-accessories-limited-ipo",
-    "Symbol": "RKFAL",
-    "companyName": "R.K.Fashion Accessories IPO",
-    "ipoName": "R.K.Fashion Accessories IPO",
-    "isin": "INE2O2Y01016",
-    "industry": "SME Growth Enterprise",
-    "issueType": "SME",
+    "ipoId": "social-worth-technologies-limited-ipo",
+    "Symbol": "FIBE",
+    "companyName": "Social Worth Technologies IPO",
+    "ipoName": "Social Worth Technologies IPO",
+    "isin": "INE563X01029",
+    "industry": "Finance - NBFC",
+    "issueType": "Mainboard",
     "exchange": [
-      "NSE"
+      "BSE,NSE"
     ],
     "priceband": {
-      "min": 77,
-      "max": 82
+      "min": 170,
+      "max": 179
     },
-    "lotsize": 1600,
-    "minimumQuantity": 3200,
-    "cutoffPrice": 82,
-    "faceValue": 10,
-    "opendate": "2026-10-05T00:00:00.000Z",
-    "closedate": "2026-10-07T00:00:00.000Z",
-    "allotmentdate": "2026-10-09T00:00:00.000Z",
-    "refunddate": "2026-10-09T00:00:00.000Z",
-    "listingdate": "2026-10-12T00:00:00.000Z",
-    "mandatedate": "2026-11-18T00:00:00.000Z",
-    "issuesize": 35,
-    "totalSubscription": "0.4",
+    "lotsize": 83,
+    "minimumQuantity": 83,
+    "cutoffPrice": 179,
+    "faceValue": 5,
+    "opendate": "2026-12-10T00:00:00.000Z",
+    "closedate": "2026-12-14T00:00:00.000Z",
+    "allotmentdate": "2026-12-16T00:00:00.000Z",
+    "refunddate": "2026-12-16T00:00:00.000Z",
+    "listingdate": "2026-12-17T00:00:00.000Z",
+    "mandatedate": "2027-01-25T00:00:00.000Z",
+    "issuesize": 1418,
+    "totalSubscription": "0.13",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 0.4
+      "total": 0.13
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.769Z",
+      "lastupdated": "2026-12-12T16:09:42.451Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "Cameo Corporate Services Limited",
+    "registrar": "MUFG Intime India Private Limited",
     "registrarInfo": {
-      "name": "Cameo Corporate Services Limited",
-      "email": "investor@cameoindia.com",
-      "contact_name": "Mrs. K. Sreepriya",
-      "contact_number": "+91 44 2846 0390",
-      "website": "https://cameoindia.com/",
-      "registrar": "CAMEO"
+      "name": "MUFG Intime India Private Limited",
+      "email": "fibe.ipo@in.mpms.mufg.com",
+      "contact_name": "Shanti Gopalkrishnan",
+      "contact_number": "+91 810 811 4949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
     },
-    "rhpUrl": "https://affinityglobalcap.in/wp-content/uploads/2026/10/RHP_LFINAL-1.pdf",
+    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
     "status": "OPEN",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.769Z"
+    "lastupdated": "2026-12-12T16:09:42.451Z"
   },
   {
-    "ipoId": "acme-india-industries-limited-ipo",
-    "Symbol": "ACMERAIL",
-    "companyName": "Acme India Industries IPO",
-    "ipoName": "Acme India Industries IPO",
-    "isin": "INE162701010",
-    "industry": "Railways Wagons",
+    "ipoId": "atomberg-technologies-limited-ipo",
+    "Symbol": "ATOMBERG",
+    "companyName": "Atomberg Technologies IPO",
+    "ipoName": "Atomberg Technologies IPO",
+    "isin": "INE0PF101013",
+    "industry": "Consumer Durables - Domestic Appliances",
+    "issueType": "Mainboard",
+    "exchange": [
+      "BSE,NSE"
+    ],
+    "priceband": {
+      "min": 120,
+      "max": 127
+    },
+    "lotsize": 118,
+    "minimumQuantity": 118,
+    "cutoffPrice": 127,
+    "faceValue": 10,
+    "opendate": "2026-12-11T00:00:00.000Z",
+    "closedate": "2026-12-15T00:00:00.000Z",
+    "allotmentdate": "2026-12-17T00:00:00.000Z",
+    "refunddate": "2026-12-17T00:00:00.000Z",
+    "listingdate": "2026-12-18T00:00:00.000Z",
+    "mandatedate": "2027-01-26T00:00:00.000Z",
+    "issuesize": 1329,
+    "totalSubscription": "1.29",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 1.29
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.457Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "MUFG Intime India Private Limited  ",
+    "registrarInfo": {
+      "name": "MUFG Intime India Private Limited  ",
+      "email": "atomberg.ipo@in.mpms.mufg.com",
+      "contact_name": "Shanti Gopalkrishnan ",
+      "contact_number": "+91 810 811 4949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
+    },
+    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+    "status": "OPEN",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.457Z"
+  },
+  {
+    "ipoId": "govindah-nutrition-limited-ipo",
+    "Symbol": "GOVIN",
+    "companyName": "Govindah Nutrition IPO",
+    "ipoName": "Govindah Nutrition IPO",
+    "isin": "INE1KBR01019",
+    "industry": "Consumer Food",
     "issueType": "SME",
     "exchange": [
       "BSE"
     ],
     "priceband": {
-      "min": 186,
-      "max": 196
+      "min": 169,
+      "max": 178
     },
-    "lotsize": 600,
-    "minimumQuantity": 1200,
-    "cutoffPrice": 196,
+    "lotsize": 800,
+    "minimumQuantity": 1600,
+    "cutoffPrice": 178,
     "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-06T00:00:00.000Z",
-    "allotmentdate": "2026-10-08T00:00:00.000Z",
-    "refunddate": "2026-10-08T00:00:00.000Z",
-    "listingdate": "2026-10-09T00:00:00.000Z",
-    "mandatedate": "2026-11-17T00:00:00.000Z",
-    "issuesize": 122,
-    "totalSubscription": "3.84",
+    "opendate": "2026-12-11T00:00:00.000Z",
+    "closedate": "2026-12-15T00:00:00.000Z",
+    "allotmentdate": "2026-12-17T00:00:00.000Z",
+    "refunddate": "2026-12-17T00:00:00.000Z",
+    "listingdate": "2026-12-18T00:00:00.000Z",
+    "mandatedate": "2027-01-26T00:00:00.000Z",
+    "issuesize": 72,
+    "totalSubscription": "0.3",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 3.84
+      "total": 0.3
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.784Z",
+      "lastupdated": "2026-12-12T16:09:42.456Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "BIGSHARE SERVICES PRIVATE LIMITED ",
+    "registrar": "Bigshare Services Private Limited ",
     "registrarInfo": {
-      "name": "BIGSHARE SERVICES PRIVATE LIMITED ",
+      "name": "Bigshare Services Private Limited ",
       "email": "ipo@bigshareonline.com",
-      "contact_name": "Babu Rapheal C.",
-      "contact_number": "+91 022-6263 8200",
+      "contact_name": "Vinayak Morbale ",
+      "contact_number": "+91 22 62638200",
       "website": "https://www.bigshareonline.com/",
       "registrar": "BIGSHARE"
     },
-    "rhpUrl": "https://hemadmin.hemsecurities.com/images/Files/offer/3205.pdf",
+    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
     "status": "OPEN",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.784Z"
+    "lastupdated": "2026-12-12T16:09:42.456Z"
   },
   {
-    "ipoId": "paramount-syntex-limited-ipo",
-    "Symbol": "PARASYNTEX",
-    "companyName": "Paramount Syntex IPO",
-    "ipoName": "Paramount Syntex IPO",
-    "isin": "INE0TBC01014",
-    "industry": "Textile",
-    "issueType": "SME",
+    "ipoId": "oyo-ipo",
+    "Symbol": "PRISMOYO",
+    "companyName": "Oravel Stays (OYO) IPO ",
+    "ipoName": "Oravel Stays (OYO) IPO ",
+    "isin": "INE561T01021",
+    "industry": "Public Corporate Offering",
+    "issueType": "Mainboard",
     "exchange": [
-      "BSE"
+      "BSE,NSE"
     ],
     "priceband": {
-      "min": 119,
-      "max": 127
+      "min": 12,
+      "max": 13
     },
-    "lotsize": 1000,
-    "minimumQuantity": 2000,
-    "cutoffPrice": 127,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-06T00:00:00.000Z",
-    "allotmentdate": "2026-10-08T00:00:00.000Z",
-    "refunddate": "2026-10-08T00:00:00.000Z",
-    "listingdate": "2026-10-09T00:00:00.000Z",
-    "mandatedate": "2026-11-17T00:00:00.000Z",
-    "issuesize": 82,
-    "totalSubscription": "1.57",
+    "lotsize": 1153,
+    "minimumQuantity": 1153,
+    "cutoffPrice": 13,
+    "faceValue": 1,
+    "opendate": "2026-12-11T00:00:00.000Z",
+    "closedate": "2026-12-15T00:00:00.000Z",
+    "allotmentdate": "2026-12-17T00:00:00.000Z",
+    "refunddate": "2026-12-17T00:00:00.000Z",
+    "listingdate": "2026-12-18T00:00:00.000Z",
+    "mandatedate": "2027-01-26T00:00:00.000Z",
+    "issuesize": 3350,
+    "totalSubscription": "0.33",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 1.57
+      "total": 0.33
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.764Z",
+      "lastupdated": "2026-12-12T16:09:42.657Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "BIGSHARE SERVICES PRIVATE LIMITED",
+    "registrar": "MUFG Intime India Private Limited",
     "registrarInfo": {
-      "name": "BIGSHARE SERVICES PRIVATE LIMITED",
+      "name": "MUFG Intime India Private Limited",
+      "email": "oravelstays.ipo@in.mpms.mufg.com",
+      "contact_name": "Shanti Gopalkrishnan",
+      "contact_number": "+91 810 811 4949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
+    },
+    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+    "status": "OPEN",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.657Z"
+  },
+  {
+    "ipoId": "lalbaba-engineering-limited-ipo",
+    "Symbol": "LALBABA",
+    "companyName": "Lalbaba Engineering IPO",
+    "ipoName": "Lalbaba Engineering IPO",
+    "isin": "INE1EEP01028",
+    "industry": "Engineering - Industrial Equipments",
+    "issueType": "Mainboard",
+    "exchange": [
+      "BSE,NSE"
+    ],
+    "priceband": {
+      "min": 400,
+      "max": 422
+    },
+    "lotsize": 35,
+    "minimumQuantity": 35,
+    "cutoffPrice": 422,
+    "faceValue": 5,
+    "opendate": "2026-12-10T00:00:00.000Z",
+    "closedate": "2026-12-14T00:00:00.000Z",
+    "allotmentdate": "2026-12-16T00:00:00.000Z",
+    "refunddate": "2026-12-16T00:00:00.000Z",
+    "listingdate": "2026-12-17T00:00:00.000Z",
+    "mandatedate": "2027-01-25T00:00:00.000Z",
+    "issuesize": 967,
+    "totalSubscription": "1.02",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 1.02
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.652Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "MUFG Intime India Private Limited",
+    "registrarInfo": {
+      "name": "MUFG Intime India Private Limited",
+      "email": "lalbabaengineering.ipo@in.mpms.mufg.com",
+      "contact_name": "Shanti Gopalkrishnan",
+      "contact_number": " +91 8108114949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
+    },
+    "rhpUrl": "https://lalbabagroup.com/?rhp_doc=tmruqwy9idu2opi4qrsilmtw&rhp_t=a5717b0a42e191cd67d604881624cf9a7bc4f703",
+    "status": "OPEN",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.652Z"
+  },
+  {
+    "ipoId": "appl-containers-limited-ipo",
+    "Symbol": "APPL",
+    "companyName": "Appl Containers IPO",
+    "ipoName": "Appl Containers IPO",
+    "isin": "",
+    "industry": "Public Corporate Offering",
+    "issueType": "Mainboard",
+    "exchange": [
+      "NSE",
+      "BSE"
+    ],
+    "priceband": {
+      "min": 774,
+      "max": 819
+    },
+    "lotsize": 18,
+    "minimumQuantity": 18,
+    "cutoffPrice": 819,
+    "faceValue": 10,
+    "opendate": "2026-12-17T00:00:00.000Z",
+    "closedate": "2026-12-21T00:00:00.000Z",
+    "allotmentdate": "2026-12-23T00:00:00.000Z",
+    "refunddate": "2026-12-23T00:00:00.000Z",
+    "listingdate": "2026-12-24T00:00:00.000Z",
+    "mandatedate": "2027-02-01T00:00:00.000Z",
+    "issuesize": 306,
+    "totalSubscription": "0.0",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.668Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "Bigshare Services Private Limited",
+    "registrarInfo": {
+      "name": "Bigshare Services Private Limited",
       "email": "ipo@bigshareonline.com",
-      "contact_name": "Mr. Babu Rapheal C",
+      "contact_name": "Sagar Pathare ",
       "contact_number": "+91 22 6263 8200",
       "website": "https://www.bigshareonline.com/",
       "registrar": "BIGSHARE"
     },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/paramount-syntex-ipo-rhp_compressed_compressed_compressed.pdf",
-    "status": "OPEN",
+    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-rhp_106220.html",
+    "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.764Z"
+    "lastupdated": "2026-12-12T16:09:42.668Z"
   },
   {
-    "ipoId": "tna-solutions-limited-ipo",
-    "Symbol": "TNA",
-    "companyName": "TNA Solutions IPO",
-    "ipoName": "TNA Solutions IPO",
-    "isin": "INE10VL01011",
-    "industry": "Textile",
-    "issueType": "SME",
+    "ipoId": "svatantra-microfin-limited-ipo",
+    "Symbol": "SVATANTRA",
+    "companyName": "Svatantra Microfin IPO",
+    "ipoName": "Svatantra Microfin IPO",
+    "isin": "",
+    "industry": "Finance - NBFC",
+    "issueType": "Mainboard",
     "exchange": [
+      "NSE",
       "BSE"
     ],
     "priceband": {
-      "min": 66,
-      "max": 70
+      "min": 104,
+      "max": 110
     },
-    "lotsize": 2000,
-    "minimumQuantity": 4000,
-    "cutoffPrice": 70,
+    "lotsize": 136,
+    "minimumQuantity": 136,
+    "cutoffPrice": 110,
     "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-06T00:00:00.000Z",
-    "allotmentdate": "2026-10-08T00:00:00.000Z",
-    "refunddate": "2026-10-08T00:00:00.000Z",
-    "listingdate": "2026-10-09T00:00:00.000Z",
-    "mandatedate": "2026-11-17T00:00:00.000Z",
-    "issuesize": 38,
-    "totalSubscription": "3.06",
+    "opendate": "2026-12-16T00:00:00.000Z",
+    "closedate": "2026-12-18T00:00:00.000Z",
+    "allotmentdate": "2026-12-22T00:00:00.000Z",
+    "refunddate": "2026-12-22T00:00:00.000Z",
+    "listingdate": "2026-12-23T00:00:00.000Z",
+    "mandatedate": "2027-01-29T00:00:00.000Z",
+    "issuesize": 2116,
+    "totalSubscription": "0.0",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 3.06
+      "total": 0
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.893Z",
+      "lastupdated": "2026-12-12T16:09:42.658Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "MAASHITLA SECURITIES PRIVATE LIMITED ",
+    "registrar": "MUFG Intime India Private Limited",
     "registrarInfo": {
-      "name": "MAASHITLA SECURITIES PRIVATE LIMITED ",
-      "email": "investor.ipo@maashitla.com",
-      "contact_name": "Mukul Agrawal",
-      "contact_number": "011-47581432",
-      "website": "https://maashitla.com/",
-      "registrar": "MAASHITLA"
+      "name": "MUFG Intime India Private Limited",
+      "email": "svatantra.ipo@in.mpms.mufg.com",
+      "contact_name": "Shanti Gopalkrishnan",
+      "contact_number": "+91 810 811 4949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
     },
-    "rhpUrl": "https://www.kotakneo.com/uploads/RHP_TNA_24_09_2026_6603ce008c.pdf",
-    "status": "OPEN",
+    "rhpUrl": null,
+    "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.893Z"
+    "lastupdated": "2026-12-12T16:09:42.658Z"
+  },
+  {
+    "ipoId": "sillverton-industries-limited-ipo",
+    "Symbol": "SILLVERTON",
+    "companyName": "Sillverton Industries IPO",
+    "ipoName": "Sillverton Industries IPO",
+    "isin": "",
+    "industry": "Paper & Paper Products",
+    "issueType": "Mainboard",
+    "exchange": [
+      "NSE",
+      "BSE"
+    ],
+    "priceband": {
+      "min": 68,
+      "max": 72
+    },
+    "lotsize": 208,
+    "minimumQuantity": 208,
+    "cutoffPrice": 72,
+    "faceValue": 5,
+    "opendate": "2026-12-16T00:00:00.000Z",
+    "closedate": "2026-12-18T00:00:00.000Z",
+    "allotmentdate": "2026-12-22T00:00:00.000Z",
+    "refunddate": "2026-12-22T00:00:00.000Z",
+    "listingdate": "2026-12-23T00:00:00.000Z",
+    "mandatedate": "2027-01-29T00:00:00.000Z",
+    "issuesize": 425,
+    "totalSubscription": "0.0",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.768Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "Bigshare Services Private Limited",
+    "registrarInfo": {
+      "name": "Bigshare Services Private Limited",
+      "email": "ipo@bigshareonline.com",
+      "contact_name": "Babu Rapheal",
+      "contact_number": " +91 22 6263 8200",
+      "website": "https://www.bigshareonline.com/",
+      "registrar": "BIGSHARE"
+    },
+    "rhpUrl": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
+    "status": "UPCOMING",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.768Z"
+  },
+  {
+    "ipoId": "alps-digital-devices-limited-ipo",
+    "Symbol": "ALPS",
+    "companyName": "Alps Digital Devices IPO",
+    "ipoName": "Alps Digital Devices IPO",
+    "isin": "",
+    "industry": "Electric Equipment",
+    "issueType": "SME",
+    "exchange": [
+      "NSE",
+      "BSE"
+    ],
+    "priceband": {
+      "min": 112,
+      "max": 118
+    },
+    "lotsize": 1200,
+    "minimumQuantity": 1200,
+    "cutoffPrice": 118,
+    "faceValue": 10,
+    "opendate": "2026-12-15T00:00:00.000Z",
+    "closedate": "2026-12-17T00:00:00.000Z",
+    "allotmentdate": "2026-12-21T00:00:00.000Z",
+    "refunddate": "2026-12-21T00:00:00.000Z",
+    "listingdate": "2026-12-22T00:00:00.000Z",
+    "mandatedate": "2027-01-28T00:00:00.000Z",
+    "issuesize": 56,
+    "totalSubscription": "0.0",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.911Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "CAMEO CORPORATE SERVICES LIMITED",
+    "registrarInfo": {
+      "name": "CAMEO CORPORATE SERVICES LIMITED",
+      "email": "priya@cameoindia.com",
+      "contact_name": "K Sreepriya ",
+      "contact_number": " +91- 44- 40020700/28460390",
+      "website": "https://cameoindia.com/",
+      "registrar": "CAMEO"
+    },
+    "rhpUrl": "https://hemadmin.hemsecurities.com/images/Files/offer/3274.pdf",
+    "status": "UPCOMING",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.911Z"
+  },
+  {
+    "ipoId": "paptech-corp-limited-ipo",
+    "Symbol": "PAPTECH",
+    "companyName": "Paptech Corp IPO",
+    "ipoName": "Paptech Corp IPO",
+    "isin": "",
+    "industry": "Paper & Paper Products",
+    "issueType": "SME",
+    "exchange": [
+      "NSE",
+      "BSE"
+    ],
+    "priceband": {
+      "min": 95,
+      "max": 100
+    },
+    "lotsize": 1200,
+    "minimumQuantity": 1200,
+    "cutoffPrice": 100,
+    "faceValue": 10,
+    "opendate": "2026-12-15T00:00:00.000Z",
+    "closedate": "2026-12-17T00:00:00.000Z",
+    "allotmentdate": "2026-12-21T00:00:00.000Z",
+    "refunddate": "2026-12-21T00:00:00.000Z",
+    "listingdate": "2026-12-22T00:00:00.000Z",
+    "mandatedate": "2027-01-28T00:00:00.000Z",
+    "issuesize": 39,
+    "totalSubscription": "0.0",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.916Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "MUFG Intime India Private Limited",
+    "registrarInfo": {
+      "name": "MUFG Intime India Private Limited",
+      "email": "paptechcorp.ipo@in.mpms.mufg.com",
+      "contact_name": "+91 (022) 49186000",
+      "contact_number": "+91 (022) 49186000",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
+    },
+    "rhpUrl": "https://www.afsl.co.in/pdfnew/Paptech%20RHP.pdf",
+    "status": "UPCOMING",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.916Z"
+  },
+  {
+    "ipoId": "meta-tech-ventures-limited-ipo",
+    "Symbol": "META",
+    "companyName": "Meta Tech Ventures IPO",
+    "ipoName": "Meta Tech Ventures IPO",
+    "isin": "",
+    "industry": "SME Growth Enterprise",
+    "issueType": "SME",
+    "exchange": [
+      "NSE",
+      "BSE"
+    ],
+    "priceband": {
+      "min": 77,
+      "max": 77
+    },
+    "lotsize": 1600,
+    "minimumQuantity": 1600,
+    "cutoffPrice": 77,
+    "faceValue": 10,
+    "opendate": "2026-12-15T00:00:00.000Z",
+    "closedate": "2026-12-17T00:00:00.000Z",
+    "allotmentdate": "2026-12-21T00:00:00.000Z",
+    "refunddate": "2026-12-21T00:00:00.000Z",
+    "listingdate": "2026-12-22T00:00:00.000Z",
+    "mandatedate": "2027-01-28T00:00:00.000Z",
+    "issuesize": 16,
+    "totalSubscription": "0.0",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.908Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "KFIN TECHNOLOGIES LIMITED",
+    "registrarInfo": {
+      "name": "KFIN TECHNOLOGIES LIMITED",
+      "email": "metatech.ipo@kfintech.com",
+      "contact_name": "Mr. M Murali Krishna",
+      "contact_number": "+91 40 6716 2222",
+      "website": "https://www.kfintech.com",
+      "registrar": "K Fintech"
+    },
+    "rhpUrl": null,
+    "status": "UPCOMING",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.908Z"
+  },
+  {
+    "ipoId": "dasra-healthcare-limited-ipo",
+    "Symbol": "DASRA",
+    "companyName": "Dasra Healthcare IPO",
+    "ipoName": "Dasra Healthcare IPO",
+    "isin": "",
+    "industry": "Hospital & Healthcare Services",
+    "issueType": "SME",
+    "exchange": [
+      "NSE",
+      "BSE"
+    ],
+    "priceband": {
+      "min": 184,
+      "max": 194
+    },
+    "lotsize": 600,
+    "minimumQuantity": 600,
+    "cutoffPrice": 194,
+    "faceValue": 10,
+    "opendate": "2026-12-15T00:00:00.000Z",
+    "closedate": "2026-12-17T00:00:00.000Z",
+    "allotmentdate": "2026-12-21T00:00:00.000Z",
+    "refunddate": "2026-12-21T00:00:00.000Z",
+    "listingdate": "2026-12-22T00:00:00.000Z",
+    "mandatedate": "2027-01-28T00:00:00.000Z",
+    "issuesize": 72,
+    "totalSubscription": "0.0",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:42.916Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "Bigshare Services Private Limited",
+    "registrarInfo": {
+      "name": "Bigshare Services Private Limited",
+      "email": "ipo@bigshareonline.com",
+      "contact_name": "Asif Sayyed",
+      "contact_number": "+91 22 6263 8200",
+      "website": "https://www.bigshareonline.com/",
+      "registrar": "BIGSHARE"
+    },
+    "rhpUrl": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
+    "status": "UPCOMING",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:42.916Z"
   },
   {
     "ipoId": "parle-products-limited-ipo",
@@ -251,13 +682,13 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.903Z",
+      "lastupdated": "2026-12-12T16:09:42.940Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Registrar to be finalized",
     "registrarInfo": {
       "name": "Registrar to be finalized",
-      "email": "support@pkctechs.in",
+      "email": "support@pkctechs.com",
       "contact_name": "Registrar Helpdesk",
       "contact_number": "+91 22 4918 6200",
       "website": "https://linkintime.co.in",
@@ -266,7 +697,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.903Z"
+    "lastupdated": "2026-12-12T16:09:42.940Z"
   },
   {
     "ipoId": "twinkle-papers-limited-ipo",
@@ -274,18 +705,19 @@ export const FALLBACK_IPOS = [
     "companyName": "Twinkle Papers IPO",
     "ipoName": "Twinkle Papers IPO",
     "isin": "INE0R3M01018",
-    "industry": "Paper & Paper Products",
+    "industry": "SME Growth Enterprise",
     "issueType": "SME",
     "exchange": [
+      "NSE",
       "BSE"
     ],
     "priceband": {
-      "min": 64,
-      "max": 69
+      "min": 0,
+      "max": 0
     },
-    "lotsize": 2000,
-    "minimumQuantity": 4000,
-    "cutoffPrice": 69,
+    "lotsize": 1200,
+    "minimumQuantity": 1200,
+    "cutoffPrice": 0,
     "faceValue": 10,
     "opendate": null,
     "closedate": null,
@@ -293,33 +725,33 @@ export const FALLBACK_IPOS = [
     "refunddate": null,
     "listingdate": null,
     "mandatedate": null,
-    "issuesize": 28,
-    "totalSubscription": "0.42",
+    "issuesize": 0,
+    "totalSubscription": "0.0",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 0.42
+      "total": 0
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.912Z",
+      "lastupdated": "2026-12-12T16:09:42.971Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "ALANKIT ASSIGNMENTS LIMITED",
+    "registrar": "Registrar to be finalized",
     "registrarInfo": {
-      "name": "ALANKIT ASSIGNMENTS LIMITED",
-      "email": "harish@alankit.com",
-      "contact_name": "Harish Chandra Agrawal",
-      "contact_number": "011-42541234",
-      "website": "https://www.alankit.com/",
-      "registrar": "ALANKIT "
+      "name": "Registrar to be finalized",
+      "email": "support@pkctechs.com",
+      "contact_name": "Registrar Helpdesk",
+      "contact_number": "+91 22 4918 6200",
+      "website": "https://linkintime.co.in",
+      "registrar": "LINK"
     },
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.912Z"
+    "lastupdated": "2026-12-12T16:09:42.971Z"
   },
   {
     "ipoId": "sri-priyanka-geo-commex-limited-ipo",
@@ -327,18 +759,18 @@ export const FALLBACK_IPOS = [
     "companyName": "Sri Priyanka Geo Commex IPO",
     "ipoName": "Sri Priyanka Geo Commex IPO",
     "isin": "INE0WEN01019",
-    "industry": "Mining & Minerals",
+    "industry": "SME Growth Enterprise",
     "issueType": "SME",
     "exchange": [
       "NSE"
     ],
     "priceband": {
-      "min": 207,
-      "max": 212
+      "min": 0,
+      "max": 0
     },
-    "lotsize": 600,
+    "lotsize": 1200,
     "minimumQuantity": 1200,
-    "cutoffPrice": 212,
+    "cutoffPrice": 0,
     "faceValue": 10,
     "opendate": null,
     "closedate": null,
@@ -346,18 +778,18 @@ export const FALLBACK_IPOS = [
     "refunddate": null,
     "listingdate": null,
     "mandatedate": null,
-    "issuesize": 95,
-    "totalSubscription": "0.42",
+    "issuesize": 0,
+    "totalSubscription": "0.0",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 0.42
+      "total": 0
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.948Z",
+      "lastupdated": "2026-12-12T16:09:42.945Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Cameo Corporate Services Limited",
@@ -372,66 +804,10 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.948Z"
-  },
-  {
-    "ipoId": "reliance-jio-limited-ipo",
-    "Symbol": "RELIANCE",
-    "companyName": "Reliance Jio IPO",
-    "ipoName": "Reliance Jio IPO",
-    "isin": "",
-    "industry": "Telecommunication - Service Provider",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 1,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 37700,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:01.948Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Registrar to be finalized",
-    "registrarInfo": {
-      "name": "Registrar to be finalized",
-      "email": "support@pkctechs.in",
-      "contact_name": "Registrar Helpdesk",
-      "contact_number": "+91 22 4918 6200",
-      "website": "https://linkintime.co.in",
-      "registrar": "LINK"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:01.948Z"
+    "lastupdated": "2026-12-12T16:09:42.945Z"
   },
   {
     "ipoId": "flipkart-limited-ipo",
-    "aboutCompany": "Flipkart, backed by Walmart, is in Pre-DRHP status preparing for its public listing on NSE and BSE. Official issue dates, price band, and lot sizes are pending SEBI filing and are strictly To Be Announced (TBA).",
-    "analysisArticleSlug": "flipkart-ipo-date-price-band-valuation-updates",
     "Symbol": "FLIPKART",
     "companyName": "Flipkart IPO",
     "ipoName": "Flipkart IPO",
@@ -467,13 +843,13 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.079Z",
+      "lastupdated": "2026-12-12T16:09:42.940Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Registrar to be finalized",
     "registrarInfo": {
       "name": "Registrar to be finalized",
-      "email": "support@pkctechs.in",
+      "email": "support@pkctechs.com",
       "contact_name": "Registrar Helpdesk",
       "contact_number": "+91 22 4918 6200",
       "website": "https://linkintime.co.in",
@@ -482,7 +858,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.079Z"
+    "lastupdated": "2026-12-12T16:09:42.940Z"
   },
   {
     "ipoId": "prestige-hospitality-ventures-ipo",
@@ -521,7 +897,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.112Z",
+      "lastupdated": "2026-12-12T16:09:43.109Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "KFin Technologies Limited",
@@ -536,7 +912,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.112Z"
+    "lastupdated": "2026-12-12T16:09:43.109Z"
   },
   {
     "ipoId": "credila-financial-services-ipo",
@@ -575,7 +951,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.078Z",
+      "lastupdated": "2026-12-12T16:09:43.125Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "KFin Technologies Limited ",
@@ -590,7 +966,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.078Z"
+    "lastupdated": "2026-12-12T16:09:43.125Z"
   },
   {
     "ipoId": "phonepe-ipo",
@@ -629,13 +1005,13 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.115Z",
+      "lastupdated": "2026-12-12T16:09:43.121Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Registrar to be finalized",
     "registrarInfo": {
       "name": "Registrar to be finalized",
-      "email": "support@pkctechs.in",
+      "email": "support@pkctechs.com",
       "contact_name": "Registrar Helpdesk",
       "contact_number": "+91 22 4918 6200",
       "website": "https://linkintime.co.in",
@@ -644,7 +1020,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.115Z"
+    "lastupdated": "2026-12-12T16:09:43.121Z"
   },
   {
     "ipoId": "zepto-ipo",
@@ -683,13 +1059,13 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.079Z",
+      "lastupdated": "2026-12-12T16:09:43.125Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Registrar to be finalized",
     "registrarInfo": {
       "name": "Registrar to be finalized",
-      "email": "support@pkctechs.in",
+      "email": "support@pkctechs.com",
       "contact_name": "Registrar Helpdesk",
       "contact_number": "+91 22 4918 6200",
       "website": "https://linkintime.co.in",
@@ -698,7 +1074,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.079Z"
+    "lastupdated": "2026-12-12T16:09:43.125Z"
   },
   {
     "ipoId": "solar91-cleantech-ipo",
@@ -736,7 +1112,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.079Z",
+      "lastupdated": "2026-12-12T16:09:43.122Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Maashitla Securities Private Limited",
@@ -751,7 +1127,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.079Z"
+    "lastupdated": "2026-12-12T16:09:43.122Z"
   },
   {
     "ipoId": "hero-fincorp-ipo",
@@ -790,7 +1166,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.078Z",
+      "lastupdated": "2026-12-12T16:09:43.168Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Link Intime India Private Limited",
@@ -805,7 +1181,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.078Z"
+    "lastupdated": "2026-12-12T16:09:43.168Z"
   },
   {
     "ipoId": "deltatech-gaming-ipo",
@@ -844,7 +1220,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.079Z",
+      "lastupdated": "2026-12-12T16:09:43.126Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "KfinTechnologies Limited",
@@ -859,7 +1235,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.079Z"
+    "lastupdated": "2026-12-12T16:09:43.126Z"
   },
   {
     "ipoId": "biba-fashions-limited-ipo",
@@ -898,7 +1274,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.242Z",
+      "lastupdated": "2026-12-12T16:09:43.125Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "Link Intime India Private Limited",
@@ -913,7 +1289,7 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.242Z"
+    "lastupdated": "2026-12-12T16:09:43.125Z"
   },
   {
     "ipoId": "droom-technology-limited-ipo",
@@ -952,7 +1328,7 @@ export const FALLBACK_IPOS = [
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.242Z",
+      "lastupdated": "2026-12-12T16:09:43.326Z",
       "source": "Upstox Primary Feed"
     },
     "registrar": "KfinTechnologies Limited",
@@ -967,1081 +1343,121 @@ export const FALLBACK_IPOS = [
     "rhpUrl": null,
     "status": "UPCOMING",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.242Z"
+    "lastupdated": "2026-12-12T16:09:43.326Z"
   },
   {
-    "ipoId": "puranik-builders-limited-ipo",
-    "Symbol": "PURANIK",
-    "companyName": "Puranik Builders Limited",
-    "ipoName": "Puranik Builders Limited",
-    "isin": "",
-    "industry": "Public Corporate Offering",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 10,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 0,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.233Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "KfinTechnologies Limited",
-    "registrarInfo": {
-      "name": "KfinTechnologies Limited",
-      "email": "puranik.ipo@kfintech.com",
-      "contact_name": "M Murali Krishna",
-      "contact_number": "+91 40 6716 2222",
-      "website": "www.kfintech.com",
-      "registrar": "Karvy"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.233Z"
-  },
-  {
-    "ipoId": "bharat-fih-limited-ipo",
-    "Symbol": "BHARAT",
-    "companyName": "Bharat FIH Limited",
-    "ipoName": "Bharat FIH Limited",
-    "isin": "",
-    "industry": "Public Corporate Offering",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 10,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 0,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.259Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "KfinTechnologies Limited",
-    "registrarInfo": {
-      "name": "KfinTechnologies Limited",
-      "email": "bharatfih.ipo@kfintech.com",
-      "contact_name": "M Murali Krishna",
-      "contact_number": "+91 40 6716 2222",
-      "website": "www.kfintech.com",
-      "registrar": "Karvy"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.259Z"
-  },
-  {
-    "ipoId": "fabindia-ipo",
-    "Symbol": "FABINDIA",
-    "companyName": "FabIndia IPO",
-    "ipoName": "FabIndia IPO",
-    "isin": "",
-    "industry": "Public Corporate Offering",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 10,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 0,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.233Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Link Intime India Private Limited",
-    "registrarInfo": {
-      "name": "Link Intime India Private Limited",
-      "email": "fabindia.ipo@linkintime.co.in",
-      "contact_name": "Shanti Gopalkrishnan",
-      "contact_number": "+91 22 4918 6200",
-      "website": "www.linkintime.co.in",
-      "registrar": "Link"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.233Z"
-  },
-  {
-    "ipoId": "oyo-ipo",
-    "Symbol": "OYO",
-    "companyName": "OYO IPO",
-    "ipoName": "OYO IPO",
-    "isin": "",
-    "industry": "Public Corporate Offering",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 10,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 0,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.233Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Link Intime India Private Limited",
-    "registrarInfo": {
-      "name": "Link Intime India Private Limited",
-      "email": "oyo.ipo@linkintime.co.in",
-      "contact_name": "Shanti Gopalkrishnan",
-      "contact_number": "+91 22 4918 6200",
-      "website": "www.linkintime.co.in",
-      "registrar": "Link"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.233Z"
-  },
-  {
-    "ipoId": "ebixcash-ipo",
-    "Symbol": "EBIXCASH",
-    "companyName": "EBIXCASH IPO",
-    "ipoName": "EBIXCASH IPO",
-    "isin": "",
-    "industry": "Public Corporate Offering",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 10,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 0,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.233Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Link Intime India Private Limited",
-    "registrarInfo": {
-      "name": "Link Intime India Private Limited",
-      "email": "ebixcash.ipo@linkintime.co.in ",
-      "contact_name": "Shanti Gopalkrishnan",
-      "contact_number": "+91 22 4918 6200",
-      "website": "www.linkintime.co.in",
-      "registrar": "Link"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.233Z"
-  },
-  {
-    "ipoId": "boat-ipo",
-    "Symbol": "BOAT",
-    "companyName": "BoAt IPO ",
-    "ipoName": "BoAt IPO ",
-    "isin": "",
-    "industry": "Public Corporate Offering",
-    "issueType": "Mainboard",
-    "exchange": [
-      "NSE",
-      "BSE"
-    ],
-    "priceband": {
-      "min": 0,
-      "max": 0
-    },
-    "lotsize": 1,
-    "minimumQuantity": 1,
-    "cutoffPrice": 0,
-    "faceValue": 10,
-    "opendate": null,
-    "closedate": null,
-    "allotmentdate": null,
-    "refunddate": null,
-    "listingdate": null,
-    "mandatedate": null,
-    "issuesize": 0,
-    "totalSubscription": "0.0",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 0
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.233Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Link Intime India Private Limited",
-    "registrarInfo": {
-      "name": "Link Intime India Private Limited",
-      "email": "imagine.ipo@linkintime.co.in",
-      "contact_name": "Shanti Gopalkrishnan",
-      "contact_number": "+91 22 4918 6200",
-      "website": "https://www.linkintime.co.in",
-      "registrar": "Link"
-    },
-    "rhpUrl": null,
-    "status": "UPCOMING",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.233Z"
-  },
-  {
-    "ipoId": "eventions-limited-ipo",
-    "Symbol": "EVENTIONS",
-    "companyName": "Eventions IPO",
-    "ipoName": "Eventions IPO",
-    "isin": "INE20M201019",
-    "industry": "SME Growth Enterprise",
-    "issueType": "SME",
-    "exchange": [
-      "NSE"
-    ],
-    "priceband": {
-      "min": 112,
-      "max": 118
-    },
-    "lotsize": 1200,
-    "minimumQuantity": 2400,
-    "cutoffPrice": 118,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 38,
-    "totalSubscription": "2.44",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 2.44
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.382Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Mudra RTA Ventures Private Limited",
-    "registrarInfo": {
-      "name": "Mudra RTA Ventures Private Limited",
-      "email": "maxwell.ipo@indiacp.com",
-      "contact_name": "Mr. Akshay Tanwar",
-      "contact_number": " +91- 9958808069",
-      "website": "https://mudrarta.com/",
-      "registrar": "Mudra"
-    },
-    "rhpUrl": "https://eventions.in/wp-content/uploads/2026/09/Final_RHP.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.382Z"
-  },
-  {
-    "ipoId": "vishal-nirmiti-limited-ipo",
-    "Symbol": "VNL",
-    "companyName": "Vishal Nirmiti IPO",
-    "ipoName": "Vishal Nirmiti IPO",
-    "isin": "INE1O5L01025",
-    "industry": "Engineering - Construction",
-    "issueType": "Mainboard",
-    "exchange": [
-      "BSE,NSE"
-    ],
-    "priceband": {
-      "min": 208,
-      "max": 220
-    },
-    "lotsize": 68,
-    "minimumQuantity": 68,
-    "cutoffPrice": 220,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 178,
-    "totalSubscription": "1.68",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 1.68
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.385Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "MUFG Intime India Private Limited",
-    "registrarInfo": {
-      "name": "MUFG Intime India Private Limited",
-      "email": "vishalnirmiti.ipo@in.mpms.mufg.com",
-      "contact_name": "Shanti Gopalkrishnan ",
-      "contact_number": "+91 8108114949",
-      "website": "https://in.mpms.mufg.com/",
-      "registrar": "MUFG"
-    },
-    "rhpUrl": "https://www.saffronadvisor.com/files/offer-documents/Red_Herring_Prospectus__1_.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.385Z"
-  },
-  {
-    "ipoId": "nityas-gems-and-jewellery-ipo",
-    "Symbol": "NITYAS",
-    "companyName": "Nityas Gems & Jewellery IPO",
-    "ipoName": "Nityas Gems & Jewellery IPO",
-    "isin": "INE211501023",
-    "industry": "Diamond & Jewellery",
-    "issueType": "Mainboard",
-    "exchange": [
-      "BSE,NSE"
-    ],
-    "priceband": {
-      "min": 70,
-      "max": 75
-    },
-    "lotsize": 200,
-    "minimumQuantity": 200,
-    "cutoffPrice": 75,
-    "faceValue": 5,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 108,
-    "totalSubscription": "2.2",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 2.2
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.385Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Bigshare Services Private Limited",
-    "registrarInfo": {
-      "name": "Bigshare Services Private Limited",
-      "email": "ipo@bigshareonline.com",
-      "contact_name": "Vinayak Morbale",
-      "contact_number": "+91 22-6263 8200",
-      "website": "https://www.bigshareonline.com/",
-      "registrar": "BIGSHARE"
-    },
-    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/apr-2026/nityas-gems-and-jewellery-limited-drhp_100802.html",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.385Z"
-  },
-  {
-    "ipoId": "sollfege-smart-electronics-limited-ipo",
-    "Symbol": "SOLLFEGE",
-    "companyName": "Sollfege Smart Electronics IPO",
-    "ipoName": "Sollfege Smart Electronics IPO",
-    "isin": "INE17HG01015",
-    "industry": "Electric Equipment",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 55,
-      "max": 55
-    },
-    "lotsize": 2000,
-    "minimumQuantity": 4000,
-    "cutoffPrice": 55,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 22,
-    "totalSubscription": "2.19",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 2.19
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.366Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "KFIN TECHNOLOGIES LIMITED",
-    "registrarInfo": {
-      "name": "KFIN TECHNOLOGIES LIMITED",
-      "email": "einward.ris@kfintech.com",
-      "contact_name": "Mr. M Murali Krishna",
-      "contact_number": "+91 40 6716 2222",
-      "website": "https://www.kfintech.com/",
-      "registrar": "KFIN"
-    },
-    "rhpUrl": null,
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.366Z"
-  },
-  {
-    "ipoId": "omara-ventures-india-limited-ipo",
-    "Symbol": "OMARA",
-    "companyName": "Omara Ventures India IPO",
-    "ipoName": "Omara Ventures India IPO",
-    "isin": "INE1IA801011",
+    "ipoId": "aditya-creative-ornaments-limited-ipo",
+    "Symbol": "ACOL",
+    "companyName": "Aditya Creative Ornaments IPO",
+    "ipoName": "Aditya Creative Ornaments IPO",
+    "isin": "INE1V0J01013",
     "industry": "Diamond & Jewellery",
     "issueType": "SME",
     "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 296,
-      "max": 311
-    },
-    "lotsize": 400,
-    "minimumQuantity": 800,
-    "cutoffPrice": 311,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 42,
-    "totalSubscription": "1.11",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 1.11
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.367Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "BIGSHARE SERVICES PRIVATE LIMITED",
-    "registrarInfo": {
-      "name": "BIGSHARE SERVICES PRIVATE LIMITED",
-      "email": "ipo@bigshareonline.com",
-      "contact_name": "Vinayak Morbale",
-      "contact_number": "022 6263 8200",
-      "website": "https://www.bigshareonline.com/",
-      "registrar": "BIGSHARE"
-    },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/Omara_DraftProspectus_compressed.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.367Z"
-  },
-  {
-    "ipoId": "sjp-ultrasonic-limited-ipo",
-    "Symbol": "SJP",
-    "companyName": "SJP Ultrasonic IPO",
-    "ipoName": "SJP Ultrasonic IPO",
-    "isin": "INE0S4601017",
-    "industry": "Plastic Products",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 67,
-      "max": 67
-    },
-    "lotsize": 2000,
-    "minimumQuantity": 4000,
-    "cutoffPrice": 67,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 23,
-    "totalSubscription": "1.86",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 1.86
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.367Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "MAASHITLA SECURITIES PRIVATE LIMITED",
-    "registrarInfo": {
-      "name": "MAASHITLA SECURITIES PRIVATE LIMITED",
-      "email": "investor.ipo@maashitla.com",
-      "contact_name": "Mukul Agrawal",
-      "contact_number": "+91 011-47581432",
-      "website": "https://maashitla.com/",
-      "registrar": "MAASHITLA SECURITIES"
-    },
-    "rhpUrl": null,
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.367Z"
-  },
-  {
-    "ipoId": "dove-soft-limited-ipo",
-    "Symbol": "DSL",
-    "companyName": "Dove Soft IPO",
-    "ipoName": "Dove Soft IPO",
-    "isin": "INE0NXJ01016",
-    "industry": "SME Growth Enterprise",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 104,
-      "max": 111
-    },
-    "lotsize": 1200,
-    "minimumQuantity": 2400,
-    "cutoffPrice": 111,
-    "faceValue": 10,
-    "opendate": "2026-09-30T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 73,
-    "totalSubscription": "1.43",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 1.43
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.383Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "PURVA SHAREGISTRY (INDIA) PRIVATE LIMITED",
-    "registrarInfo": {
-      "name": "PURVA SHAREGISTRY (INDIA) PRIVATE LIMITED",
-      "email": "newissue@purvashare.com",
-      "contact_name": "Deepali Dhuri",
-      "contact_number": "022 4961 4132",
-      "website": "https://www.purvashare.com/",
-      "registrar": "PURVA SHAREGISTRY"
-    },
-    "rhpUrl": "https://dovesoft.io/images/investor/RHP.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.383Z"
-  },
-  {
-    "ipoId": "everestims-technologies-limited-ipo",
-    "Symbol": "EIMS",
-    "companyName": "EverestIMS Technologies IPO",
-    "ipoName": "EverestIMS Technologies IPO",
-    "isin": "INE0YUW01020",
-    "industry": "IT - Software",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 80,
-      "max": 85
-    },
-    "lotsize": 1600,
-    "minimumQuantity": 3200,
-    "cutoffPrice": 85,
-    "faceValue": 10,
-    "opendate": "2026-09-29T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 48,
-    "totalSubscription": "292.21",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 292.21
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.368Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "MAASHITLA SECURITIES PRIVATE LIMITED",
-    "registrarInfo": {
-      "name": "MAASHITLA SECURITIES PRIVATE LIMITED",
-      "email": "ipo@maashitla.com",
-      "contact_name": "Mr. Mukul Agrawal",
-      "contact_number": "+91 11-47581432",
-      "website": "https://maashitla.com/",
-      "registrar": "MAASHITLA"
-    },
-    "rhpUrl": "https://everestims.com/assets/docs/EverestIMS_Technologies/rhp/EverestIMS_RHP_21092026.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.368Z"
-  },
-  {
-    "ipoId": "shree-tnb-polymers-limited-ipo",
-    "Symbol": "SHREETNB",
-    "companyName": "Shree TNB Polymers IPO",
-    "ipoName": "Shree TNB Polymers IPO",
-    "isin": "INE935K01018",
-    "industry": "Plastic Products",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 50,
-      "max": 53
-    },
-    "lotsize": 2000,
-    "minimumQuantity": 4000,
-    "cutoffPrice": 53,
-    "faceValue": 10,
-    "opendate": "2026-09-28T00:00:00.000Z",
-    "closedate": "2026-10-05T00:00:00.000Z",
-    "allotmentdate": "2026-10-07T00:00:00.000Z",
-    "refunddate": "2026-10-07T00:00:00.000Z",
-    "listingdate": "2026-10-08T00:00:00.000Z",
-    "mandatedate": "2026-11-16T00:00:00.000Z",
-    "issuesize": 31,
-    "totalSubscription": "2.38",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 2.38
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.491Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "MUFG INTIME INDIA PRIVATE LIMITED",
-    "registrarInfo": {
-      "name": "MUFG INTIME INDIA PRIVATE LIMITED",
-      "email": "shreetnb.smeipo@in.mpms.mufg.com",
-      "contact_name": "Ms. Shanti Gopalkrishnan",
-      "contact_number": "+918108114949",
-      "website": "https://in.mpms.mufg.com/",
-      "registrar": "MUFG"
-    },
-    "rhpUrl": "https://www.shreetnbpolymers.in/investor-pdf/01M34R00M95SSVD0BVECEBFCCR.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.491Z"
-  },
-  {
-    "ipoId": "green-asia-impex-limited-ipo",
-    "Symbol": "GREENASIA",
-    "companyName": "Green Asia Impex IPO",
-    "ipoName": "Green Asia Impex IPO",
-    "isin": "INE1WDS01018",
-    "industry": "Agriculture",
-    "issueType": "SME",
-    "exchange": [
       "NSE"
     ],
     "priceband": {
-      "min": 84,
-      "max": 89
-    },
-    "lotsize": 1600,
-    "minimumQuantity": 3200,
-    "cutoffPrice": 89,
-    "faceValue": 10,
-    "opendate": "2026-09-24T00:00:00.000Z",
-    "closedate": "2026-10-01T00:00:00.000Z",
-    "allotmentdate": "2026-10-06T00:00:00.000Z",
-    "refunddate": "2026-10-06T00:00:00.000Z",
-    "listingdate": "2026-10-07T00:00:00.000Z",
-    "mandatedate": "2026-11-12T00:00:00.000Z",
-    "issuesize": 60,
-    "totalSubscription": "1.42",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 1.42
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.490Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "Bigshare Services Private Limited",
-    "registrarInfo": {
-      "name": "Bigshare Services Private Limited",
-      "email": "ipo@bigshareonline.com",
-      "contact_name": "Aniket Seebag",
-      "contact_number": "022 6263 8200",
-      "website": "https://www.bigshareonline.com/",
-      "registrar": "Bigshare "
-    },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/GAIL_RHP_1789799314.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.490Z"
-  },
-  {
-    "ipoId": "vans-electroengineerings-limited-ipo",
-    "Symbol": "VANS",
-    "companyName": "Vans Electroengineerings IPO",
-    "ipoName": "Vans Electroengineerings IPO",
-    "isin": "INE2SO401011",
-    "industry": "Engineering",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 112,
-      "max": 118
+      "min": 101,
+      "max": 106
     },
     "lotsize": 1200,
     "minimumQuantity": 2400,
-    "cutoffPrice": 118,
+    "cutoffPrice": 106,
     "faceValue": 10,
-    "opendate": "2026-09-29T00:00:00.000Z",
-    "closedate": "2026-10-01T00:00:00.000Z",
-    "allotmentdate": "2026-10-06T00:00:00.000Z",
-    "refunddate": "2026-10-06T00:00:00.000Z",
-    "listingdate": "2026-10-07T00:00:00.000Z",
-    "mandatedate": "2026-11-12T00:00:00.000Z",
-    "issuesize": 34,
-    "totalSubscription": "725.05",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 725.05
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.484Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "BIGSHARE SERVICES PRIVATE LIMITED",
-    "registrarInfo": {
-      "name": "BIGSHARE SERVICES PRIVATE LIMITED",
-      "email": "ipo@bigshareonline.com",
-      "contact_name": "Aniket Seebag",
-      "contact_number": "+91 22 6263 8200",
-      "website": "https://www.bigshareonline.com/",
-      "registrar": "BIGSHARE"
-    },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/rhp_vans_electroengineering_limited.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.484Z"
-  },
-  {
-    "ipoId": "papadmalji-agro-foods-limited-ipo",
-    "Symbol": "PAPADMALJI",
-    "companyName": "Papadmalji Agro Foods IPO",
-    "ipoName": "Papadmalji Agro Foods IPO",
-    "isin": "INE1V7901010",
-    "industry": "Consumer Food",
-    "issueType": "SME",
-    "exchange": [
-      "NSE"
-    ],
-    "priceband": {
-      "min": 69,
-      "max": 72
-    },
-    "lotsize": 1600,
-    "minimumQuantity": 3200,
-    "cutoffPrice": 72,
-    "faceValue": 10,
-    "opendate": "2026-09-29T00:00:00.000Z",
-    "closedate": "2026-10-01T00:00:00.000Z",
-    "allotmentdate": "2026-10-06T00:00:00.000Z",
-    "refunddate": "2026-10-06T00:00:00.000Z",
-    "listingdate": "2026-10-07T00:00:00.000Z",
-    "mandatedate": "2026-11-12T00:00:00.000Z",
-    "issuesize": 20,
-    "totalSubscription": "3.21",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 3.21
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.488Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "MAS Services Limited",
-    "registrarInfo": {
-      "name": "MAS Services Limited",
-      "email": "ipo@masserv.com",
-      "contact_name": "Mr. N. C. Pal",
-      "contact_number": " 011 4132 0335",
-      "website": "https://www.masserv.com/",
-      "registrar": "MAS"
-    },
-    "rhpUrl": null,
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.488Z"
-  },
-  {
-    "ipoId": "black-opal-consultants-limited-ipo",
-    "Symbol": "BLACKOPAL",
-    "companyName": "Black Opal Consultants IPO",
-    "ipoName": "Black Opal Consultants IPO",
-    "isin": "INE0M3101012",
-    "industry": "Construction - Real Estate",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 185,
-      "max": 197
-    },
-    "lotsize": 600,
-    "minimumQuantity": 1200,
-    "cutoffPrice": 197,
-    "faceValue": 10,
-    "opendate": "2026-09-29T00:00:00.000Z",
-    "closedate": "2026-10-01T00:00:00.000Z",
-    "allotmentdate": "2026-10-06T00:00:00.000Z",
-    "refunddate": "2026-10-06T00:00:00.000Z",
-    "listingdate": "2026-10-07T00:00:00.000Z",
-    "mandatedate": "2026-11-12T00:00:00.000Z",
+    "opendate": "2026-12-09T00:00:00.000Z",
+    "closedate": "2026-12-11T00:00:00.000Z",
+    "allotmentdate": "2026-12-15T00:00:00.000Z",
+    "refunddate": "2026-12-15T00:00:00.000Z",
+    "listingdate": "2026-12-16T00:00:00.000Z",
+    "mandatedate": "2027-01-22T00:00:00.000Z",
     "issuesize": 55,
-    "totalSubscription": "85.26",
+    "totalSubscription": "1.48",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 85.26
+      "total": 1.48
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.490Z",
+      "lastupdated": "2026-12-12T16:09:43.326Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "SKYLINE FINANCIAL SERVICES PRIVATE LIMITED",
+    "registrar": "Integrated Registry Management Services Private Limited ",
     "registrarInfo": {
-      "name": "SKYLINE FINANCIAL SERVICES PRIVATE LIMITED",
-      "email": "ipo@skylinerta.com",
-      "contact_name": "Mr. Anuj Rana ",
-      "contact_number": "011- 40450193-97",
-      "website": "https://www.skylinerta.com/",
-      "registrar": "SKYLINE"
+      "name": "Integrated Registry Management Services Private Limited ",
+      "email": "smeipo@integratedindia.in",
+      "contact_name": "S Giridhar",
+      "contact_number": "+91 080-23460815",
+      "website": "https://www.integratedregistry.in/",
+      "registrar": "INTEGRATED"
     },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/RHP_Black Opal Consultants Limited.pdf",
+    "rhpUrl": "https://www.svkfinvalue.com/wp-content/uploads/2026/08/Red_Herring_Prospectus.pdf",
     "status": "CLOSED",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.490Z"
+    "lastupdated": "2026-12-12T16:09:43.326Z"
   },
   {
-    "ipoId": "acme-universal-safezone-9-limited-ipo",
-    "Symbol": "ACMEUNIV",
-    "companyName": "Acme Universal Safezone 9 IPO",
-    "ipoName": "Acme Universal Safezone 9 IPO",
-    "isin": "INE1KUL01020",
-    "industry": "Footwear",
+    "ipoId": "sobo-films-holdings-limited-ipo",
+    "Symbol": "SOBO",
+    "companyName": "Sobo Films Holdings IPO",
+    "ipoName": "Sobo Films Holdings IPO",
+    "isin": "INE1NXX01015",
+    "industry": "SME Growth Enterprise",
     "issueType": "SME",
     "exchange": [
       "BSE"
     ],
     "priceband": {
-      "min": 65,
-      "max": 71
+      "min": 81,
+      "max": 81
     },
     "lotsize": 1600,
     "minimumQuantity": 3200,
-    "cutoffPrice": 71,
+    "cutoffPrice": 81,
     "faceValue": 10,
-    "opendate": "2026-09-28T00:00:00.000Z",
-    "closedate": "2026-09-30T00:00:00.000Z",
-    "allotmentdate": "2026-10-05T00:00:00.000Z",
-    "refunddate": "2026-10-05T00:00:00.000Z",
-    "listingdate": "2026-10-06T00:00:00.000Z",
-    "mandatedate": "2026-11-11T00:00:00.000Z",
-    "issuesize": 36,
-    "totalSubscription": "17.81",
+    "opendate": "2026-12-09T00:00:00.000Z",
+    "closedate": "2026-12-11T00:00:00.000Z",
+    "allotmentdate": "2026-12-15T00:00:00.000Z",
+    "refunddate": "2026-12-15T00:00:00.000Z",
+    "listingdate": "2026-12-16T00:00:00.000Z",
+    "mandatedate": "2027-01-22T00:00:00.000Z",
+    "issuesize": 27,
+    "totalSubscription": "1.48",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 17.81
+      "total": 1.48
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.491Z",
+      "lastupdated": "2026-12-12T16:09:43.329Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "MAASHITLA SECURITIES PRIVATE LIMITED",
+    "registrar": "BIGSHARE SERVICES PRIVATE LIMITED",
     "registrarInfo": {
-      "name": "MAASHITLA SECURITIES PRIVATE LIMITED",
-      "email": "investor.ipo@maashitla.com",
-      "contact_name": "Mukul Agrawal",
-      "contact_number": "+91 011 4758 1432 ",
-      "website": "https://maashitla.com/",
-      "registrar": "MAASHITLA "
+      "name": "BIGSHARE SERVICES PRIVATE LIMITED",
+      "email": "ipo@bigshareonline.com",
+      "contact_name": "Babu Rapheal C.",
+      "contact_number": "022-6263-8200",
+      "website": "https://www.bigshareonline.com/",
+      "registrar": "BIGSHARE"
     },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/1_RHP_ACME_22092026.pdf",
+    "rhpUrl": null,
     "status": "CLOSED",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.491Z"
+    "lastupdated": "2026-12-12T16:09:43.329Z"
   },
   {
-    "ipoId": "srit-india-limited-ipo",
-    "Symbol": "SRIT",
-    "companyName": "SRIT India IPO",
-    "ipoName": "SRIT India IPO",
-    "isin": "INE307K01028",
-    "industry": "IT - Software",
+    "ipoId": "incred-holdings-limited-ipo",
+    "Symbol": "INCRDFIN",
+    "companyName": "InCred Holdings IPO",
+    "ipoName": "InCred Holdings IPO",
+    "isin": "INE732W01014",
+    "industry": "Finance - NBFC",
     "issueType": "Mainboard",
     "exchange": [
       "BSE,NSE"
@@ -2053,198 +1469,463 @@ export const FALLBACK_IPOS = [
     "lotsize": 115,
     "minimumQuantity": 115,
     "cutoffPrice": 130,
-    "faceValue": 5,
-    "opendate": "2026-09-28T00:00:00.000Z",
-    "closedate": "2026-09-30T00:00:00.000Z",
-    "allotmentdate": "2026-10-05T00:00:00.000Z",
-    "refunddate": "2026-10-05T00:00:00.000Z",
-    "listingdate": "2026-10-06T00:00:00.000Z",
-    "mandatedate": "2026-11-11T00:00:00.000Z",
-    "issuesize": 218,
-    "totalSubscription": "102.47",
+    "faceValue": 10,
+    "opendate": "2026-12-09T00:00:00.000Z",
+    "closedate": "2026-12-11T00:00:00.000Z",
+    "allotmentdate": "2026-12-15T00:00:00.000Z",
+    "refunddate": "2026-12-15T00:00:00.000Z",
+    "listingdate": "2026-12-16T00:00:00.000Z",
+    "mandatedate": "2027-01-22T00:00:00.000Z",
+    "issuesize": 1494,
+    "totalSubscription": "4.34",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 102.47
+      "total": 4.34
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.491Z",
+      "lastupdated": "2026-12-12T16:09:43.326Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "KFin Technologies Limited",
+    "registrar": "MUFG Intime India Private Limited",
     "registrarInfo": {
-      "name": "KFin Technologies Limited",
-      "email": "srit.ipo@kfintech.com",
-      "contact_name": "M Murali Krishna",
-      "contact_number": "912249620337",
-      "website": "https://www.kfintech.com/",
-      "registrar": "KFin"
+      "name": "MUFG Intime India Private Limited",
+      "email": "incredholdings.ipo@in.mpms.mufg.com",
+      "contact_name": "Shanti Gopalkrishnan",
+      "contact_number": "+91 810 811 4949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
     },
-    "rhpUrl": "https://static1.squarespace.com/static/64bf881ed10e9e2c82cb9367/t/6ab39d3507e7c86aadbbfaf8/1790156118227/Red+Herring+Prospectus%28RHP%29.pdf",
+    "rhpUrl": "https://www.incredholdings.com/doc/Investor%20Relation/Others/InCred%20Holdings%20Limited%20-%20Red%20Herring%20Prospectus.pdf",
     "status": "CLOSED",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.491Z"
+    "lastupdated": "2026-12-12T16:09:43.326Z"
   },
   {
-    "ipoId": "shivchem-agro-limited-ipo",
-    "Symbol": "SHIVCHEM",
-    "companyName": "Shivchem Agro IPO",
-    "ipoName": "Shivchem Agro IPO",
-    "isin": "INE18CU01023",
-    "industry": "Pesticides & Agrochemicals",
-    "issueType": "SME",
-    "exchange": [
-      "BSE"
-    ],
-    "priceband": {
-      "min": 59,
-      "max": 62
-    },
-    "lotsize": 2000,
-    "minimumQuantity": 4000,
-    "cutoffPrice": 62,
-    "faceValue": 5,
-    "opendate": "2026-09-28T00:00:00.000Z",
-    "closedate": "2026-09-30T00:00:00.000Z",
-    "allotmentdate": "2026-10-05T00:00:00.000Z",
-    "refunddate": "2026-10-05T00:00:00.000Z",
-    "listingdate": "2026-10-06T00:00:00.000Z",
-    "mandatedate": "2026-11-11T00:00:00.000Z",
-    "issuesize": 14,
-    "totalSubscription": "3.25",
-    "subscription": {
-      "qib": 0,
-      "nii": 0,
-      "retail": 0,
-      "total": 3.25
-    },
-    "gmp": {
-      "price": 0,
-      "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.491Z",
-      "source": "Upstox Primary Feed"
-    },
-    "registrar": "MAASHITLA SECURITIES PRIVATE LIMITED ",
-    "registrarInfo": {
-      "name": "MAASHITLA SECURITIES PRIVATE LIMITED ",
-      "email": "investor.ipo@maashitla.com",
-      "contact_name": "Mukul Agrawal",
-      "contact_number": "011 47581432",
-      "website": "https://maashitla.com/",
-      "registrar": "MAASHITLA "
-    },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/Red Herring Prospectus_compressed.pdf",
-    "status": "CLOSED",
-    "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.491Z"
-  },
-  {
-    "ipoId": "shah-investors-home-limited-ipo",
-    "Symbol": "SHAHINVEST",
-    "companyName": "Shah Investor’s Home IPO",
-    "ipoName": "Shah Investor’s Home IPO",
-    "isin": "INE029N01014",
-    "industry": "Finance - Housing",
+    "ipoId": "veritas-finance-limited-ipo",
+    "Symbol": "VERITASFIN",
+    "companyName": "Veritas Finance IPO",
+    "ipoName": "Veritas Finance IPO",
+    "isin": "INE448U01011",
+    "industry": "Finance - NBFC",
     "issueType": "Mainboard",
     "exchange": [
       "BSE,NSE"
     ],
     "priceband": {
-      "min": 159,
-      "max": 167
+      "min": 333,
+      "max": 351
     },
-    "lotsize": 85,
-    "minimumQuantity": 85,
-    "cutoffPrice": 167,
+    "lotsize": 42,
+    "minimumQuantity": 42,
+    "cutoffPrice": 351,
     "faceValue": 10,
-    "opendate": "2026-09-28T00:00:00.000Z",
-    "closedate": "2026-09-30T00:00:00.000Z",
-    "allotmentdate": "2026-10-05T00:00:00.000Z",
-    "refunddate": "2026-10-05T00:00:00.000Z",
-    "listingdate": "2026-10-06T00:00:00.000Z",
-    "mandatedate": "2026-11-11T00:00:00.000Z",
-    "issuesize": 90,
-    "totalSubscription": "43.67",
+    "opendate": "2026-12-09T00:00:00.000Z",
+    "closedate": "2026-12-11T00:00:00.000Z",
+    "allotmentdate": "2026-12-15T00:00:00.000Z",
+    "refunddate": "2026-12-15T00:00:00.000Z",
+    "listingdate": "2026-12-16T00:00:00.000Z",
+    "mandatedate": "2027-01-22T00:00:00.000Z",
+    "issuesize": 1183,
+    "totalSubscription": "1.05",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 43.67
+      "total": 1.05
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.606Z",
+      "lastupdated": "2026-12-12T16:09:43.329Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "MUFG INTIME INDIA PRIVATE LIMITED",
+    "registrar": "KFin Technologies Limited",
     "registrarInfo": {
-      "name": "MUFG INTIME INDIA PRIVATE LIMITED",
-      "email": "shahInvestors.ipo@in.mpms.mufg.com",
-      "contact_name": "Shanti Gopalkrishnan",
-      "contact_number": "+91 8108114949",
-      "website": "https://in.mpms.mufg.com/",
-      "registrar": "MUFG"
+      "name": "KFin Technologies Limited",
+      "email": "veritas.ipo@kfintech.com",
+      "contact_name": "Williams R",
+      "contact_number": "+91 40 6716 2222/ 18003094001",
+      "website": "https://www.kfintech.com/",
+      "registrar": "K Fintech"
     },
-    "rhpUrl": "https://www.chittorgarh.net/reports/ipo_notes/shah-investors-home-ltd_rhp.pdf",
+    "rhpUrl": "https://www.veritasfin.in/rhp/Project%20Phoenix%20-%20RHP%20(Filing%20version)%20(revised%20signed)%20December%203,%202026.pdf",
     "status": "CLOSED",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.606Z"
+    "lastupdated": "2026-12-12T16:09:43.329Z"
   },
   {
-    "ipoId": "pind-hospitality-limited-ipo",
-    "Symbol": "PIND",
-    "companyName": "Pind Hospitality IPO",
-    "ipoName": "Pind Hospitality IPO",
-    "isin": "INE0RNF01016",
-    "industry": "Hotel",
+    "ipoId": "mehta-hitech-industries-limited-ipo",
+    "Symbol": "MEHTAHITEC",
+    "companyName": "Mehta Hitech Industries IPO",
+    "ipoName": "Mehta Hitech Industries IPO",
+    "isin": "INE1FZX01016",
+    "industry": "Engineering - Industrial Equipments",
+    "issueType": "Mainboard",
+    "exchange": [
+      "BSE,NSE"
+    ],
+    "priceband": {
+      "min": 225,
+      "max": 240
+    },
+    "lotsize": 60,
+    "minimumQuantity": 60,
+    "cutoffPrice": 240,
+    "faceValue": 10,
+    "opendate": "2026-12-08T00:00:00.000Z",
+    "closedate": "2026-12-10T00:00:00.000Z",
+    "allotmentdate": "2026-12-14T00:00:00.000Z",
+    "refunddate": "2026-12-14T00:00:00.000Z",
+    "listingdate": "2026-12-15T00:00:00.000Z",
+    "mandatedate": "2027-01-21T00:00:00.000Z",
+    "issuesize": 153,
+    "totalSubscription": "81.75",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 81.75
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:43.293Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "KFIN TECHNOLOGIES LIMITED ",
+    "registrarInfo": {
+      "name": "KFIN TECHNOLOGIES LIMITED ",
+      "email": "mehta.ipo@kfintech.com",
+      "contact_name": "M. Murali Krishna",
+      "contact_number": "+91 40 67162222",
+      "website": "https://www.kfintech.com/",
+      "registrar": "K Fintech"
+    },
+    "rhpUrl": "https://mehtaindia.com/wp-content/uploads/2026/11/RHP-and-Abridged-Prospectus.pdf",
+    "status": "CLOSED",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:43.293Z"
+  },
+  {
+    "ipoId": "milestone-gears-limited-ipo",
+    "Symbol": "MILEGEARS",
+    "companyName": "Milestone Gears IPO",
+    "ipoName": "Milestone Gears IPO",
+    "isin": "INE1V5E01021",
+    "industry": "Auto Ancillary & Automobile",
+    "issueType": "Mainboard",
+    "exchange": [
+      "BSE,NSE"
+    ],
+    "priceband": {
+      "min": 211,
+      "max": 222
+    },
+    "lotsize": 67,
+    "minimumQuantity": 67,
+    "cutoffPrice": 222,
+    "faceValue": 2,
+    "opendate": "2026-12-08T00:00:00.000Z",
+    "closedate": "2026-12-10T00:00:00.000Z",
+    "allotmentdate": "2026-12-14T00:00:00.000Z",
+    "refunddate": "2026-12-14T00:00:00.000Z",
+    "listingdate": "2026-12-15T00:00:00.000Z",
+    "mandatedate": "2027-01-21T00:00:00.000Z",
+    "issuesize": 975,
+    "totalSubscription": "0.99",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 0.99
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:43.334Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "KFin Technologies Limited ",
+    "registrarInfo": {
+      "name": "KFin Technologies Limited ",
+      "email": "milestone.ipo@kfintech.com",
+      "contact_name": "Williams R",
+      "contact_number": " +91 40 6716 2222 / 1800 3094001",
+      "website": "https://www.kfintech.com/",
+      "registrar": "K FINTECH"
+    },
+    "rhpUrl": "https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf",
+    "status": "CLOSED",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:43.334Z"
+  },
+  {
+    "ipoId": "mother-agri-food-limited-ipo",
+    "Symbol": "MOTHERAGRI",
+    "companyName": "Mother Agri Food IPO",
+    "ipoName": "Mother Agri Food IPO",
+    "isin": "INE0ROK01014",
+    "industry": "Agriculture",
     "issueType": "SME",
     "exchange": [
       "BSE"
     ],
     "priceband": {
-      "min": 93,
-      "max": 99
+      "min": 40,
+      "max": 42
     },
-    "lotsize": 1200,
-    "minimumQuantity": 2400,
-    "cutoffPrice": 99,
+    "lotsize": 3000,
+    "minimumQuantity": 6000,
+    "cutoffPrice": 42,
     "faceValue": 10,
-    "opendate": "2026-09-28T00:00:00.000Z",
-    "closedate": "2026-09-30T00:00:00.000Z",
-    "allotmentdate": "2026-10-05T00:00:00.000Z",
-    "refunddate": "2026-10-05T00:00:00.000Z",
-    "listingdate": "2026-10-06T00:00:00.000Z",
-    "mandatedate": "2026-11-11T00:00:00.000Z",
-    "issuesize": 18,
-    "totalSubscription": "4.1",
+    "opendate": "2026-12-08T00:00:00.000Z",
+    "closedate": "2026-12-10T00:00:00.000Z",
+    "allotmentdate": "2026-12-14T00:00:00.000Z",
+    "refunddate": "2026-12-14T00:00:00.000Z",
+    "listingdate": "2026-12-15T00:00:00.000Z",
+    "mandatedate": "2027-01-21T00:00:00.000Z",
+    "issuesize": 26,
+    "totalSubscription": "3.83",
     "subscription": {
       "qib": 0,
       "nii": 0,
       "retail": 0,
-      "total": 4.1
+      "total": 3.83
     },
     "gmp": {
       "price": 0,
       "percentage": 0,
-      "lastupdated": "2026-10-06T03:57:02.605Z",
+      "lastupdated": "2026-12-12T16:09:43.326Z",
       "source": "Upstox Primary Feed"
     },
-    "registrar": "BIGSHARE SERVICES PRIVATE LIMITED",
+    "registrar": "PURVA SHAREGISTRY (INDIA) PRIVATE LIMITED",
     "registrarInfo": {
-      "name": "BIGSHARE SERVICES PRIVATE LIMITED",
-      "email": "ipo@bigshareonline.com",
-      "contact_name": "Babu Rapheal C",
-      "contact_number": " +91 22 62638200",
-      "website": "https://www.bigshareonline.com/",
-      "registrar": "BIGSHARE "
+      "name": "PURVA SHAREGISTRY (INDIA) PRIVATE LIMITED",
+      "email": "newissue@purvashare.com",
+      "contact_name": "Ms. Deepali Gaonkar",
+      "contact_number": "022-49614132",
+      "website": "https://www.purvashare.com/",
+      "registrar": "PURVA"
     },
-    "rhpUrl": "https://assets.upstox.com/ipo/documents/rhp/1. RHP - BSE_19.09.2026_compressed.pdf",
+    "rhpUrl": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
     "status": "CLOSED",
     "source": "upstox_live_api",
-    "lastupdated": "2026-10-06T03:57:02.605Z"
+    "lastupdated": "2026-12-12T16:09:43.326Z"
+  },
+  {
+    "ipoId": "cloud-interiors-limited-ipo",
+    "Symbol": "CLOUD",
+    "companyName": "Cloud Interiors IPO",
+    "ipoName": "Cloud Interiors IPO",
+    "isin": "INE2P8501025",
+    "industry": "Construction - Real Estate",
+    "issueType": "SME",
+    "exchange": [
+      "BSE"
+    ],
+    "priceband": {
+      "min": 64,
+      "max": 66
+    },
+    "lotsize": 2000,
+    "minimumQuantity": 4000,
+    "cutoffPrice": 66,
+    "faceValue": 5,
+    "opendate": "2026-12-07T00:00:00.000Z",
+    "closedate": "2026-12-09T00:00:00.000Z",
+    "allotmentdate": "2026-12-11T00:00:00.000Z",
+    "refunddate": "2026-12-11T00:00:00.000Z",
+    "listingdate": "2026-12-14T00:00:00.000Z",
+    "mandatedate": "2027-01-20T00:00:00.000Z",
+    "issuesize": 43,
+    "totalSubscription": "21.17",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 21.17
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:43.458Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "BIGSHARE SERVICE PRIVATE LIMITED",
+    "registrarInfo": {
+      "name": "BIGSHARE SERVICE PRIVATE LIMITED",
+      "email": "ipo@bigshareonline.com",
+      "contact_name": "Mr. Vinayak Morbale",
+      "contact_number": "+91 22 62638200",
+      "website": "https://www.bigshareonline.com/",
+      "registrar": "BIGSHARE"
+    },
+    "rhpUrl": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
+    "status": "CLOSED",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:43.458Z"
+  },
+  {
+    "ipoId": "yogiraj-powertech-limited-ipo",
+    "Symbol": "YOGIRAJ",
+    "companyName": "Yogiraj Powertech IPO",
+    "ipoName": "Yogiraj Powertech IPO",
+    "isin": "INE22RC01013",
+    "industry": "Engineering - Construction",
+    "issueType": "SME",
+    "exchange": [
+      "NSE"
+    ],
+    "priceband": {
+      "min": 81,
+      "max": 81
+    },
+    "lotsize": 1600,
+    "minimumQuantity": 3200,
+    "cutoffPrice": 81,
+    "faceValue": 10,
+    "opendate": "2026-12-07T00:00:00.000Z",
+    "closedate": "2026-12-09T00:00:00.000Z",
+    "allotmentdate": "2026-12-11T00:00:00.000Z",
+    "refunddate": "2026-12-11T00:00:00.000Z",
+    "listingdate": "2026-12-14T00:00:00.000Z",
+    "mandatedate": "2027-01-20T00:00:00.000Z",
+    "issuesize": 52,
+    "totalSubscription": "1.8",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 1.8
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:43.471Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "INTEGRATED REGISTRY MANAGEMENT SERVICES PRIVATE LIMITED",
+    "registrarInfo": {
+      "name": "INTEGRATED REGISTRY MANAGEMENT SERVICES PRIVATE LIMITED",
+      "email": "smeipo@integratedindia.in",
+      "contact_name": "Mr. S. Giridhar",
+      "contact_number": "080-23460815/816/817/818 ",
+      "website": "https://www.integratedregistry.in/",
+      "registrar": "INTEGRATED"
+    },
+    "rhpUrl": null,
+    "status": "CLOSED",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:43.471Z"
+  },
+  {
+    "ipoId": "gujarat-victory-forging-limited-ipo",
+    "Symbol": "GUJVICTORY",
+    "companyName": "Gujarat Victory Forging IPO",
+    "ipoName": "Gujarat Victory Forging IPO",
+    "isin": "INE2CH301028",
+    "industry": "Metal - Non Ferrous",
+    "issueType": "Mainboard",
+    "exchange": [
+      "BSE,NSE"
+    ],
+    "priceband": {
+      "min": 142,
+      "max": 152
+    },
+    "lotsize": 98,
+    "minimumQuantity": 98,
+    "cutoffPrice": 152,
+    "faceValue": 10,
+    "opendate": "2026-12-07T00:00:00.000Z",
+    "closedate": "2026-12-09T00:00:00.000Z",
+    "allotmentdate": "2026-12-11T00:00:00.000Z",
+    "refunddate": "2026-12-11T00:00:00.000Z",
+    "listingdate": "2026-12-14T00:00:00.000Z",
+    "mandatedate": "2027-01-20T00:00:00.000Z",
+    "issuesize": 281,
+    "totalSubscription": "2.94",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 2.94
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:43.500Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "KFin Technologies Limited",
+    "registrarInfo": {
+      "name": "KFin Technologies Limited",
+      "email": "gvfl.ipo@kfintech.com",
+      "contact_name": "Williams R",
+      "contact_number": "+91 40 6716 2222/180 0309 4001",
+      "website": "https://www.kfintech.com/",
+      "registrar": "K FINTECH"
+    },
+    "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-rhp_80600.html",
+    "status": "CLOSED",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:43.500Z"
+  },
+  {
+    "ipoId": "shreyas-fabtech-limited-ipo",
+    "Symbol": "SFABTECH",
+    "companyName": "Shreyas Fabtech IPO",
+    "ipoName": "Shreyas Fabtech IPO",
+    "isin": "INE0QB701013",
+    "industry": "Steel & Iron Products",
+    "issueType": "SME",
+    "exchange": [
+      "NSE"
+    ],
+    "priceband": {
+      "min": 66,
+      "max": 70
+    },
+    "lotsize": 2000,
+    "minimumQuantity": 4000,
+    "cutoffPrice": 70,
+    "faceValue": 10,
+    "opendate": "2026-12-07T00:00:00.000Z",
+    "closedate": "2026-12-09T00:00:00.000Z",
+    "allotmentdate": "2026-12-11T00:00:00.000Z",
+    "refunddate": "2026-12-11T00:00:00.000Z",
+    "listingdate": "2026-12-14T00:00:00.000Z",
+    "mandatedate": "2027-01-20T00:00:00.000Z",
+    "issuesize": 40,
+    "totalSubscription": "7.6",
+    "subscription": {
+      "qib": 0,
+      "nii": 0,
+      "retail": 0,
+      "total": 7.6
+    },
+    "gmp": {
+      "price": 0,
+      "percentage": 0,
+      "lastupdated": "2026-12-12T16:09:43.470Z",
+      "source": "Upstox Primary Feed"
+    },
+    "registrar": "MUFG INTIME INDIA PRIVATE LIMITED",
+    "registrarInfo": {
+      "name": "MUFG INTIME INDIA PRIVATE LIMITED",
+      "email": "shreyasfabtech.smeipo@linkintime.co.in",
+      "contact_name": "Ms. Shanti Gopalkrishnan",
+      "contact_number": "+91 810 811 4949",
+      "website": "https://in.mpms.mufg.com/",
+      "registrar": "MUFG"
+    },
+    "rhpUrl": null,
+    "status": "CLOSED",
+    "source": "upstox_live_api",
+    "lastupdated": "2026-12-12T16:09:43.470Z"
   }
 ];

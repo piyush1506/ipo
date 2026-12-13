@@ -6,10 +6,70 @@ const getApiBase = () => {
   return (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'https://api.pkctechs.in').replace(/\/$/, '');
 };
 
-const STORAGE_KEY = 'pkc_ipos_cache_v2';
+const STORAGE_KEY = 'pkc_ipos_cache_v3';
 const DETAILS_STORAGE_PREFIX = 'pkc_ipo_detail_';
 const CACHE_FRESH_TTL = 3 * 60 * 1000; // 3 minutes fresh TTL
 const CACHE_MAX_AGE = 24 * 60 * 60 * 1000; // 24 hours stale fallback
+
+function toIndiaIsoDate(value) {
+  if (!value || value === 'null' || value === '0000-00-00') return null;
+  if (typeof value === 'string') {
+    const match = value.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (match) return match[1];
+  }
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime()) || d.getUTCFullYear() <= 1970) return null;
+  return d.toISOString().slice(0, 10);
+}
+
+function getIndiaTodayIso() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const map = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    return `${map.year}-${map.month}-${map.day}`;
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+export function normalizeIpoStatus(ipo) {
+  if (!ipo) return 'UPCOMING';
+  const today = getIndiaTodayIso();
+  const listingDate = toIndiaIsoDate(ipo.listingdate || ipo.listingDate);
+  const allotmentDate = toIndiaIsoDate(ipo.allotmentdate || ipo.allotmentDate);
+  const closeDate = toIndiaIsoDate(ipo.closedate || ipo.closeDate);
+  const openDate = toIndiaIsoDate(ipo.opendate || ipo.openDate);
+
+  if (listingDate && listingDate <= today) return 'LISTED';
+  if (allotmentDate && allotmentDate <= today) return 'ALLOTTED';
+  if (closeDate && closeDate < today) return 'CLOSED';
+  if (openDate && openDate <= today && (!closeDate || closeDate >= today)) return 'OPEN';
+  if (openDate && openDate > today) return 'UPCOMING';
+
+  const raw = String(ipo.status || 'UPCOMING').trim().toUpperCase();
+  if (['OPEN', 'UPCOMING', 'CLOSED', 'ALLOTTED', 'LISTED'].includes(raw)) return raw;
+  return 'UPCOMING';
+}
+
+export function normalizeIpoRecord(ipo) {
+  if (!ipo || typeof ipo !== 'object') return ipo;
+  const normalizedStatus = normalizeIpoStatus(ipo);
+  return {
+    ...ipo,
+    status: normalizedStatus,
+    companyName: (ipo.companyName || ipo.ipoName || ipo.Symbol || 'IPO Offering').trim(),
+  };
+}
+
+export function normalizeIpoList(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(normalizeIpoRecord);
+}
 
 // Client-side Memory Cache & Request Deduplication
 let memoryIpoCache = null;
@@ -35,15 +95,16 @@ export function getCachedIPOs() {
         if (Array.isArray(data) && data.length > 0) {
           // Allow stale data up to 24 hours for instant 0ms initial render
           if (now - timestamp < CACHE_MAX_AGE || !parsed.timestamp) {
-            memoryIpoCache = data;
+            const normalized = normalizeIpoList(data);
+            memoryIpoCache = normalized;
             memoryIpoTimestamp = timestamp || (now - CACHE_FRESH_TTL); // mark for background refresh if older
-            return data;
+            return normalized;
           }
         }
       }
     } catch (e) {}
   }
-  return FALLBACK_IPOS;
+  return normalizeIpoList(FALLBACK_IPOS);
 }
 
 /**
@@ -73,39 +134,41 @@ export async function fetchAllIPOs(filters = {}, forceRefresh = false) {
   }
 
   const fetchPromise = (async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort('IPO list fetch timed out'), 12000);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-
       const res = await fetch(url, {
         cache: 'default',
         headers: { 'Accept': 'application/json' },
         signal: controller.signal
       });
-      clearTimeout(timeoutId);
 
       if (res.ok) {
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
+          const normalized = normalizeIpoList(json.data);
           if (!hasFilters) {
-            memoryIpoCache = json.data;
+            memoryIpoCache = normalized;
             memoryIpoTimestamp = Date.now();
             if (typeof window !== 'undefined') {
               try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                  data: json.data,
+                  data: normalized,
                   timestamp: Date.now()
                 }));
-                sessionStorage.setItem('pkc_ipos_cache', JSON.stringify(json.data));
+                sessionStorage.setItem('pkc_ipos_cache', JSON.stringify(normalized));
               } catch (e) {}
             }
           }
-          return json.data;
+          return normalized;
         }
       }
     } catch (err) {
-      console.warn('Dynamic IPO fetch notice:', err.message);
+      if (err?.name !== 'AbortError') {
+        console.warn('Dynamic IPO fetch notice:', err?.message || err);
+      }
     } finally {
+      clearTimeout(timeoutId);
       inFlightRequests.delete(url);
     }
     // Return stale cache if network request fails or takes too long
@@ -147,27 +210,29 @@ export async function fetchIPODetails(id, forceRefresh = false) {
   }
 
   const fetchPromise = (async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort('IPO detail fetch timed out'), 12000);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-
       const res = await fetch(url, {
         cache: 'default',
         headers: { 'Accept': 'application/json' },
         signal: controller.signal
       });
-      clearTimeout(timeoutId);
 
       if (res.ok) {
         const json = await res.json();
         if (json.success && json.data) {
-          memoryDetailsCache.set(key, { data: json.data, timestamp: Date.now() });
-          return json.data;
+          const normalized = normalizeIpoRecord(json.data);
+          memoryDetailsCache.set(key, { data: normalized, timestamp: Date.now() });
+          return normalized;
         }
       }
     } catch (err) {
-      console.warn(`Dynamic IPO details notice for ${id}:`, err.message);
+      if (err?.name !== 'AbortError') {
+        console.warn(`Dynamic IPO details notice for ${id}:`, err?.message || err);
+      }
     } finally {
+      clearTimeout(timeoutId);
       inFlightRequests.delete(url);
     }
     return foundInList || null;
@@ -212,40 +277,45 @@ export function formatDate(dateStr) {
   }
 }
 
-// Compute dynamic countdown / days left for IPO
+// Compute dynamic countdown / days left for IPO using India calendar dates
 export function getDaysRemainingBadge(opendate, closedate, status) {
   const normStatus = (status || '').toUpperCase();
-  if (normStatus === 'CLOSED' || normStatus === 'ALLOTTED' || normStatus === 'LISTED') {
-    return { text: 'Closed', type: 'closed' };
+  if (normStatus === 'LISTED') {
+    return { text: 'Listed', type: 'closed' };
+  }
+  if (normStatus === 'ALLOTTED') {
+    return { text: 'Allotted', type: 'closed' };
+  }
+  if (normStatus === 'CLOSED') {
+    return { text: 'Bidding Closed', type: 'closed' };
   }
 
-  const now = new Date();
+  const todayIso = getIndiaTodayIso();
+  const todayMs = new Date(`${todayIso}T00:00:00.000Z`).getTime();
+  const openIso = toIndiaIsoDate(opendate);
+  const closeIso = toIndiaIsoDate(closedate);
 
   // 1. Check if IPO has not opened yet
-  if (opendate) {
-    const open = new Date(opendate);
-    const diffTime = open - now;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  if (openIso) {
+    const diffDays = Math.round((new Date(`${openIso}T00:00:00.000Z`).getTime() - todayMs) / (1000 * 60 * 60 * 24));
     if (diffDays > 0) {
       return {
-        text: diffDays === 1 ? '⚡ Opens Tomorrow' : `Opens in ${diffDays}d`,
+        text: diffDays === 1 ? 'Opens Tomorrow' : `Opens in ${diffDays}d`,
         type: 'upcoming',
       };
     }
   }
 
   if (normStatus === 'UPCOMING') {
-    return { text: 'Upcoming', type: 'upcoming' };
+    return { text: 'Dates TBA', type: 'upcoming' };
   }
 
   // 2. Active / Closing countdown logic
-  if (closedate) {
-    const close = new Date(closedate);
-    const diffTime = close - now;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  if (closeIso) {
+    const diffDays = Math.round((new Date(`${closeIso}T00:00:00.000Z`).getTime() - todayMs) / (1000 * 60 * 60 * 24));
 
-    if (diffDays === 0) return { text: '⚡ Closes Today', type: 'urgent' };
-    if (diffDays === 1) return { text: '⚡ Closes Tomorrow', type: 'urgent' };
+    if (diffDays === 0) return { text: 'Closes Today', type: 'urgent' };
+    if (diffDays === 1) return { text: 'Closes Tomorrow', type: 'urgent' };
     if (diffDays > 1 && diffDays <= 7) return { text: `Closes in ${diffDays}d`, type: 'active' };
     if (diffDays < 0) return { text: 'Bidding Closed', type: 'closed' };
   }
@@ -278,17 +348,18 @@ export function generateIpoEditorial(ipo) {
   const rawCompanyName = ipo.companyName || ipo.ipoName || 'The Company';
   const companyName = rawCompanyName.replace(/\s+IPO$/i, '').trim();
   const isSME = (ipo.issueType || '').toUpperCase() === 'SME';
-  const minP = ipo.priceband?.min || 0;
-  const maxP = ipo.priceband?.max || ipo.cutoffPrice || minP || 0;
-  const lotSize = ipo.lotsize || (isSME ? 1200 : 1);
-  const minInvestment = maxP > 0 && lotSize > 0 ? maxP * lotSize : 0;
-  
+  const minP = Number(ipo.priceband?.min || 0);
+  const maxP = Number(ipo.priceband?.max || ipo.cutoffPrice || minP || 0);
+  const lotSize = Number(ipo.lotsize || 0);
+  const hasLotSize = lotSize > 1;
+  const minInvestment = maxP > 0 && hasLotSize ? maxP * lotSize : 0;
+
   const issueSizeVal = Number(ipo.issuesize || 0);
-  const issueSizeStr = issueSizeVal > 0 ? formatCrores(issueSizeVal) : '₹108.35 crores';
+  const issueSizeStr = issueSizeVal > 0 ? formatCrores(issueSizeVal) : 'To Be Announced';
   const issueStructure = minP === maxP && minP > 0 ? 'fixed price issue' : 'book build issue';
-  
-  // Calculate approximate share count based on issue size & cutoff price
-  let sharesCountStr = '1.45 crore shares';
+
+  // Calculate approximate share count only when both issue size and price are available
+  let sharesCountStr = 'To Be Announced';
   if (issueSizeVal > 0 && maxP > 0) {
     const totalShares = (issueSizeVal * 10000000) / maxP;
     if (totalShares >= 10000000) {
@@ -310,31 +381,37 @@ export function generateIpoEditorial(ipo) {
   const listingDateStr = formatDate(ipo.listingdate);
   const faceValueStr = ipo.faceValue ? `₹${ipo.faceValue}` : '₹10';
 
-  const registrarName = ipo.registrarInfo?.name || ipo.registrar || 'Bigshare Services Pvt.Ltd.';
-  const leadManager = ipo.leadManager || 'Choice Capital Advisors Pvt.Ltd.';
+  const registrarName = ipo.registrarInfo?.name?.trim() || ipo.registrar?.trim() || 'To Be Announced';
+  const leadManager = ipo.leadManager?.trim() || '';
 
-  const p1 = `${companyName} IPO is a ${issueStructure} of ${issueSizeStr}. The issue is entirely a fresh issue of ${sharesCountStr} of ${issueSizeStr} (face value of ${faceValueStr} per share).`;
-  
-  const p2 = `${companyName} IPO bidding opened for subscription on ${openDateStr} and will close on ${closeDateStr}. The allotment for the ${companyName} IPO is expected to be finalized on ${allotmentDateStr}. ${companyName} IPO will list on ${exchanges} with a tentative listing date fixed as ${listingDateStr}.`;
-  
-  const p3 = minP > 0 && maxP > 0
-    ? `${companyName} IPO is set issue price band at ₹${minP} to ₹${maxP} per share. The lot size for an application is ${lotSize} shares. The minimum amount of investment required by an individual investor (retail) is ${formatCurrency(minInvestment)} (${lotSize} shares) based on the upper price.`
-    : `${companyName} IPO has a lot size of ${lotSize} shares with price band to be announced shortly.`;
+  const p1 = issueSizeVal > 0
+    ? `${companyName} IPO is a ${issueStructure} of ${issueSizeStr}${sharesCountStr !== 'To Be Announced' ? ` (approx. ${sharesCountStr}, face value of ${faceValueStr} per share)` : ` (face value of ${faceValueStr} per share)`}.`
+    : `${companyName} IPO is an upcoming ${isSME ? 'SME' : 'Mainboard'} public offering (face value of ${faceValueStr} per share). Total issue size is yet to be announced.`;
 
-  const p4 = `${leadManager} is the book running lead manager and ${registrarName} is the registrar of the issue.`;
+  const p2 = openDateStr !== 'To Be Announced'
+    ? `${companyName} IPO bidding opened on ${openDateStr} and closes on ${closeDateStr}. Allotment is expected to be finalized on ${allotmentDateStr}, with tentative listing on ${exchanges} on ${listingDateStr}.`
+    : `${companyName} IPO dates, allotment schedule, and tentative listing timeline on ${exchanges} are yet to be announced.`;
 
-  const p5 = `Refer to ${companyName} IPO RHP for detailed financial metrics, promoter holdings, risk factors, and issue objectives.`;
+  const p3 = minP > 0 && maxP > 0 && hasLotSize
+    ? `${companyName} IPO price band is set at ${minP === maxP ? `₹${minP}` : `₹${minP} to ₹${maxP}`} per share with a lot size of ${lotSize.toLocaleString('en-IN')} shares. Minimum retail investment is ${formatCurrency(minInvestment)} for 1 lot (based on upper price).`
+    : `${companyName} IPO price band and minimum lot size are yet to be announced.`;
+
+  const p4 = leadManager
+    ? `${leadManager} is the book running lead manager and ${registrarName} is the registrar of the issue.`
+    : `Registrar for the issue: ${registrarName}.`;
+
+  const p5 = `Refer to the official ${companyName} RHP/DRHP filing for complete financial statements, promoter holdings, risk factors, and objects of the issue.`;
 
   return {
     paragraphs: [p1, p2, p3, p4, p5],
     highlights: [
       { label: 'Issue Type', value: `${isSME ? 'SME' : 'Mainboard'} ${issueStructure}` },
       { label: 'Total Issue Size', value: issueSizeStr },
-      { label: 'Fresh Issue Shares', value: sharesCountStr },
+      { label: 'Approx. Shares', value: sharesCountStr },
       { label: 'Face Value', value: `${faceValueStr} per share` },
       { label: 'Price Band', value: minP > 0 && maxP > 0 ? (minP === maxP ? `₹${minP}` : `₹${minP} - ₹${maxP}`) : 'To Be Announced' },
-      { label: 'Retail Min. Investment', value: `${formatCurrency(minInvestment)} (${lotSize} Shares)` },
-      { label: 'Lead Manager', value: leadManager },
+      { label: 'Retail Min. Investment', value: minInvestment > 0 ? `${formatCurrency(minInvestment)} (${lotSize.toLocaleString('en-IN')} Shares)` : 'To Be Announced' },
+      ...(leadManager ? [{ label: 'Lead Manager', value: leadManager }] : []),
       { label: 'Registrar', value: registrarName },
       { label: 'Listing At', value: exchanges }
     ]
@@ -417,7 +494,6 @@ export function getCategoryReservationList(ipo) {
   return [
     { category: 'QIB Shares Offered', allocation: 'Not more than 50.00% of Net Issue' },
     { category: 'NII (HNI) Shares Offered', allocation: 'Not less than 15.00% of Net Issue (sNII: 5%, bNII: 10%)' },
-    { category: 'Retail Individual Shares Offered', allocation: 'Not less than 35.00% of Net Issue' },
-    { category: 'Employee Reservation', allocation: 'Up to 1,00,000 shares (Discount: ₹7.00/share)' }
+    { category: 'Retail Individual Shares Offered', allocation: 'Not less than 35.00% of Net Issue' }
   ];
 }

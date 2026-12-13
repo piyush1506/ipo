@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 import CookieBanner from '../components/CookieBanner';
+import MobileBottomNav from '../components/MobileBottomNav';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -47,10 +48,10 @@ const structuredData = {
       'url': siteUrl,
       'logo': {
         '@type': 'ImageObject',
-        'url': `${siteUrl}/icon.svg`,
-        'width': 512,
-        'height': 512,
-        'caption': 'pkctechs Logo',
+        'url': `${siteUrl}/logo.png`,
+        'width': 880,
+        'height': 240,
+        'caption': 'PKC Techs. Logo',
       },
       'sameAs': [
         'https://twitter.com/pkctechs',
@@ -184,7 +185,7 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/icon.svg',
+        url: '/icon-512.png',
         width: 512,
         height: 512,
         alt: 'pkctechs IPO Intelligence Platform',
@@ -197,15 +198,17 @@ export const metadata = {
     description: 'Real-time Indian IPO tracking platform with price bands, subscription rates, and allotment status on pkctechs.',
     site: '@pkctechs',
     creator: '@pkctechs',
-    images: ['/icon.svg'],
+    images: ['/icon-512.png'],
   },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', sizes: '64x64', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' }
     ],
+    shortcut: ['/favicon.ico'],
     apple: [
-      { url: '/icon.svg', sizes: '180x180', type: 'image/svg+xml' }
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
     ],
   },
   manifest: '/manifest.webmanifest',
@@ -248,7 +251,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className={inter.className} style={{ margin: 0, padding: 0 }} suppressHydrationWarning>
-        {children}
+        <div className="pb-[68px] md:pb-0">
+          {children}
+        </div>
+        <MobileBottomNav />
         <CookieBanner />
         <Analytics />
         <SpeedInsights />

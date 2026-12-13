@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /* =========================================================
-   Minimal IPO Platform — White-Theme Focused
-   Clean, Simple, Maximum White, Minimal Accents
+   PKC Techs. IPO Platform — Vibrant Fintech Theme
+   Crisp White Surfaces, Rich Red / Blue / Emerald Accents
    ========================================================= */
 
 /* Base */
 html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 body {
-  background: #f8fafc;
-  color: #334155;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #1e293b;
   line-height: 1.5;
   min-height: 100vh;
   margin: 0;
@@ -19,116 +19,154 @@ body {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
 
-/* Cards - Clean White with subtle border */
+/* Cards */
 .groww-card {
   background: #fff;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-  transition: box-shadow 0.15s ease;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
 }
 .groww-card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
 }
 
 /* Table Rows */
 .groww-table-row {
   background: #fff;
   border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.12s ease;
 }
-.groww-table-row:hover { background: #f8fafc; }
+.groww-table-row:hover { background: #fef2f2; }
 
-/* Buttons - Minimal */
+/* Buttons */
 .btn-dark-primary {
-  background: #1e293b;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   color: #fff;
-  font-weight: 500;
-  border-radius: 8px;
+  font-weight: 600;
+  border-radius: 10px;
   padding: 8px 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background 0.15s;
-  border: 1px solid #1e293b;
+  transition: all 0.15s ease;
+  border: 1px solid #b91c1c;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.22);
 }
-.btn-dark-primary:hover { background: #0f172a; }
+.btn-dark-primary:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  transform: translateY(-1px);
+}
 
 .btn-gray-outline {
   background: #fff;
-  color: #64748b;
+  color: #334155;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 6px 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: all 0.15s;
+  font-weight: 600;
+  transition: all 0.15s ease;
 }
 .btn-gray-outline:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
-  color: #334155;
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #dc2626;
 }
 
-/* Tabs - Subtle */
+/* Tabs */
 .groww-tab {
   padding: 8px 16px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: 9999px;
   border: 1px solid #e2e8f0;
-  color: #64748b;
+  background: #fff;
+  color: #475569;
   white-space: nowrap;
-  transition: all 0.15s;
+  transition: all 0.15s ease;
   margin-right: 8px;
 }
 .groww-tab.active {
   color: #fff;
-  background: #2563eb;
-  border-color: #2563eb;
-  box-shadow: 0 1px 4px rgba(37,99,235,0.25);
+  background: linear-gradient(135deg, #dc2626 0%, #e11d48 100%);
+  border-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
 }
 .groww-tab:not(.active):hover {
-  color: #334155;
-  background: #f8fafc;
+  color: #dc2626;
+  background: #fef2f2;
+  border-color: #fecaca;
 }
 
-/* Filter Chips - Minimal */
+/* Filter Chips */
 .filter-chip {
-  padding: 4px 10px;
+  padding: 5px 12px;
   font-size: 11px;
-  font-weight: 500;
-  border-radius: 6px;
+  font-weight: 600;
+  border-radius: 8px;
   border: 1px solid #e2e8f0;
-  color: #64748b;
+  background: #fff;
+  color: #475569;
   white-space: nowrap;
   cursor: pointer;
   margin-right: 6px;
-  transition: all 0.12s;
+  transition: all 0.15s ease;
 }
 .filter-chip.active {
   color: #fff;
-  background: #2563eb;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   border-color: #2563eb;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
 .filter-chip:not(.active):hover {
-  color: #334155;
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  color: #dc2626;
+  background: #fef2f2;
+  border-color: #fecaca;
 }
 
-/* Status Dot - Small */
-.dot-live { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #10b981; margin-right: 4px; }
-.dot-gray { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #64748b; margin-right: 4px; }
+/* Status Dots */
+.dot-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #dc2626; margin-right: 4px; }
+.dot-gray { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #64748b; margin-right: 4px; }
 
-/* Pulse Animation */
-@keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-.pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+.pulse-live {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: pulseLive 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulseLive {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pulse-red {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #dc2626;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  animation: pulseRed 1.8s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
 
 /* Minimal Badges */
 .badge-mini {
@@ -136,16 +174,19 @@ body {
   padding: 3px 8px;
   font-size: 10px;
   font-weight: 600;
-  border-radius: 4px;
+  border-radius: 6px;
   border: 1px solid #e2e8f0;
   background: #f8fafc;
   color: #64748b;
 }
-.badge-mini.open   { border-color: #bfdbfe; background: #eff6ff; color: #3b82f6; }
-.badge-mini.closed { border-color: #cbd5e1; background: #f1f5f9; color: #64748b; }
+.badge-mini.open   { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+.badge-mini.closed { border-color: #cbd5e1; background: #f1f5f9; color: #475569; }
 
-/* Focus states */
-.focus-visible\:outline-none:focus-visible { outline: none; }
-.focus-visible\:ring-2:focus-visible { ring-width: 2px; ring-color: #3b82f6; ring-offset: 2px; }
-
-/* Reduced decorative elements - only essential accents */
+/* Hide scrollbars on horizontal mobile app carousels & strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

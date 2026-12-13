@@ -2,6 +2,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
+import { Books, MagnifyingGlass, Star } from '@phosphor-icons/react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import { getAllBlogPosts } from '../../data/blogPosts';
@@ -82,14 +83,15 @@ export default function BlogIndexPage() {
         </nav>
 
         {/* Hero Section */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-2xs mb-8">
+        <div className="bg-gradient-to-br from-white via-rose-50/40 to-blue-50/50 rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs mb-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 mb-3.5">
-                <span>📚 Master Primary Markets</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-600 mb-3.5">
+                <Books size={14} weight="bold" className="text-red-600" aria-hidden="true" />
+                <span>Master Primary Markets</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
-                IPO Guides, Allotment Strategies & Analysis
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                IPO Guides, <span className="text-red-600">Allotment Strategies</span> &amp; Analysis
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 mt-2.5 leading-relaxed">
                 Empower your primary market decisions with expert, SEBI-compliant guides covering retail lottery mechanics, GMP insights, DRHP analysis, and ASBA banking rules.
@@ -113,10 +115,7 @@ export default function BlogIndexPage() {
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
               <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"/>
-                  <path d="m21 21-4.3-4.3"/>
-                </svg>
+                <MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
               </div>
               <input
                 type="text"
@@ -133,10 +132,10 @@ export default function BlogIndexPage() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`text-xs px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-all cursor-pointer border ${
+                  className={`text-xs px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                     selectedCategory === cat
-                      ? 'bg-slate-800 text-white border-slate-800 shadow-2xs'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white border-red-600 shadow-xs'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200'
                   }`}
                 >
                   {cat === 'ALL' ? 'All Guides' : cat}
@@ -149,12 +148,13 @@ export default function BlogIndexPage() {
         {/* Featured Guide Banner (if on ALL and no search) */}
         {selectedCategory === 'ALL' && !searchQuery && featuredPost && (
           <section className="mb-10">
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
+            <div className="bg-gradient-to-br from-blue-700 via-indigo-700 to-rose-700 rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm">
               <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
               <div className="relative z-10 max-w-3xl">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400 text-slate-900 uppercase tracking-wider">
-                    ⭐ Editor's Pick
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400 text-slate-900 uppercase tracking-wider">
+                    <Star size={11} weight="fill" aria-hidden="true" />
+                    <span>Editor&apos;s Pick</span>
                   </span>
                   <span className="text-xs text-slate-300 font-medium">
                     {featuredPost.category} • {featuredPost.readTime}
@@ -271,7 +271,7 @@ export default function BlogIndexPage() {
           ) : (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
               <p className="text-sm font-semibold text-slate-800">No guides matching your criteria</p>
-              <p className="text-xs text-slate-500 mt-1">Try resetting your search query or selecting "All Guides".</p>
+              <p className="text-xs text-slate-500 mt-1">Try resetting your search query or selecting &ldquo;All Guides&rdquo;.</p>
               <button
                 onClick={() => { setSelectedCategory('ALL'); setSearchQuery(''); }}
                 className="btn-dark-primary mt-4"

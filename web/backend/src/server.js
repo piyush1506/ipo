@@ -7,7 +7,7 @@ const IPO = require('./models/ipo');
 const User = require('./models/User');
 const { PushToken, NotificationLog } = require('./models/PushNotification');
 const connectDB = require('./config/db');
-const { SyncIPOs } = require('./services/iposervices');
+const { SyncIPOs, enrichSingleIpoLivePrice } = require('./services/iposervices');
 const { discoverCompanyLogo } = require('./services/logoService');
 const { sendBroadcast, sendToTokens } = require('./services/notificationService');
 const { getAllotmentCapabilities, checkBulkAllotment } = require('./services/allotmentService');
@@ -29,30 +29,53 @@ const memoryCache = {
   isRefreshing: false
 };
 
-// Warm cache immediately from DB into RAM
-async function warmCache() {
+function setMemoryCache(ipos) {
+  if (!Array.isArray(ipos) || ipos.length === 0) return;
+  const refreshedAt = Date.now();
+  const detailsMap = new Map();
+
+  ipos.forEach(item => {
+    if (item.ipoId) detailsMap.set(String(item.ipoId).toLowerCase(), { data: item, timestamp: refreshedAt });
+    if (item.Symbol) detailsMap.set(String(item.Symbol).toLowerCase(), { data: item, timestamp: refreshedAt });
+  });
+
+  memoryCache.ipos = ipos;
+  memoryCache.iposTimestamp = refreshedAt;
+  memoryCache.detailsMap = detailsMap;
+}
+
+// Warm cache immediately from DB into RAM (or accept freshly synced IPOs when DB is offline)
+async function warmCache(syncedIpos = null) {
   try {
-    if (mongoose.connection.readyState !== 1) return;
-    const ipos = await IPO.find({ source: 'upstox' })
+    if (Array.isArray(syncedIpos) && syncedIpos.length > 0 && mongoose.connection.readyState !== 1) {
+      setMemoryCache(syncedIpos);
+      console.log(`[Cache] Populated ${syncedIpos.length} live IPOs in RAM (DB offline fallback).`);
+      return;
+    }
+
+    if (mongoose.connection.readyState !== 1) {
+      if (Array.isArray(syncedIpos) && syncedIpos.length > 0) {
+        setMemoryCache(syncedIpos);
+      }
+      return;
+    }
+
+    const ipos = await IPO.find({ source: { $in: ['upstox', 'IndianApi'] } })
       .sort({ opendate: -1, lastupdated: -1 })
       .lean();
 
     if (ipos && ipos.length > 0) {
-      const refreshedAt = Date.now();
-      const detailsMap = new Map();
-
-      ipos.forEach(item => {
-        if (item.ipoId) detailsMap.set(String(item.ipoId).toLowerCase(), { data: item, timestamp: refreshedAt });
-        if (item.Symbol) detailsMap.set(String(item.Symbol).toLowerCase(), { data: item, timestamp: refreshedAt });
-      });
-
-      memoryCache.ipos = ipos;
-      memoryCache.iposTimestamp = refreshedAt;
-      memoryCache.detailsMap = detailsMap;
+      setMemoryCache(ipos);
       console.log(`[Cache] Successfully pre-warmed ${ipos.length} IPOs in RAM.`);
+    } else if (Array.isArray(syncedIpos) && syncedIpos.length > 0) {
+      setMemoryCache(syncedIpos);
+      console.log(`[Cache] Populated ${syncedIpos.length} live IPOs in RAM.`);
     }
   } catch (err) {
     console.error('[Cache] Warm cache notice:', err.message);
+    if (Array.isArray(syncedIpos) && syncedIpos.length > 0) {
+      setMemoryCache(syncedIpos);
+    }
   }
 }
 
@@ -173,11 +196,15 @@ app.get(['/api/ipos/:id', '/api/v1/ipos/:id'], async (req, res) => {
       if (now - cachedItem.timestamp > memoryCache.TTL) {
         triggerBackgroundRefresh();
       }
+      const enriched = await enrichSingleIpoLivePrice(cachedItem.data);
+      if (enriched !== cachedItem.data) {
+        memoryCache.detailsMap.set(key, { data: enriched, timestamp: now });
+      }
       res.setHeader('X-Cache', 'HIT-MEMORY');
       res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
       return res.json({
         success: true,
-        data: cachedItem.data
+        data: enriched
       });
     }
 
@@ -189,12 +216,13 @@ app.get(['/api/ipos/:id', '/api/v1/ipos/:id'], async (req, res) => {
         (i.companyName && i.companyName.toLowerCase().includes(key))
       );
       if (foundInList) {
-        memoryCache.detailsMap.set(key, { data: foundInList, timestamp: now });
+        const enriched = await enrichSingleIpoLivePrice(foundInList);
+        memoryCache.detailsMap.set(key, { data: enriched, timestamp: now });
         res.setHeader('X-Cache', 'HIT-LIST');
         res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
         return res.json({
           success: true,
-          data: foundInList
+          data: enriched
         });
       }
     }
@@ -203,7 +231,7 @@ app.get(['/api/ipos/:id', '/api/v1/ipos/:id'], async (req, res) => {
 
     if (mongoose.connection.readyState === 1) {
       ipo = await IPO.findOne({
-        source: 'upstox',
+        source: { $in: ['upstox', 'IndianApi'] },
         $or: [
           { ipoId: queryId },
           { Symbol: new RegExp(`^${queryId}$`, 'i') },
@@ -265,7 +293,7 @@ app.get(['/api/ipos', '/api/v1/ipos'], async (req, res) => {
     } else {
       // Cold start: Query MongoDB
       if (mongoose.connection.readyState === 1) {
-        allIpos = await IPO.find({ source: 'upstox' })
+        allIpos = await IPO.find({ source: { $in: ['upstox', 'IndianApi'] } })
           .sort({ opendate: -1, lastupdated: -1 })
           .lean();
         cacheStatus = allIpos.length > 0 ? 'MISS-DB' : 'MISS-EMPTY';
@@ -363,12 +391,13 @@ app.post(['/api/sync', '/api/v1/sync-ipos'], async (req, res) => {
     }
 
     // Refresh in-memory cache with new data
-    await warmCache();
+    await warmCache(result.ipos);
 
+    const { ipos: _ipos, ...summary } = result;
     res.json({
       success: true,
       message: 'Real Upstox IPOs synchronized successfully',
-      data: result
+      data: summary
     });
   } catch (error) {
     res.status(500).json({

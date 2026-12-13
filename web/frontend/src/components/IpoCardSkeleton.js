@@ -1,6 +1,6 @@
 export default function IpoCardSkeleton() {
   return (
-    <div className="groww-card p-5 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl shadow-2xs">
+    <div className="groww-card p-4 flex flex-col justify-between bg-white border border-slate-200 rounded-md shadow-2xs">
       <div>
         {/* Top Header: Avatar + Title lines + Badge */}
         <div className="flex items-start justify-between gap-3 mb-3.5">

@@ -1,4 +1,5 @@
 const axios = require('axios');
+const mongoose = require('mongoose');
 const CustomLogo = require('../models/CustomLogo');
 
 const SUCCESS_TTL_MS = 24 * 60 * 60 * 1000;
@@ -6,7 +7,8 @@ const FAILURE_TTL_MS = 15 * 60 * 1000; // 15 mins for failure cache so retries w
 const MAX_CACHE_ENTRIES = 250;
 const MAX_HTML_BYTES = 3 * 1024 * 1024; // 3 MB
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB
-const REQUEST_TIMEOUT_MS = 5000;
+const REQUEST_TIMEOUT_MS = 2500;
+const DISCOVERY_DEADLINE_MS = 4500;
 
 const logoCache = new Map();
 
@@ -38,7 +40,7 @@ function buildDomainCandidates(companyName, symbol = '') {
     domains.push(`${stem}.com`, `${stem}.in`, `${stem}.co.in`);
   }
 
-  return [...new Set(domains)].slice(0, 8);
+  return [...new Set(domains)].slice(0, 4);
 }
 
 function readAttribute(tag, attribute) {
@@ -178,59 +180,78 @@ async function discoverCompanyLogo(companyName, symbol = '') {
   }
   if (cached) logoCache.delete(key);
 
-  try {
-    const customLogo = await CustomLogo.findOne({ key });
-    if (customLogo) {
-      const value = {
-        data: customLogo.data,
-        contentType: customLogo.contentType,
-        sourceUrl: 'admin-upload',
-        expiresAt: Date.now() + SUCCESS_TTL_MS,
-      };
-      setCache(key, value);
-      return { ...value, cacheStatus: 'HIT-CUSTOM' };
+  if (mongoose.connection.readyState === 1) {
+    try {
+      const customLogo = await CustomLogo.findOne({ key }).maxTimeMS(2000);
+      if (customLogo) {
+        const value = {
+          data: customLogo.data,
+          contentType: customLogo.contentType,
+          sourceUrl: 'admin-upload',
+          expiresAt: Date.now() + SUCCESS_TTL_MS,
+        };
+        setCache(key, value);
+        return { ...value, cacheStatus: 'HIT-CUSTOM' };
+      }
+    } catch (err) {
+      console.error('Error fetching custom logo:', err.message);
     }
-  } catch (err) {
-    console.error('Error fetching custom logo:', err.message);
   }
 
+  const deadline = Date.now() + DISCOVERY_DEADLINE_MS;
   const domains = buildDomainCandidates(companyName, symbol);
-  const websites = await Promise.all(domains.map((domain) => fetchWebsite(domain)));
 
-  // 1. Try extracted website logo candidates
-  for (const website of websites.filter(Boolean)) {
-    const candidates = extractLogoCandidates(website.html, website.finalUrl);
-    for (const candidate of candidates) {
-      const image = await downloadImage(candidate);
-      if (!image) continue;
-      const value = {
-        ...image,
-        sourceUrl: candidate,
-        expiresAt: Date.now() + SUCCESS_TTL_MS,
-      };
-      setCache(key, value);
-      return { ...value, cacheStatus: 'MISS' };
-    }
-  }
+  // 1. Try fast favicon providers in parallel across top candidate domains first
+  const fastDomains = domains.slice(0, 3);
+  const fastProviders = fastDomains.flatMap((domain) => [
+    `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=128`,
+    `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+  ]);
 
-  // 2. Try DuckDuckGo & Google high-res favicon providers for each candidate domain
-  for (const domain of domains) {
-    const iconProviders = [
-      `https://icons.duckduckgo.com/ip3/${domain}.ico`,
-      `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=128`,
-      `https://logo.clearbit.com/${domain}`,
-    ];
-
-    for (const iconUrl of iconProviders) {
+  const fastResults = await Promise.allSettled(
+    fastProviders.map(async (iconUrl) => {
       const image = await downloadImage(iconUrl);
-      if (!image || image.data.length < 100) continue;
+      if (!image || image.data.length < 100) return null;
+      return { ...image, sourceUrl: iconUrl };
+    })
+  );
+
+  for (const res of fastResults) {
+    if (res.status === 'fulfilled' && res.value) {
       const value = {
-        ...image,
-        sourceUrl: iconUrl,
+        ...res.value,
         expiresAt: Date.now() + SUCCESS_TTL_MS,
       };
       setCache(key, value);
       return { ...value, cacheStatus: 'MISS-FAVICON' };
+    }
+  }
+
+  // 2. If still within deadline, try extracting logo from company website HTML
+  if (Date.now() < deadline) {
+    const websites = await Promise.all(domains.slice(0, 2).map((domain) => fetchWebsite(domain)));
+    const candidates = websites
+      .filter(Boolean)
+      .flatMap((website) => extractLogoCandidates(website.html, website.finalUrl))
+      .slice(0, 4);
+
+    if (candidates.length > 0 && Date.now() < deadline) {
+      const htmlResults = await Promise.allSettled(
+        candidates.map(async (candidate) => {
+          const image = await downloadImage(candidate);
+          return image ? { ...image, sourceUrl: candidate } : null;
+        })
+      );
+      for (const res of htmlResults) {
+        if (res.status === 'fulfilled' && res.value) {
+          const value = {
+            ...res.value,
+            expiresAt: Date.now() + SUCCESS_TTL_MS,
+          };
+          setCache(key, value);
+          return { ...value, cacheStatus: 'MISS' };
+        }
+      }
     }
   }
 

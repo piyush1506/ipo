@@ -17,7 +17,7 @@ function startSyncJobs(onSyncComplete = async () => {}) {
       if (!result.success) {
         throw new Error(result.error || result.message || 'IPO synchronization failed');
       }
-      await onSyncComplete();
+      await onSyncComplete(result.ipos);
       console.log(`[Real-time Sync] ${label} completed successfully.`);
     } catch (error) {
       console.error(`[Real-time Sync] ${label} failed:`, error.message);

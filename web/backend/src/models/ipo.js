@@ -55,6 +55,10 @@ const ipoSchema = new mongoose.Schema({
         listingGain: Number,
         listingGainPercentage: Number,
         listingPrice: Number,
+        currentPrice: Number,
+        currentGain: Number,
+        currentGainPercentage: Number,
+        currentPriceUpdatedAt: Date,
         listingGainIsActual: Boolean,
         listingGainSource: String,
         listingGainUpdatedAt: Date

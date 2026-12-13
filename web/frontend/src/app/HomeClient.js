@@ -1,18 +1,40 @@
 'use client';
 import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import {
+  BookOpen,
+  Buildings,
+  Check,
+  Clock,
+  Fire,
+  Lightning,
+  ListBullets,
+  RocketLaunch,
+  Sparkle,
+  SquaresFour,
+  Warning,
+} from '@phosphor-icons/react';
 import Navbar from '../components/Navbar';
 import IpoCard from '../components/IpoCard';
 import IpoCardSkeleton from '../components/IpoCardSkeleton';
 import IpoTableView from '../components/IpoTableView';
 import Footer from '../components/Footer';
-import { fetchAllIPOs, getCachedIPOs, formatCurrency, formatCrores, getDaysRemainingBadge, getBrandPalette } from '../lib/ipoData';
+import CompanyLogo from '../components/CompanyLogo';
+import {
+  fetchAllIPOs,
+  getCachedIPOs,
+  formatCurrency,
+  formatCrores,
+  getDaysRemainingBadge,
+  normalizeIpoList,
+  normalizeIpoStatus,
+} from '../lib/ipoData';
 
 function HomeContent({ initialIpos = [] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [ipos, setIpos] = useState(() => initialIpos);
+  const [ipos, setIpos] = useState(() => normalizeIpoList(initialIpos));
   const [loading, setLoading] = useState(initialIpos.length === 0);
   const [toastMessage, setToastMessage] = useState(null);
 
@@ -45,8 +67,18 @@ function HomeContent({ initialIpos = [] }) {
       }
     });
 
+    const handleTabEvent = (event) => {
+      const nextTab = String(event?.detail || '').toUpperCase();
+      if (['OPEN', 'UPCOMING', 'CLOSED', 'SME', 'ALL'].includes(nextTab)) {
+        setActiveTab(nextTab);
+      }
+    };
+
+    window.addEventListener('pkc-tab-change', handleTabEvent);
+
     return () => {
       isCurrent = false;
+      window.removeEventListener('pkc-tab-change', handleTabEvent);
     };
   }, [searchParams]);
 
@@ -76,7 +108,7 @@ function HomeContent({ initialIpos = [] }) {
     if (initialIpos.length === 0 && cached.length > 0) {
       queueMicrotask(() => {
         if (!isMounted) return;
-        setIpos(cached);
+        setIpos(normalizeIpoList(cached));
         setLoading(false);
       });
     }
@@ -156,7 +188,7 @@ function HomeContent({ initialIpos = [] }) {
   // Filter & Sort IPOs
   const filteredIpos = useMemo(() => {
     return ipos.filter(ipo => {
-      const status = (ipo.status || '').toUpperCase();
+      const status = normalizeIpoStatus(ipo);
       if (activeTab === 'OPEN' && status !== 'OPEN') return false;
       if (activeTab === 'UPCOMING' && status !== 'UPCOMING') return false;
       if (activeTab === 'CLOSED' && status !== 'CLOSED' && status !== 'ALLOTTED' && status !== 'LISTED') return false;
@@ -165,7 +197,7 @@ function HomeContent({ initialIpos = [] }) {
       // Quick Chips Filter
       const type = (ipo.issueType || '').toUpperCase();
       const sub = parseFloat(ipo.totalSubscription) || 0;
-      const daysBadge = getDaysRemainingBadge(ipo.opendate, ipo.closedate, ipo.status);
+      const daysBadge = getDaysRemainingBadge(ipo.opendate, ipo.closedate, status);
 
       if (quickFilter === 'HIGH_SUB' && sub < 1.0) return false;
       if (quickFilter === 'CLOSING_SOON' && daysBadge.type !== 'urgent') return false;
@@ -184,13 +216,27 @@ function HomeContent({ initialIpos = [] }) {
       return true;
     }).sort((a, b) => {
       if (sortBy === 'DATE_DESC') {
-        const da = new Date(a.opendate || 0);
-        const db = new Date(b.opendate || 0);
-        return db - da;
+        if (activeTab === 'CLOSED') {
+          const sa = normalizeIpoStatus(a);
+          const sb = normalizeIpoStatus(b);
+          const rank = (s) => (s === 'LISTED' ? 0 : s === 'ALLOTTED' ? 1 : 2);
+          const ra = rank(sa);
+          const rb = rank(sb);
+          if (ra !== rb) return ra - rb;
+          if (sa === 'LISTED' && sb === 'LISTED') {
+            const la = a.listingdate ? new Date(a.listingdate).getTime() : 0;
+            const lb = b.listingdate ? new Date(b.listingdate).getTime() : 0;
+            if (lb !== la) return lb - la;
+          }
+        }
+        const da = a.opendate ? new Date(a.opendate).getTime() : 0;
+        const db = b.opendate ? new Date(b.opendate).getTime() : 0;
+        if (db !== da) return db - da;
+        return (b.issuesize || 0) - (a.issuesize || 0);
       }
       if (sortBy === 'DATE_ASC') {
-        const da = new Date(a.opendate || 0);
-        const db = new Date(b.opendate || 0);
+        const da = a.opendate ? new Date(a.opendate).getTime() : Number.MAX_SAFE_INTEGER;
+        const db = b.opendate ? new Date(b.opendate).getTime() : Number.MAX_SAFE_INTEGER;
         return da - db;
       }
       if (sortBy === 'SIZE_DESC') {
@@ -206,16 +252,28 @@ function HomeContent({ initialIpos = [] }) {
   // Spotlight IPOs (Top 3 open offerings)
   const spotlightIpos = useMemo(() => {
     return ipos
-      .filter(i => (i.status || '').toUpperCase() === 'OPEN')
+      .filter(i => normalizeIpoStatus(i) === 'OPEN')
       .slice(0, 3);
+  }, [ipos]);
+
+  // Benchmark / recent IPOs to display when Open tab is empty
+  const benchmarkIpos = useMemo(() => {
+    return [...ipos]
+      .sort((a, b) => {
+        const da = a.opendate ? new Date(a.opendate).getTime() : 0;
+        const db = b.opendate ? new Date(b.opendate).getTime() : 0;
+        if (db !== da) return db - da;
+        return (b.issuesize || 0) - (a.issuesize || 0);
+      })
+      .slice(0, 6);
   }, [ipos]);
 
   // Aggregated Counts & Stats
   const metrics = useMemo(() => {
-    const openCount = ipos.filter(i => (i.status || '').toUpperCase() === 'OPEN').length;
-    const upcomingCount = ipos.filter(i => (i.status || '').toUpperCase() === 'UPCOMING').length;
+    const openCount = ipos.filter(i => normalizeIpoStatus(i) === 'OPEN').length;
+    const upcomingCount = ipos.filter(i => normalizeIpoStatus(i) === 'UPCOMING').length;
     const closedCount = ipos.filter(i => {
-      const s = (i.status || '').toUpperCase();
+      const s = normalizeIpoStatus(i);
       return s === 'CLOSED' || s === 'ALLOTTED' || s === 'LISTED';
     }).length;
     const smeCount = ipos.filter(i => (i.issueType || '').toUpperCase() === 'SME').length;
@@ -231,7 +289,7 @@ function HomeContent({ initialIpos = [] }) {
   }, [ipos]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-50 via-white to-slate-100/80">
       <Navbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -240,72 +298,79 @@ function HomeContent({ initialIpos = [] }) {
       />
 
       {/* Market Ticker Bar */}
-      <div className="bg-white border-b border-slate-200/90 py-2 px-5 text-xs text-slate-500 overflow-x-auto whitespace-nowrap">
-        <div className="max-w-[1240px] mx-auto flex items-center gap-6">
+      <div className="bg-gradient-to-r from-white via-rose-50/40 to-blue-50/40 border-b border-slate-200 py-1.5 md:py-2 px-4 md:px-5 text-[11px] md:text-xs text-slate-600 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <div className="max-w-[1240px] mx-auto flex items-center gap-4 md:gap-6">
           <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-slate-700">NIFTY 50</span>
-            <span className="text-slate-800 font-semibold">25,810.15 (+0.42%)</span>
+            <span className="font-bold text-slate-900">NIFTY 50</span>
+            <span className="text-emerald-600 font-bold">25,810.15 (+0.42%)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-slate-700">BSE SENSEX</span>
-            <span className="text-slate-800 font-semibold">84,282.40 (+0.38%)</span>
+            <span className="font-bold text-slate-900">SENSEX</span>
+            <span className="text-emerald-600 font-bold">84,282.40 (+0.38%)</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-slate-700">NIFTY SME</span>
-            <span className="text-slate-800 font-semibold">18,420.10 (+1.15%)</span>
+          <div className="hidden sm:flex items-center gap-1.5">
+            <span className="font-bold text-slate-900">NIFTY SME</span>
+            <span className="text-emerald-600 font-bold">18,420.10 (+1.15%)</span>
           </div>
           <div className="flex items-center gap-1.5 ml-auto">
-            <span className="pulse-live"></span>
-            <span className="text-slate-700 font-medium">{ipos.length} Real Upstox Offerings Tracked</span>
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-red-50 border border-red-200 text-red-600 font-bold text-[10px] uppercase tracking-wider">
+              <span className="pulse-red"></span>
+              LIVE
+            </span>
+            <span className="text-slate-700 font-semibold hidden sm:inline">{ipos.length} Real Upstox Offerings Tracked</span>
+            <span className="text-slate-700 font-semibold sm:hidden">{ipos.length} IPOs</span>
           </div>
         </div>
       </div>
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="animate-toast fixed top-[76px] right-6 z-[1000] bg-slate-700 text-white px-4 py-2 rounded-lg text-xs font-medium shadow-md border border-slate-600 flex items-center gap-2">
-          <span className="text-blue-300">✓</span> {toastMessage}
+        <div className="animate-toast fixed top-[66px] md:top-[76px] right-4 left-4 sm:left-auto sm:right-6 z-[1000] bg-white text-slate-900 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg border border-red-200 flex items-center gap-2">
+          <Check size={14} weight="bold" className="text-emerald-600 shrink-0" aria-hidden="true" />
+          <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
       {/* Hero Header & Pill Tabs */}
-      <section id="tab-container" className="bg-white border-b border-slate-200 pt-8 pb-6 px-5">
+      <section id="tab-container" className="bg-gradient-to-br from-white via-rose-50/40 to-blue-50/50 border-b border-slate-200 pt-4 pb-4 px-4 md:pt-8 md:pb-6 md:px-5">
         <div className="max-w-[1240px] mx-auto">
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 md:gap-4 mb-4 md:mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
-                Initial Public Offerings (IPOs)
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Initial Public Offerings <span className="text-red-600">(IPOs)</span>
               </h1>
-              <p className="text-sm text-slate-500 mt-1 font-normal">
-                Apply for live offerings and track upcoming Indian market issues streamed directly from Upstox
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-normal">
+                Apply for <span className="font-semibold text-red-600">live offerings</span> and track upcoming Indian market issues streamed directly from Upstox
               </p>
             </div>
 
-            {/* Quick Metrics */}
-            <div className="flex gap-2 flex-wrap">
-              <div className="bg-slate-100 border border-slate-200 rounded-lg px-3.5 py-1.5 flex items-center gap-2">
+            {/* Quick Metrics: 3-up mobile app strip on <md, inline pills on >=md */}
+            <div className="grid grid-cols-3 gap-2 md:flex md:gap-2.5">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-md px-2.5 py-1.5 md:px-3.5 flex items-center justify-center md:justify-start gap-1.5 shadow-2xs">
                 <span className="pulse-live"></span>
-                <span className="text-xs font-semibold text-slate-700">
-                  {loading ? '...' : metrics.openCount} Open Now
+                <span className="text-[11px] md:text-xs font-bold text-emerald-700 truncate">
+                  {loading ? '...' : metrics.openCount} Open
                 </span>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-lg px-3.5 py-1.5 flex items-center gap-2">
-                <span className="text-xs font-medium text-slate-600">
+              <div className="bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5 md:px-3.5 flex items-center justify-center md:justify-start gap-1.5 shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                <span className="text-[11px] md:text-xs font-bold text-amber-800 truncate">
                   {loading ? '...' : metrics.upcomingCount} Upcoming
                 </span>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-lg px-3.5 py-1.5 flex items-center gap-2">
-                <span className="text-xs font-medium text-slate-600">
-                  Total Pipeline Fund: {loading ? '...' : formatCrores(metrics.totalPipelineValue)}
+              <div className="bg-red-50 border border-red-200 rounded-md px-2.5 py-1.5 md:px-3.5 flex items-center justify-center md:justify-start gap-1 shadow-2xs">
+                <span className="text-[11px] md:text-xs font-bold text-red-600 truncate">
+                  <span className="hidden md:inline">Total Pipeline: </span>
+                  {loading ? '...' : formatCrores(metrics.totalPipelineValue)}
                 </span>
               </div>
             </div>
           </div>
 
           {/* Primary Pill Tabs */}
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="flex gap-1.5 md:gap-2 overflow-x-auto no-scrollbar pb-0.5">
             {[
               { id: 'OPEN', label: `Open now (${metrics.openCount})` },
               { id: 'UPCOMING', label: `Upcoming (${metrics.upcomingCount})` },
@@ -325,44 +390,44 @@ function HomeContent({ initialIpos = [] }) {
         </div>
       </section>
 
-      {/* Spotlight Carousel / Strip for Open IPOs */}
+      {/* Spotlight Carousel / Strip for Open IPOs (Horizontal app carousel on mobile) */}
       {spotlightIpos.length > 0 && activeTab === 'OPEN' && !searchQuery && (
-        <section className="max-w-[1240px] mx-auto mt-6 px-5 w-full">
-          <div className="flex items-center gap-1.5 mb-3">
-            <span className="text-sm">✨</span>
-            <h2 className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
-              In the Spotlight
-            </h2>
+        <section className="max-w-[1240px] mx-auto mt-4 md:mt-6 px-4 md:px-5 w-full">
+          <div className="flex items-center justify-between mb-2.5 md:mb-3">
+            <div className="flex items-center gap-1.5">
+              <Sparkle size={16} weight="fill" className="text-red-600" aria-hidden="true" />
+              <h2 className="text-xs font-bold text-red-600 uppercase tracking-wider">
+                In the Spotlight
+              </h2>
+            </div>
+            <span className="md:hidden text-[10px] font-semibold text-slate-400">Swipe →</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-4 no-scrollbar">
             {spotlightIpos.map((ipo) => {
-              const brand = getBrandPalette(ipo.companyName || ipo.Symbol);
-              const maxP = ipo.priceband?.max || ipo.cutoffPrice || ipo.priceband?.min || 0;
-              const minInv = maxP * (ipo.lotsize || 1);
+              const maxP = Number(ipo.priceband?.max || ipo.cutoffPrice || ipo.priceband?.min || 0);
+              const lotSize = Number(ipo.lotsize || 0);
+              const minInv = maxP > 0 && lotSize > 1 ? maxP * lotSize : 0;
 
               return (
                 <div
                   key={ipo.ipoId || ipo.Symbol}
                   onClick={() => handleNavigateToIpo(ipo)}
-                  className="bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer shadow-2xs hover:shadow-xs transition-all"
+                  className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start bg-gradient-to-r from-white via-white to-rose-50/50 border border-slate-200 border-l-4 border-l-red-500 hover:border-red-300 rounded-md p-3.5 md:p-4 flex items-center justify-between gap-3 cursor-pointer shadow-xs hover:shadow-md transition-all active:scale-[0.99]"
                 >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-9 h-9 rounded-lg flex items-center justify-center font-medium text-xs shrink-0 border shadow-2xs"
-                      style={{
-                        backgroundColor: brand.bg,
-                        borderColor: brand.border,
-                        color: brand.text,
-                      }}
-                    >
-                      {ipo.Symbol ? ipo.Symbol.slice(0, 3) : 'IPO'}
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-slate-800 leading-tight">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <CompanyLogo
+                      companyName={ipo.companyName || ipo.ipoName}
+                      symbol={ipo.Symbol}
+                      logoUrl={ipo.logoUrl || ipo.logo}
+                      size={38}
+                      roundedClass="rounded-lg"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-slate-900 leading-tight truncate">
                         {ipo.companyName || ipo.ipoName}
                       </h3>
                       <p className="text-xs text-slate-500 mt-0.5 font-normal">
-                        Min. Inv: <span className="font-semibold text-slate-700">{minInv > 0 ? formatCurrency(minInv) : 'To Be Announced'}</span> • {ipo.totalSubscription || '0.0'}x Subscribed
+                        Min. Inv: <span className="font-bold text-red-600">{minInv > 0 ? formatCurrency(minInv) : 'To Be Announced'}</span> • <span className="font-semibold text-emerald-700">{ipo.totalSubscription || '0.0'}x Subscribed</span>
                       </p>
                     </div>
                   </div>
@@ -372,9 +437,9 @@ function HomeContent({ initialIpos = [] }) {
                       e.stopPropagation();
                       handleNavigateToIpo(ipo);
                     }}
-                    className="btn-gray-outline text-xs px-2.5 py-1 rounded-md"
+                    className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-2xs transition-colors shrink-0"
                   >
-                    View Details
+                    View
                   </button>
                 </div>
               );
@@ -384,38 +449,39 @@ function HomeContent({ initialIpos = [] }) {
       )}
 
       {/* Main Content Area */}
-      <main id="ipo-listings" className="max-w-[1240px] mx-auto mt-7 px-5 w-full flex-1">
+      <main id="ipo-listings" className="max-w-[1240px] mx-auto mt-5 md:mt-7 px-4 md:px-5 w-full flex-1">
         {/* Quick Filter Chips & Controls Row */}
-        <div className="flex justify-between items-center flex-wrap gap-3.5 mb-5">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 mb-4 md:mb-5">
           {/* Quick Filter Chips */}
-          <div className="flex gap-2 flex-wrap items-center">
-            <span className="text-xs font-normal text-slate-500">Filter:</span>
+          <div className="flex gap-1.5 flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible items-center pb-0.5 md:pb-0">
+            <span className="text-xs font-normal text-slate-500 shrink-0 hidden sm:inline">Filter:</span>
             {[
-              { id: 'ALL', label: 'All' },
-              { id: 'HIGH_SUB', label: '🔥 High Demand (>1x)' },
-              { id: 'CLOSING_SOON', label: '⚡ Closing Soon' },
-              { id: 'MAINBOARD', label: '🏢 Mainboard Only' },
-              { id: 'SME', label: '🚀 SME Only' }
-            ].map(chip => (
+              { id: 'ALL', label: 'All', Icon: null },
+              { id: 'HIGH_SUB', label: 'High Demand (>1x)', Icon: Fire },
+              { id: 'CLOSING_SOON', label: 'Closing Soon', Icon: Lightning },
+              { id: 'MAINBOARD', label: 'Mainboard Only', Icon: Buildings },
+              { id: 'SME', label: 'SME Only', Icon: RocketLaunch }
+            ].map(({ id, label, Icon }) => (
               <button
-                key={chip.id}
-                onClick={() => setQuickFilter(chip.id)}
-                className={`filter-chip ${quickFilter === chip.id ? 'active' : ''}`}
+                key={id}
+                onClick={() => setQuickFilter(id)}
+                className={`filter-chip inline-flex items-center gap-1.5 ${quickFilter === id ? 'active' : ''}`}
               >
-                {chip.label}
+                {Icon && <Icon size={12} weight="bold" aria-hidden="true" />}
+                <span>{label}</span>
               </button>
             ))}
           </div>
 
           {/* Right Controls: Sort & Grid/Table View Switcher */}
-          <div className="flex gap-2 items-center">
+          <div className="flex gap-2 items-center justify-between md:justify-end">
             <select
               id="ipo-sort-select"
               name="sortBy"
               aria-label="Sort IPOs by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 cursor-pointer outline-none focus:border-slate-500"
+              className="flex-1 md:flex-none py-1.5 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer outline-none focus:border-red-500"
             >
               <option value="DATE_DESC">Bidding Date (Newest)</option>
               <option value="DATE_ASC">Bidding Date (Oldest)</option>
@@ -428,32 +494,22 @@ function HomeContent({ initialIpos = [] }) {
               <button
                 onClick={() => setViewMode('GRID')}
                 title="Grid Card View"
+                aria-label="Grid Card View"
                 className={`p-1.5 rounded-md transition-all ${
                   viewMode === 'GRID' ? 'bg-white text-slate-700 shadow-2xs' : 'text-slate-400 hover:text-slate-700'
                 }`}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect width="7" height="7" x="3" y="3" rx="1"/>
-                  <rect width="7" height="7" x="14" y="3" rx="1"/>
-                  <rect width="7" height="7" x="14" y="14" rx="1"/>
-                  <rect width="7" height="7" x="3" y="14" rx="1"/>
-                </svg>
+                <SquaresFour size={15} weight="bold" aria-hidden="true" />
               </button>
               <button
                 onClick={() => setViewMode('TABLE')}
                 title="List / Table View"
+                aria-label="List / Table View"
                 className={`p-1.5 rounded-md transition-all ${
                   viewMode === 'TABLE' ? 'bg-white text-slate-700 shadow-2xs' : 'text-slate-400 hover:text-slate-700'
                 }`}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="8" x2="21" y1="6" y2="6"/>
-                  <line x1="8" x2="21" y1="12" y2="12"/>
-                  <line x1="8" x2="21" y1="18" y2="18"/>
-                  <line x1="3" x2="3.01" y1="6" y2="6"/>
-                  <line x1="3" x2="3.01" y1="12" y2="12"/>
-                  <line x1="3" x2="3.01" y1="18" y2="18"/>
-                </svg>
+                <ListBullets size={15} weight="bold" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -462,11 +518,14 @@ function HomeContent({ initialIpos = [] }) {
         {/* Section Header */}
         <div className="flex justify-between items-center mb-4">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-800">
-              {activeTab === 'OPEN' ? 'Open for Bidding' : activeTab === 'UPCOMING' ? 'Upcoming Offerings' : activeTab === 'CLOSED' ? 'Recently Listed' : activeTab === 'SME' ? 'SME Platform Issues' : 'All Offerings'}
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span className="w-1.5 h-5 rounded-full bg-red-600 inline-block" aria-hidden="true" />
+              <span>
+                {activeTab === 'OPEN' ? 'Open for Bidding' : activeTab === 'UPCOMING' ? 'Upcoming Offerings' : activeTab === 'CLOSED' ? 'Recently Listed' : activeTab === 'SME' ? 'SME Platform Issues' : 'All Offerings'}
+              </span>
             </h2>
-            <p className="text-xs text-slate-500 font-normal">
-              Showing {filteredIpos.length} real issues streamed from Upstox (Click any card to open full-screen detail)
+            <p className="text-xs text-slate-500 font-normal mt-0.5">
+              Showing <span className="font-bold text-red-600">{filteredIpos.length}</span> real issues streamed from Upstox (Click any card to open full-screen detail)
             </p>
           </div>
         </div>
@@ -499,9 +558,9 @@ function HomeContent({ initialIpos = [] }) {
           )
         ) : (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-xl">
-                ⏳
+            <div className="bg-white rounded-md p-8 text-center border border-slate-200 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center mx-auto mb-3">
+                <Clock size={22} weight="bold" aria-hidden="true" />
               </div>
               <h3 className="text-base font-bold text-slate-800">
                 {activeTab === 'OPEN' ? 'No IPOs Currently Accepting Live Bids Today' : 'No Offerings Match Your Filter'}
@@ -528,13 +587,13 @@ function HomeContent({ initialIpos = [] }) {
             </div>
 
             {/* Display Benchmark / Recent IPOs so crawlers and visitors always see complete cards */}
-            {ipos.length > 0 && (
+            {benchmarkIpos.length > 0 && (
               <div>
                 <h4 className="text-sm font-bold text-slate-800 mb-3">
                   Benchmark & Recent Indian IPO Issues
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {ipos.slice(0, 6).map(ipo => (
+                  {benchmarkIpos.map(ipo => (
                     <IpoCard
                       key={ipo.ipoId || ipo.Symbol}
                       ipo={ipo}
@@ -548,42 +607,43 @@ function HomeContent({ initialIpos = [] }) {
           </div>
         )}
 
-        {/* 6. Comprehensive Educational Content Section for AdSense & Investor Awareness */}
-        <section className="mt-14 bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-2xs space-y-10 text-slate-700">
+        {/* 6. Comprehensive Educational Content Section (Hidden on mobile app view) */}
+        <section className="hidden md:block mt-14 bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-10 text-slate-700">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 mb-3">
-              <span>📖 Complete Primary Market Masterclass</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-600 mb-3">
+              <BookOpen size={14} weight="bold" className="text-red-600" aria-hidden="true" />
+              <span>Complete Primary Market Masterclass</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
-              Comprehensive Guide to Indian Initial Public Offerings (IPOs)
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-2">
+              Comprehensive Guide to Indian <span className="text-red-600">Initial Public Offerings (IPOs)</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-3xl">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
               An Initial Public Offering (IPO) is the process by which a privately-held Indian company raises capital from retail investors, High Net-worth Individuals (HNIs), and Qualified Institutional Buyers (QIBs) to list its equity shares on the National Stock Exchange (NSE) and Bombay Stock Exchange (BSE).
             </p>
           </div>
 
           {/* 4 Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                <span>1. Understanding Issue Pricing & Cut-off Price</span>
+            <div className="p-5 rounded-xl bg-gradient-to-br from-rose-50/70 to-white border border-rose-200/80 border-l-4 border-l-red-500 space-y-2">
+              <h3 className="font-bold text-sm text-red-700 flex items-center gap-2">
+                <span>1. Understanding Issue Pricing &amp; Cut-off Price</span>
               </h3>
               <p className="text-slate-600">
-                Most Indian IPOs use a <strong>Book Building Process</strong> with a defined price band (e.g., ₹450 to ₹475 per share). Retail investors have the unique privilege of bidding at the <em>"Cut-off Price"</em>, which guarantees their bid will automatically match whatever final price the issuer and book-running lead managers determine upon closing.
+                Most Indian IPOs use a <strong>Book Building Process</strong> with a defined price band (e.g., ₹450 to ₹475 per share). Retail investors have the unique privilege of bidding at the <em>&ldquo;Cut-off Price&rdquo;</em>, which guarantees their bid will automatically match whatever final price the issuer and book-running lead managers determine upon closing.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                <span>2. SEBI ASBA & UPI 2.0 Bidding Framework</span>
+            <div className="p-5 rounded-xl bg-gradient-to-br from-blue-50/70 to-white border border-blue-200/80 border-l-4 border-l-blue-600 space-y-2">
+              <h3 className="font-bold text-sm text-blue-700 flex items-center gap-2">
+                <span>2. SEBI ASBA &amp; UPI 2.0 Bidding Framework</span>
               </h3>
               <p className="text-slate-600">
                 Under SEBI regulations, physical cheques and direct cash debits are prohibited. Applications must be routed via <strong>ASBA (Application Supported by Blocked Amount)</strong> or <strong>UPI 2.0 Mandates</strong> (up to ₹5,00,000 per application). Your money never leaves your bank account until shares are officially allotted.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+            <div className="p-5 rounded-xl bg-gradient-to-br from-emerald-50/70 to-white border border-emerald-200/80 border-l-4 border-l-emerald-600 space-y-2">
+              <h3 className="font-bold text-sm text-emerald-700 flex items-center gap-2">
                 <span>3. Mainboard vs. SME Platform IPOs</span>
               </h3>
               <p className="text-slate-600">
@@ -591,9 +651,9 @@ function HomeContent({ initialIpos = [] }) {
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                <span>4. The Allotment Lottery Mechanism & Refunds</span>
+            <div className="p-5 rounded-xl bg-gradient-to-br from-purple-50/70 to-white border border-purple-200/80 border-l-4 border-l-purple-600 space-y-2">
+              <h3 className="font-bold text-sm text-purple-700 flex items-center gap-2">
+                <span>4. The Allotment Lottery Mechanism &amp; Refunds</span>
               </h3>
               <p className="text-slate-600">
                 When an IPO is oversubscribed in the retail category, shares are allotted through an automated, computerized lottery overseen by SEBI and exchange representatives. Every valid retail applicant has an equal chance of receiving one minimum lot. For unallotted applications, the UPI bank mandate hold is automatically revoked within T+2 days.
@@ -603,39 +663,39 @@ function HomeContent({ initialIpos = [] }) {
 
           {/* Section: How to Analyze an IPO (DRHP/RHP Checklist) */}
           <div className="border-t border-slate-200 pt-8 space-y-4">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
-              How to Evaluate an IPO: Fundamental Checklist Before Bidding
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+              How to Evaluate an IPO: <span className="text-red-600">Fundamental Checklist</span> Before Bidding
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Evaluating an IPO requires analyzing the company’s Draft Red Herring Prospectus (DRHP) filed with SEBI rather than relying on market rumors or unofficial premiums. Here are the 4 fundamental pillars every retail investor should review:
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
-                <span className="font-bold text-slate-900 block">A. Objects of the Issue (Fresh Issue vs. OFS)</span>
-                <p className="text-slate-500 leading-relaxed">
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <span className="font-bold text-red-600 block">A. Objects of the Issue (Fresh Issue vs. OFS)</span>
+                <p className="text-slate-600 leading-relaxed">
                   Look at how much of the capital is a <strong>Fresh Issue</strong> (injected directly into company operations, capex, or debt reduction) versus an <strong>Offer for Sale (OFS)</strong>, where existing promoters or venture funds are monetizing their stake without funds entering the company.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
-                <span className="font-bold text-slate-900 block">B. Financial Health & Operating Margins</span>
-                <p className="text-slate-500 leading-relaxed">
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <span className="font-bold text-blue-700 block">B. Financial Health &amp; Operating Margins</span>
+                <p className="text-slate-600 leading-relaxed">
                   Review 3-year restated financials for compound annual growth rates (CAGR) in revenue, EBITDA margins, PAT (Profit After Tax), and Debt-to-Equity ratios. Consistent revenue expansion and positive free cash flows indicate underlying business strength.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
-                <span className="font-bold text-slate-900 block">C. Valuation & Peer Comparison</span>
-                <p className="text-slate-500 leading-relaxed">
-                  Compare the issuer's asking Price-to-Earnings (P/E) multiple, Return on Net Worth (RoNW), and Price-to-Book (P/B) value against already-listed domestic industry competitors. An aggressive asking valuation leaves minimal margin of safety for retail listing gains.
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <span className="font-bold text-emerald-700 block">C. Valuation &amp; Peer Comparison</span>
+                <p className="text-slate-600 leading-relaxed">
+                  Compare the issuer&apos;s asking Price-to-Earnings (P/E) multiple, Return on Net Worth (RoNW), and Price-to-Book (P/B) value against already-listed domestic industry competitors. An aggressive asking valuation leaves minimal margin of safety for retail listing gains.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
-                <span className="font-bold text-slate-900 block">D. Promoter Pedigree & Litigation Risks</span>
-                <p className="text-slate-500 leading-relaxed">
-                  Carefully read Section V ("Risk Factors") in the RHP for pending regulatory lawsuits, promoter pledging, key customer concentration risks, and vendor dependency.
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <span className="font-bold text-purple-700 block">D. Promoter Pedigree &amp; Litigation Risks</span>
+                <p className="text-slate-600 leading-relaxed">
+                  Carefully read Section V (&ldquo;Risk Factors&rdquo;) in the RHP for pending regulatory lawsuits, promoter pledging, key customer concentration risks, and vendor dependency.
                 </p>
               </div>
             </div>
@@ -643,33 +703,33 @@ function HomeContent({ initialIpos = [] }) {
 
           {/* Section: Indian Primary Market Glossary */}
           <div className="border-t border-slate-200 pt-8 space-y-4">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
-              Key Indian IPO Terminology & Glossary
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+              Key Indian IPO Terminology &amp; <span className="text-blue-600">Glossary</span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-1">ASBA</strong>
-                <p className="text-slate-500">Application Supported by Blocked Amount. Money stays in your bank account until allotment.</p>
+              <div className="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200/70">
+                <strong className="text-red-600 block mb-1">ASBA</strong>
+                <p className="text-slate-600">Application Supported by Blocked Amount. Money stays in your bank account until allotment.</p>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-1">RHP (Red Herring Prospectus)</strong>
-                <p className="text-slate-500">Official legal disclosure document detailing business operations, financials, and risks.</p>
+              <div className="p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70">
+                <strong className="text-blue-700 block mb-1">RHP (Red Herring Prospectus)</strong>
+                <p className="text-slate-600">Official legal disclosure document detailing business operations, financials, and risks.</p>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-1">Cut-Off Price</strong>
-                <p className="text-slate-500">The final issue price determined by the issuer. Retail bidders select this to avoid rejection.</p>
+              <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                <strong className="text-emerald-700 block mb-1">Cut-Off Price</strong>
+                <p className="text-slate-600">The final issue price determined by the issuer. Retail bidders select this to avoid rejection.</p>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-1">Anchor Allocation</strong>
-                <p className="text-slate-500">Institutional allocation (QIBs) finalized 1 day prior to the public opening with lock-in terms.</p>
+              <div className="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70">
+                <strong className="text-amber-800 block mb-1">Anchor Allocation</strong>
+                <p className="text-slate-600">Institutional allocation (QIBs) finalized 1 day prior to the public opening with lock-in terms.</p>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-1">Basis of Allotment</strong>
-                <p className="text-slate-500">Official document published by the registrar detailing oversubscription ratios and lottery winners.</p>
+              <div className="p-3.5 rounded-xl bg-purple-50/50 border border-purple-200/70">
+                <strong className="text-purple-700 block mb-1">Basis of Allotment</strong>
+                <p className="text-slate-600">Official document published by the registrar detailing oversubscription ratios and lottery winners.</p>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-1">T+3 Listing Timeline</strong>
-                <p className="text-slate-500">SEBI mandate requiring equity shares to list on stock exchanges within 3 working days of closing.</p>
+              <div className="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200/70">
+                <strong className="text-indigo-700 block mb-1">T+3 Listing Timeline</strong>
+                <p className="text-slate-600">SEBI mandate requiring equity shares to list on stock exchanges within 3 working days of closing.</p>
               </div>
             </div>
           </div>
@@ -689,10 +749,11 @@ function HomeContent({ initialIpos = [] }) {
           </div>
         </section>
 
-        {/* 7. Comprehensive Statutory Financial Disclaimer Banner */}
-        <section className="mt-10 bg-amber-50/70 border border-amber-200/90 rounded-2xl p-6 sm:p-8 text-xs text-amber-900/90 space-y-3">
-          <div className="flex items-center gap-2 font-bold text-amber-950 text-sm">
-            <span>⚠️</span> Statutory Regulatory Notice & Financial Risk Disclaimer
+        {/* 7. Comprehensive Statutory Financial Disclaimer Banner (Hidden on mobile app view) */}
+        <section className="hidden md:block mt-10 bg-gradient-to-r from-red-50/80 via-amber-50/70 to-orange-50/70 border border-red-200/80 rounded-2xl p-6 sm:p-8 text-xs text-slate-700 space-y-3">
+          <div className="flex items-center gap-2 font-bold text-red-700 text-sm">
+            <Warning size={17} weight="bold" className="text-red-600" aria-hidden="true" />
+            <span>Statutory Regulatory Notice &amp; Financial Risk Disclaimer</span>
           </div>
           <p className="leading-relaxed">
             <strong>pkctechs</strong> is an independent educational and financial market intelligence portal. We are <strong>NOT</strong> registered with the Securities and Exchange Board of India (SEBI) as an Investment Advisor (RIA) or Research Analyst (RA). None of the information, subscription data, calculations, or articles published on this platform constitute investment advice, buy/sell recommendations, or solicitations to participate in public issues.
@@ -702,12 +763,12 @@ function HomeContent({ initialIpos = [] }) {
           </p>
         </section>
 
-        {/* 8. FAQ Section */}
-        <section className="mt-10">
-          <h3 className="text-lg font-bold text-slate-800 mb-4">
-            Frequently Asked Questions about IPOs
+        {/* 8. FAQ Section (Hidden on mobile app view) */}
+        <section className="hidden md:block mt-10">
+          <h3 className="text-lg font-extrabold text-slate-900 mb-4">
+            Frequently Asked Questions about <span className="text-red-600">IPOs</span>
           </h3>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2.5">
             {[
               { q: 'How do I apply for an IPO using UPI?', a: 'You can apply for any active IPO by entering your UPI ID through your registered stockbroker or ASBA bank account. Once submitted, accept the mandate request on your UPI app (Google Pay, PhonePe, BHIM, etc.) to block the bidding amount.' },
               { q: 'What is the Cut-off Price in an IPO?', a: 'The cut-off price is the final price per share decided by the issuing company and merchant bankers. Individual retail bidders typically bid at the cut-off price to maximize their chances of allotment.' },
@@ -720,19 +781,19 @@ function HomeContent({ initialIpos = [] }) {
             ].map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-slate-200 overflow-hidden"
+                className="bg-white rounded-xl border border-slate-200 hover:border-red-200 overflow-hidden transition-colors"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-5 py-3.5 text-left flex justify-between items-center text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                  className="w-full px-5 py-3.5 text-left flex justify-between items-center text-sm font-semibold text-slate-800 hover:bg-rose-50/40 transition-colors"
                 >
-                  {faq.q}
-                  <span className="text-slate-600 text-base font-semibold">
+                  <span>{faq.q}</span>
+                  <span className="text-red-600 text-lg font-bold ml-3">
                     {openFaq === idx ? '−' : '+'}
                   </span>
                 </button>
                 {openFaq === idx && (
-                  <div className="px-5 pb-4 text-xs text-slate-500 font-normal leading-relaxed">
+                  <div className="px-5 pb-4 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-100 pt-3">
                     {faq.a}
                   </div>
                 )}
