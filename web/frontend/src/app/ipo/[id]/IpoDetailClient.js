@@ -357,7 +357,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
         </div>
 
         {/* 1. TOP HEADER */}
-        <div className="bg-gradient-to-br from-white via-rose-50/35 to-blue-50/45 border border-slate-200 rounded-md p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 sm:mb-8 shadow-xs">
+        <div className="bg-gradient-to-br from-white via-emerald-50/35 to-blue-50/45 border border-slate-200 rounded-md p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 sm:mb-8 shadow-xs">
           <div className="flex items-center gap-3.5 sm:gap-4">
             <CompanyLogo
               companyName={companyName}
@@ -377,7 +377,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
                     ? 'bg-emerald-600 text-white border-emerald-600'
                     : normStatus === 'UPCOMING'
                       ? 'bg-amber-100 text-amber-900 border-amber-300'
-                      : 'bg-red-50 text-red-600 border-red-200'
+                      : 'bg-emerald-50 text-emerald-600 border-emerald-200'
                 }`}>
                   {normStatus}
                 </span>
@@ -395,7 +395,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
               {(isListed ? (hasListingGain || gmpPrice > 0) : gmpPrice > 0) && (
                 <div className={`mt-2 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold ${
                   listingGain < 0
-                    ? 'border-red-200 bg-red-50 text-red-600'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
                     : 'border-emerald-200 bg-emerald-50 text-emerald-700'
                 }`}>
                   {listingGain < 0 ? (
@@ -415,7 +415,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
           <div className="sm:text-right shrink-0">
             {isListed && currentPrice && !hasLotSize ? (
               <>
-                <div className={`text-xl sm:text-2xl font-extrabold ${currentGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                <div className={`text-xl sm:text-2xl font-extrabold ${currentGain >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                   ₹{currentPrice.toLocaleString('en-IN')}
                   {currentGainPercent !== null && (
                     <span className="text-sm font-bold ml-1.5">
@@ -429,7 +429,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
               </>
             ) : (
               <>
-                <div className={`text-xl sm:text-2xl font-extrabold ${minInvestment > 0 ? 'text-red-600' : 'text-slate-900'}`}>
+                <div className={`text-xl sm:text-2xl font-extrabold ${minInvestment > 0 ? 'text-emerald-600' : 'text-slate-900'}`}>
                   {minInvestment > 0 ? formatCurrency(minInvestment) : 'To Be Announced'}
                   {hasLotSize && (
                     <span className="text-sm font-medium text-slate-500 ml-1">/{lotSize.toLocaleString('en-IN')} shares</span>
@@ -451,7 +451,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-5 rounded-full bg-emerald-600 inline-block" aria-hidden="true" />
                 <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-                  Listing <span className="text-red-600">Report</span> &amp; Current Price
+                  Listing <span className="text-emerald-600">Report</span> &amp; Current Price
                 </h2>
               </div>
               <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
@@ -497,7 +497,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
                 </div>
                 {actualListingPrice || (isListed && hasListingGain) || (!isListed && gmpPrice > 0) ? (
                   <>
-                    <div className={`text-base sm:text-lg font-extrabold mt-1 ${listingGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                    <div className={`text-base sm:text-lg font-extrabold mt-1 ${listingGain >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                       {listingGain >= 0 ? '+' : ''}₹{listingGain.toLocaleString('en-IN')} ({listingGainPercent >= 0 ? '+' : ''}{listingGainPercent}%)
                     </div>
                     <div className="text-[11px] text-slate-400 mt-0.5">
@@ -521,10 +521,10 @@ export default function IpoDetailClient({ initialIpo = null }) {
                 <div className="text-[11px] font-semibold text-slate-500">Current Price (CMP)</div>
                 {currentPrice ? (
                   <>
-                    <div className={`text-base sm:text-lg font-extrabold mt-1 ${currentGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                    <div className={`text-base sm:text-lg font-extrabold mt-1 ${currentGain >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                       ₹{currentPrice.toLocaleString('en-IN')}
                     </div>
-                    <div className={`text-[11px] font-bold mt-0.5 ${currentGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                    <div className={`text-[11px] font-bold mt-0.5 ${currentGain >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                       {currentGain >= 0 ? '+' : ''}₹{currentGain?.toLocaleString('en-IN')} ({currentGainPercent >= 0 ? '+' : ''}{currentGainPercent}%) vs Issue
                     </div>
                   </>
@@ -548,14 +548,14 @@ export default function IpoDetailClient({ initialIpo = null }) {
         {/* 2. IPO DETAILS GRID */}
         <div className="mb-12">
           <h2 className="text-lg font-extrabold text-slate-900 mb-5 flex items-center gap-2">
-            <span className="w-1.5 h-5 rounded-full bg-red-600 inline-block" aria-hidden="true" />
-            <span>IPO <span className="text-red-600">details</span></span>
+            <span className="w-1.5 h-5 rounded-full bg-emerald-600 inline-block" aria-hidden="true" />
+            <span>IPO <span className="text-emerald-600">details</span></span>
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-5 bg-slate-50/70 border border-slate-200 rounded-md p-4 sm:p-5">
             <div>
               <div className="text-xs text-slate-500 mb-1 font-medium">Minimum investment</div>
-              <div className={`text-sm sm:text-base font-bold ${minInvestment > 0 ? 'text-red-600' : 'text-slate-900'}`}>
+              <div className={`text-sm sm:text-base font-bold ${minInvestment > 0 ? 'text-emerald-600' : 'text-slate-900'}`}>
                 {minInvestment > 0 ? formatCurrency(minInvestment) : 'To Be Announced'}
               </div>
             </div>
@@ -606,7 +606,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
                   href={ipo.rhpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm sm:text-base font-bold text-red-600 hover:text-red-700 hover:underline inline-flex items-center gap-1.5"
+                  className="text-sm sm:text-base font-bold text-emerald-600 hover:text-emerald-700 hover:underline inline-flex items-center gap-1.5"
                 >
                   RHP PDF
                   <ArrowSquareOut size={14} weight="bold" aria-hidden="true" />
@@ -624,7 +624,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
         <div className="mb-14">
           <h2 className="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
             <span className="w-1.5 h-5 rounded-full bg-blue-600 inline-block" aria-hidden="true" />
-            <span>Subscription <span className="text-red-600">rate</span></span>
+            <span>Subscription <span className="text-emerald-600">rate</span></span>
           </h2>
 
           <div className="border border-slate-200/90 rounded-2xl p-6 bg-gradient-to-br from-white to-blue-50/30 shadow-xs max-w-full">
@@ -644,7 +644,7 @@ export default function IpoDetailClient({ initialIpo = null }) {
 
               <div className="border-t border-dashed border-slate-200 pt-3.5 flex justify-between items-center">
                 <span className="font-bold text-slate-800">Total</span>
-                <span className="font-extrabold text-red-600 text-base">
+                <span className="font-extrabold text-emerald-600 text-base">
                   {ipo.totalSubscription ? `${ipo.totalSubscription}x` : `${totalSubVal}x`}
                 </span>
               </div>
