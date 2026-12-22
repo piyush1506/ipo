@@ -3,73 +3,61 @@ import { FALLBACK_IPOS } from '../data/fallbackIpos';
 
 export default async function sitemap() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://pkctechs.in').replace(/\/$/, '');
-  const currentDate = new Date().toISOString();
 
   // Clean Canonical Static Routes (No query params)
   const staticRoutes = [
     {
       url: `${baseUrl}`,
-      lastModified: currentDate,
       changeFrequency: 'hourly',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/allotment-status`,
-      lastModified: currentDate,
       changeFrequency: 'hourly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: currentDate,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/ipo-guide`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/disclaimer`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/cookie-policy`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/delete-account`,
-      lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
@@ -79,7 +67,7 @@ export default async function sitemap() {
   const blogPosts = getAllBlogPosts();
   const blogRoutes = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: post.publishDate ? new Date(post.publishDate).toISOString() : currentDate,
+    ...(post.publishDate && !Number.isNaN(new Date(post.publishDate).getTime()) ? { lastModified: new Date(post.publishDate) } : {}),
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
@@ -118,7 +106,7 @@ export default async function sitemap() {
       seenIds.add(id);
       ipoRoutes.push({
         url: `${baseUrl}/ipo/${encodeURIComponent(id)}`,
-        lastModified: item.lastupdated || item.updatedAt || currentDate,
+        ...((item.lastupdated || item.updatedAt) && !Number.isNaN(new Date(item.lastupdated || item.updatedAt).getTime()) ? { lastModified: new Date(item.lastupdated || item.updatedAt) } : {}),
         changeFrequency: 'daily',
         priority: 0.85,
       });
