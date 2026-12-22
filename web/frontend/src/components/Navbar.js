@@ -65,7 +65,7 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
 
   return (
     <header className="sticky top-0 z-[100] bg-white/95 border-b border-slate-200/90 shadow-xs backdrop-blur-md">
-      <div className="h-[3px] w-full bg-gradient-to-r from-red-600 via-blue-600 to-emerald-500" />
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#00b386] via-[#079b7a] to-[#75d7b5]" />
       <div className="max-w-[1240px] mx-auto px-4 md:px-5 h-[56px] md:h-[62px] flex items-center justify-between gap-4 md:gap-6">
         {/* Brand Logo */}
         <Link
@@ -80,7 +80,7 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
           className="flex items-center gap-2 no-underline group shrink-0"
         >
           <BrandLogo size="md" className="transition-opacity group-hover:opacity-85" />
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-red-50 text-red-600 border border-red-200 uppercase tracking-wider">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
             IPO LIVE
           </span>
         </Link>
@@ -115,7 +115,7 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
               (pathname === '/' && activeTab === item.id);
 
             const className = `text-xs font-semibold flex items-center gap-1.5 py-1 transition-colors cursor-pointer bg-transparent border-none ${
-              isActive ? 'font-bold text-red-600 border-b-2 border-red-600' : 'text-slate-600 hover:text-red-600'
+              isActive ? 'font-bold text-emerald-700 border-b-2 border-emerald-600' : 'text-slate-600 hover:text-emerald-700'
             }`;
 
             // Render crawlable <a> for pages, <button> for tab switches
@@ -145,18 +145,18 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
         <div className="flex items-center gap-2 md:gap-3">
           <Link
             href="/about"
-            className="hidden xl:inline-block text-xs font-medium text-slate-600 hover:text-red-600 transition-colors"
+            className="hidden xl:inline-block text-xs font-medium text-slate-600 hover:text-emerald-700 transition-colors"
           >
             About
           </Link>
           <Link
             href="/contact"
-            className="hidden xl:inline-block text-xs font-medium text-slate-600 hover:text-red-600 transition-colors"
+            className="hidden xl:inline-block text-xs font-medium text-slate-600 hover:text-emerald-700 transition-colors"
           >
             Contact
           </Link>
 
-          <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-[11px] text-red-700 font-semibold">
+          <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-700 font-semibold">
             <span className="pulse-red"></span>
             <span>Live Stream</span>
           </div>
@@ -170,7 +170,7 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
             }}
             className={`lg:hidden p-2 rounded-xl border transition-colors ${
               mobileSearchOpen
-                ? 'bg-red-50 text-red-600 border-red-200'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
             aria-label="Toggle IPO search"
@@ -221,7 +221,7 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
               <button
                 type="button"
                 onClick={() => onSearchChange && onSearchChange('')}
-                className="absolute right-2.5 text-slate-400 hover:text-red-600 p-1"
+                className="absolute right-2.5 text-slate-400 hover:text-emerald-700 p-1"
                 aria-label="Clear search"
               >
                 <X size={14} weight="bold" aria-hidden="true" />
@@ -239,7 +239,7 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
               (pathname === '/' && activeTab === item.id) ||
               (item.id === 'GUIDE' && pathname === '/ipo-guide') ||
               (item.id === 'BLOG' && pathname.startsWith('/blog'))
-                ? 'font-bold text-red-600 bg-red-50'
+                ? 'font-bold text-emerald-700 bg-emerald-50'
                 : 'font-medium text-slate-700 hover:bg-slate-50'
             }`;
 
