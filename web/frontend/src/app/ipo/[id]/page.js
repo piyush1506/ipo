@@ -38,22 +38,21 @@ function buildIpoSeo(ipo, id) {
   }
 
   const company = String(ipo.companyName || ipo.ipoName || ipo.Symbol || 'Indian Company').trim();
-  const cleanCompany = /\\bipo$/i.test(company) ? company : `${company} IPO`;
+  const cleanCompany = /\bipo$/i.test(company) ? company : `${company} IPO`;
   const priceMin = Number(ipo.priceband?.min || 0);
   const priceMax = Number(ipo.priceband?.max || ipo.cutoffPrice || 0);
   const priceText = priceMin > 0 && priceMax > 0
     ? (priceMin === priceMax ? `₹${priceMax}` : `₹${priceMin}–₹${priceMax}`)
     : '';
-  const status = String(ipo.status || 'IPO').toLowerCase();
   const dateText = [ipo.opendate, ipo.closedate].filter(Boolean).map((value) =>
     new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
   );
   const schedule = dateText.length === 2 ? `Bidding: ${dateText[0]} to ${dateText[1]}.` : '';
   const allotment = ipo.allotmentdate
-    ? ` Allotment: ${new Date(ipo.allotmentdate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }}.`
+    ? ` Allotment: ${new Date(ipo.allotmentdate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}.`
     : '';
   const subscription = Number(ipo.totalSubscription) > 0 ? ` Subscription: ${ipo.totalSubscription}x.` : '';
-  const description = `${cleanCompany} details: ${priceText ? `price band ${priceText}. ` : ''}${schedule}${allotment}${subscription} Check IPO status, lot size, dates and listing updates on pkctechs.`.replace(/\\s+/g, ' ').trim();
+  const description = `${cleanCompany} details: ${priceText ? `price band ${priceText}. ` : ''}${schedule}${allotment}${subscription} Check IPO status, lot size, dates and listing updates on pkctechs.`.replace(/\s+/g, ' ').trim();
   const title = `${cleanCompany}: ${priceText ? `${priceText} Price Band, ` : ''}Dates & Allotment Status | pkctechs`;
 
   return {
