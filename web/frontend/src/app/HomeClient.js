@@ -297,28 +297,31 @@ function HomeContent({ initialIpos = [] }) {
         activeTab={activeTab}
       />
 
-      {/* Market Ticker Bar */}
-      <div className="bg-gradient-to-r from-white via-emerald-50/40 to-blue-50/40 border-b border-slate-200 py-1.5 md:py-2 px-4 md:px-5 text-[11px] md:text-xs text-slate-600 overflow-x-auto no-scrollbar whitespace-nowrap">
-        <div className="max-w-[1240px] mx-auto flex items-center gap-4 md:gap-6">
+      {/* Live IPO market metrics — sourced from the current IPO feed */}
+      <div className="bg-white border-b border-slate-200 py-2.5 px-4 md:px-5 text-[11px] md:text-xs text-slate-600 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <div className="max-w-[1240px] mx-auto flex items-center gap-5 md:gap-8">
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-slate-900">NIFTY 50</span>
-            <span className="text-emerald-600 font-bold">25,810.15 (+0.42%)</span>
+            <span className="font-semibold text-slate-500">Open IPOs</span>
+            <span className="font-bold text-emerald-700 tabular-nums">{metrics.openCount}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-slate-900">SENSEX</span>
-            <span className="text-emerald-600 font-bold">84,282.40 (+0.38%)</span>
+            <span className="font-semibold text-slate-500">Upcoming</span>
+            <span className="font-bold text-slate-900 tabular-nums">{metrics.upcomingCount}</span>
           </div>
           <div className="hidden sm:flex items-center gap-1.5">
-            <span className="font-bold text-slate-900">NIFTY SME</span>
-            <span className="text-emerald-600 font-bold">18,420.10 (+1.15%)</span>
+            <span className="font-semibold text-slate-500">Recently closed / listed</span>
+            <span className="font-bold text-slate-900 tabular-nums">{metrics.closedCount}</span>
+          </div>
+          <div className="hidden md:flex items-center gap-1.5">
+            <span className="font-semibold text-slate-500">Issue pipeline</span>
+            <span className="font-bold text-slate-900">{formatCrores(metrics.totalPipelineValue)}</span>
           </div>
           <div className="flex items-center gap-1.5 ml-auto">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-600 font-bold text-[10px] uppercase tracking-wider">
-              <span className="pulse-red"></span>
-              LIVE
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] uppercase tracking-wider">
+              <span className="pulse-live"></span>
+              IPO FEED
             </span>
-            <span className="text-slate-700 font-semibold hidden sm:inline">{ipos.length} Real Upstox Offerings Tracked</span>
-            <span className="text-slate-700 font-semibold sm:hidden">{ipos.length} IPOs</span>
+            <span className="text-slate-700 font-semibold">{ipos.length} tracked</span>
           </div>
         </div>
       </div>
