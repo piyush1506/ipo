@@ -297,50 +297,53 @@ function HomeContent({ initialIpos = [] }) {
         activeTab={activeTab}
       />
 
-      {/* Market Ticker Bar */}
-      <div className="bg-gradient-to-r from-white via-rose-50/40 to-blue-50/40 border-b border-slate-200 py-1.5 md:py-2 px-4 md:px-5 text-[11px] md:text-xs text-slate-600 overflow-x-auto no-scrollbar whitespace-nowrap">
-        <div className="max-w-[1240px] mx-auto flex items-center gap-4 md:gap-6">
+      {/* Live IPO market metrics — sourced from the current IPO feed */}
+      <div className="bg-white border-b border-slate-200 py-2.5 px-4 md:px-5 text-[11px] md:text-xs text-slate-600 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <div className="max-w-[1240px] mx-auto flex items-center gap-5 md:gap-8">
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-slate-900">NIFTY 50</span>
-            <span className="text-emerald-600 font-bold">25,810.15 (+0.42%)</span>
+            <span className="font-semibold text-slate-500">Open IPOs</span>
+            <span className="font-bold text-emerald-700 tabular-nums">{metrics.openCount}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-slate-900">SENSEX</span>
-            <span className="text-emerald-600 font-bold">84,282.40 (+0.38%)</span>
+            <span className="font-semibold text-slate-500">Upcoming</span>
+            <span className="font-bold text-slate-900 tabular-nums">{metrics.upcomingCount}</span>
           </div>
           <div className="hidden sm:flex items-center gap-1.5">
-            <span className="font-bold text-slate-900">NIFTY SME</span>
-            <span className="text-emerald-600 font-bold">18,420.10 (+1.15%)</span>
+            <span className="font-semibold text-slate-500">Recently closed / listed</span>
+            <span className="font-bold text-slate-900 tabular-nums">{metrics.closedCount}</span>
+          </div>
+          <div className="hidden md:flex items-center gap-1.5">
+            <span className="font-semibold text-slate-500">Issue pipeline</span>
+            <span className="font-bold text-slate-900">{formatCrores(metrics.totalPipelineValue)}</span>
           </div>
           <div className="flex items-center gap-1.5 ml-auto">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-red-50 border border-red-200 text-red-600 font-bold text-[10px] uppercase tracking-wider">
-              <span className="pulse-red"></span>
-              LIVE
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] uppercase tracking-wider">
+              <span className="pulse-live"></span>
+              IPO FEED
             </span>
-            <span className="text-slate-700 font-semibold hidden sm:inline">{ipos.length} Real Upstox Offerings Tracked</span>
-            <span className="text-slate-700 font-semibold sm:hidden">{ipos.length} IPOs</span>
+            <span className="text-slate-700 font-semibold">{ipos.length} tracked</span>
           </div>
         </div>
       </div>
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="animate-toast fixed top-[66px] md:top-[76px] right-4 left-4 sm:left-auto sm:right-6 z-[1000] bg-white text-slate-900 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg border border-red-200 flex items-center gap-2">
+        <div className="animate-toast fixed top-[66px] md:top-[76px] right-4 left-4 sm:left-auto sm:right-6 z-[1000] bg-white text-slate-900 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg border border-emerald-200 flex items-center gap-2">
           <Check size={14} weight="bold" className="text-emerald-600 shrink-0" aria-hidden="true" />
           <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
       {/* Hero Header & Pill Tabs */}
-      <section id="tab-container" className="bg-gradient-to-br from-white via-rose-50/40 to-blue-50/50 border-b border-slate-200 pt-4 pb-4 px-4 md:pt-8 md:pb-6 md:px-5">
+      <section id="tab-container" className="bg-gradient-to-br from-white via-emerald-50/40 to-blue-50/50 border-b border-slate-200 pt-4 pb-4 px-4 md:pt-8 md:pb-6 md:px-5">
         <div className="max-w-[1240px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 md:gap-4 mb-4 md:mb-6">
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Initial Public Offerings <span className="text-red-600">(IPOs)</span>
+                Initial Public Offerings <span className="text-emerald-600">(IPOs)</span>
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 font-normal">
-                Apply for <span className="font-semibold text-red-600">live offerings</span> and track upcoming Indian market issues streamed directly from Upstox
+                Apply for <span className="font-semibold text-emerald-600">live offerings</span> and track upcoming Indian market issues streamed directly from Upstox
               </p>
             </div>
 
@@ -360,8 +363,8 @@ function HomeContent({ initialIpos = [] }) {
                 </span>
               </div>
 
-              <div className="bg-red-50 border border-red-200 rounded-md px-2.5 py-1.5 md:px-3.5 flex items-center justify-center md:justify-start gap-1 shadow-2xs">
-                <span className="text-[11px] md:text-xs font-bold text-red-600 truncate">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-md px-2.5 py-1.5 md:px-3.5 flex items-center justify-center md:justify-start gap-1 shadow-2xs">
+                <span className="text-[11px] md:text-xs font-bold text-emerald-600 truncate">
                   <span className="hidden md:inline">Total Pipeline: </span>
                   {loading ? '...' : formatCrores(metrics.totalPipelineValue)}
                 </span>
@@ -395,8 +398,8 @@ function HomeContent({ initialIpos = [] }) {
         <section className="max-w-[1240px] mx-auto mt-4 md:mt-6 px-4 md:px-5 w-full">
           <div className="flex items-center justify-between mb-2.5 md:mb-3">
             <div className="flex items-center gap-1.5">
-              <Sparkle size={16} weight="fill" className="text-red-600" aria-hidden="true" />
-              <h2 className="text-xs font-bold text-red-600 uppercase tracking-wider">
+              <Sparkle size={16} weight="fill" className="text-emerald-600" aria-hidden="true" />
+              <h2 className="text-xs font-bold text-emerald-600 uppercase tracking-wider">
                 In the Spotlight
               </h2>
             </div>
@@ -412,7 +415,7 @@ function HomeContent({ initialIpos = [] }) {
                 <div
                   key={ipo.ipoId || ipo.Symbol}
                   onClick={() => handleNavigateToIpo(ipo)}
-                  className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start bg-gradient-to-r from-white via-white to-rose-50/50 border border-slate-200 border-l-4 border-l-red-500 hover:border-red-300 rounded-md p-3.5 md:p-4 flex items-center justify-between gap-3 cursor-pointer shadow-xs hover:shadow-md transition-all active:scale-[0.99]"
+                  className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start bg-gradient-to-r from-white via-white to-emerald-50/50 border border-slate-200 border-l-4 border-l-emerald-500 hover:border-emerald-300 rounded-md p-3.5 md:p-4 flex items-center justify-between gap-3 cursor-pointer shadow-xs hover:shadow-md transition-all active:scale-[0.99]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <CompanyLogo
@@ -427,7 +430,7 @@ function HomeContent({ initialIpos = [] }) {
                         {ipo.companyName || ipo.ipoName}
                       </h3>
                       <p className="text-xs text-slate-500 mt-0.5 font-normal">
-                        Min. Inv: <span className="font-bold text-red-600">{minInv > 0 ? formatCurrency(minInv) : 'To Be Announced'}</span> • <span className="font-semibold text-emerald-700">{ipo.totalSubscription || '0.0'}x Subscribed</span>
+                        Min. Inv: <span className="font-bold text-emerald-600">{minInv > 0 ? formatCurrency(minInv) : 'To Be Announced'}</span> • <span className="font-semibold text-emerald-700">{ipo.totalSubscription || '0.0'}x Subscribed</span>
                       </p>
                     </div>
                   </div>
@@ -437,7 +440,7 @@ function HomeContent({ initialIpos = [] }) {
                       e.stopPropagation();
                       handleNavigateToIpo(ipo);
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-2xs transition-colors shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition-colors shrink-0"
                   >
                     View
                   </button>
@@ -481,7 +484,7 @@ function HomeContent({ initialIpos = [] }) {
               aria-label="Sort IPOs by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="flex-1 md:flex-none py-1.5 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer outline-none focus:border-red-500"
+              className="flex-1 md:flex-none py-1.5 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer outline-none focus:border-emerald-500"
             >
               <option value="DATE_DESC">Bidding Date (Newest)</option>
               <option value="DATE_ASC">Bidding Date (Oldest)</option>
@@ -519,13 +522,13 @@ function HomeContent({ initialIpos = [] }) {
         <div className="flex justify-between items-center mb-4">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <span className="w-1.5 h-5 rounded-full bg-red-600 inline-block" aria-hidden="true" />
+              <span className="w-1.5 h-5 rounded-full bg-emerald-600 inline-block" aria-hidden="true" />
               <span>
                 {activeTab === 'OPEN' ? 'Open for Bidding' : activeTab === 'UPCOMING' ? 'Upcoming Offerings' : activeTab === 'CLOSED' ? 'Recently Listed' : activeTab === 'SME' ? 'SME Platform Issues' : 'All Offerings'}
               </span>
             </h2>
             <p className="text-xs text-slate-500 font-normal mt-0.5">
-              Showing <span className="font-bold text-red-600">{filteredIpos.length}</span> real issues streamed from Upstox (Click any card to open full-screen detail)
+              Showing <span className="font-bold text-emerald-600">{filteredIpos.length}</span> real issues streamed from Upstox (Click any card to open full-screen detail)
             </p>
           </div>
         </div>
@@ -610,12 +613,12 @@ function HomeContent({ initialIpos = [] }) {
         {/* 6. Comprehensive Educational Content Section (Hidden on mobile app view) */}
         <section className="hidden md:block mt-14 bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-10 text-slate-700">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-600 mb-3">
-              <BookOpen size={14} weight="bold" className="text-red-600" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-600 mb-3">
+              <BookOpen size={14} weight="bold" className="text-emerald-600" aria-hidden="true" />
               <span>Complete Primary Market Masterclass</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Comprehensive Guide to Indian <span className="text-red-600">Initial Public Offerings (IPOs)</span>
+              Comprehensive Guide to Indian <span className="text-emerald-600">Initial Public Offerings (IPOs)</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
               An Initial Public Offering (IPO) is the process by which a privately-held Indian company raises capital from retail investors, High Net-worth Individuals (HNIs), and Qualified Institutional Buyers (QIBs) to list its equity shares on the National Stock Exchange (NSE) and Bombay Stock Exchange (BSE).
@@ -624,8 +627,8 @@ function HomeContent({ initialIpos = [] }) {
 
           {/* 4 Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
-            <div className="p-5 rounded-xl bg-gradient-to-br from-rose-50/70 to-white border border-rose-200/80 border-l-4 border-l-red-500 space-y-2">
-              <h3 className="font-bold text-sm text-red-700 flex items-center gap-2">
+            <div className="p-5 rounded-xl bg-gradient-to-br from-emerald-50/70 to-white border border-emerald-200/80 border-l-4 border-l-emerald-500 space-y-2">
+              <h3 className="font-bold text-sm text-emerald-700 flex items-center gap-2">
                 <span>1. Understanding Issue Pricing &amp; Cut-off Price</span>
               </h3>
               <p className="text-slate-600">
@@ -664,7 +667,7 @@ function HomeContent({ initialIpos = [] }) {
           {/* Section: How to Analyze an IPO (DRHP/RHP Checklist) */}
           <div className="border-t border-slate-200 pt-8 space-y-4">
             <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-              How to Evaluate an IPO: <span className="text-red-600">Fundamental Checklist</span> Before Bidding
+              How to Evaluate an IPO: <span className="text-emerald-600">Fundamental Checklist</span> Before Bidding
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Evaluating an IPO requires analyzing the company’s Draft Red Herring Prospectus (DRHP) filed with SEBI rather than relying on market rumors or unofficial premiums. Here are the 4 fundamental pillars every retail investor should review:
@@ -672,7 +675,7 @@ function HomeContent({ initialIpos = [] }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-                <span className="font-bold text-red-600 block">A. Objects of the Issue (Fresh Issue vs. OFS)</span>
+                <span className="font-bold text-emerald-600 block">A. Objects of the Issue (Fresh Issue vs. OFS)</span>
                 <p className="text-slate-600 leading-relaxed">
                   Look at how much of the capital is a <strong>Fresh Issue</strong> (injected directly into company operations, capex, or debt reduction) versus an <strong>Offer for Sale (OFS)</strong>, where existing promoters or venture funds are monetizing their stake without funds entering the company.
                 </p>
@@ -707,8 +710,8 @@ function HomeContent({ initialIpos = [] }) {
               Key Indian IPO Terminology &amp; <span className="text-blue-600">Glossary</span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200/70">
-                <strong className="text-red-600 block mb-1">ASBA</strong>
+              <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                <strong className="text-emerald-600 block mb-1">ASBA</strong>
                 <p className="text-slate-600">Application Supported by Blocked Amount. Money stays in your bank account until allotment.</p>
               </div>
               <div className="p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70">
@@ -750,9 +753,9 @@ function HomeContent({ initialIpos = [] }) {
         </section>
 
         {/* 7. Comprehensive Statutory Financial Disclaimer Banner (Hidden on mobile app view) */}
-        <section className="hidden md:block mt-10 bg-gradient-to-r from-red-50/80 via-amber-50/70 to-orange-50/70 border border-red-200/80 rounded-2xl p-6 sm:p-8 text-xs text-slate-700 space-y-3">
-          <div className="flex items-center gap-2 font-bold text-red-700 text-sm">
-            <Warning size={17} weight="bold" className="text-red-600" aria-hidden="true" />
+        <section className="hidden md:block mt-10 bg-gradient-to-r from-emerald-50/80 via-amber-50/70 to-orange-50/70 border border-emerald-200/80 rounded-2xl p-6 sm:p-8 text-xs text-slate-700 space-y-3">
+          <div className="flex items-center gap-2 font-bold text-emerald-700 text-sm">
+            <Warning size={17} weight="bold" className="text-emerald-600" aria-hidden="true" />
             <span>Statutory Regulatory Notice &amp; Financial Risk Disclaimer</span>
           </div>
           <p className="leading-relaxed">
@@ -766,7 +769,7 @@ function HomeContent({ initialIpos = [] }) {
         {/* 8. FAQ Section (Hidden on mobile app view) */}
         <section className="hidden md:block mt-10">
           <h3 className="text-lg font-extrabold text-slate-900 mb-4">
-            Frequently Asked Questions about <span className="text-red-600">IPOs</span>
+            Frequently Asked Questions about <span className="text-emerald-600">IPOs</span>
           </h3>
           <div className="flex flex-col gap-2.5">
             {[
@@ -781,14 +784,14 @@ function HomeContent({ initialIpos = [] }) {
             ].map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-slate-200 hover:border-red-200 overflow-hidden transition-colors"
+                className="bg-white rounded-xl border border-slate-200 hover:border-emerald-200 overflow-hidden transition-colors"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-5 py-3.5 text-left flex justify-between items-center text-sm font-semibold text-slate-800 hover:bg-rose-50/40 transition-colors"
+                  className="w-full px-5 py-3.5 text-left flex justify-between items-center text-sm font-semibold text-slate-800 hover:bg-emerald-50/40 transition-colors"
                 >
                   <span>{faq.q}</span>
-                  <span className="text-red-600 text-lg font-bold ml-3">
+                  <span className="text-emerald-600 text-lg font-bold ml-3">
                     {openFaq === idx ? '−' : '+'}
                   </span>
                 </button>

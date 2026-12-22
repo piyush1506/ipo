@@ -1,11 +1,11 @@
 export const metadata = {
-  title: 'IPO Blog & Investor Guides | pkctechs',
+  title: 'IPO Blog & Investor Guides',
   description: 'Expert guides, allotment strategies, taxation rules, listing day tips, and regulatory insights on Indian Mainboard & SME IPOs by pkctechs.',
   alternates: {
     canonical: 'https://pkctechs.in/blog',
   },
   openGraph: {
-    title: 'IPO Blog & Investor Guides | pkctechs',
+    title: 'IPO Blog & Investor Guides',
     description: 'Expert guides, allotment strategies, and regulatory insights on Indian Primary Equity Markets.',
     url: 'https://pkctechs.in/blog',
     type: 'website',

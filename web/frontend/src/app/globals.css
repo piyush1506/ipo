@@ -190,3 +190,70 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+
+/* pkctechs refreshed fintech design system — Groww-inspired, original styling */
+:root {
+  --pkc-green: #00b386;
+  --pkc-green-dark: #008f6b;
+  --pkc-ink: #172b2a;
+  --pkc-muted: #71817e;
+  --pkc-border: #e7eeeb;
+  --pkc-canvas: #f7faf9;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--pkc-canvas);
+  color: var(--pkc-ink);
+  font-feature-settings: "ss01" on;
+}
+::selection { background: #c8f4e7; color: #064e3b; }
+.groww-card {
+  border: 1px solid var(--pkc-border);
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgba(16, 48, 39, .035);
+}
+.groww-card:hover {
+  border-color: #c8e8dd;
+  box-shadow: 0 12px 30px rgba(16, 48, 39, .075);
+  transform: translateY(-2px);
+}
+.groww-table-row:hover { background: #f1fbf7; }
+.btn-dark-primary {
+  background: var(--pkc-green);
+  border-color: var(--pkc-green);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 179, 134, .16);
+}
+.btn-dark-primary:hover {
+  background: var(--pkc-green-dark);
+  border-color: var(--pkc-green-dark);
+}
+.btn-gray-outline { border-radius: 10px; }
+.groww-tab {
+  border-radius: 10px;
+  border-color: #e5ece9;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.groww-tab.active {
+  background: #e7f8f2;
+  color: #008f6b;
+  border-color: #bcebdc;
+  box-shadow: none;
+}
+.groww-tab:not(.active):hover {
+  color: #008f6b;
+  background: #f2fbf7;
+  border-color: #cdeee2;
+}
+.filter-chip.active {
+  background: #00a77d;
+  border-color: #00a77d;
+  box-shadow: none;
+}
+.badge-mini.open { border-color: #b9ead9; background: #e9faf3; color: #00845f; }
+.pulse-live { background: var(--pkc-green); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
