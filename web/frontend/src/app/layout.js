@@ -30,16 +30,6 @@ const structuredData = {
       'publisher': {
         '@id': `${siteUrl}/#organization`,
       },
-      'potentialAction': [
-        {
-          '@type': 'SearchAction',
-          'target': {
-            '@type': 'EntryPoint',
-            'urlTemplate': `${siteUrl}/?search={search_term_string}`,
-          },
-          'query-input': 'required name=search_term_string',
-        },
-      ],
     },
     {
       '@type': 'Organization',
@@ -62,85 +52,6 @@ const structuredData = {
         'contactType': 'customer support',
         'url': `${siteUrl}/contact`,
       },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${siteUrl}/#breadcrumb`,
-      'itemListElement': [
-        {
-          '@type': 'ListItem',
-          'position': 1,
-          'name': 'Home',
-          'item': siteUrl,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 2,
-          'name': 'IPO Allotment Status',
-          'item': `${siteUrl}/allotment-status`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 3,
-          'name': 'IPO Blog & Guides',
-          'item': `${siteUrl}/blog`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 4,
-          'name': 'IPO Guide',
-          'item': `${siteUrl}/ipo-guide`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 5,
-          'name': 'About Us',
-          'item': `${siteUrl}/about`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 6,
-          'name': 'Contact Us',
-          'item': `${siteUrl}/contact`,
-        },
-      ],
-    },
-    {
-      '@type': 'ItemList',
-      '@id': `${siteUrl}/#sitelinks`,
-      'name': 'pkctechs Site Navigation',
-      'itemListElement': [
-        {
-          '@type': 'ListItem',
-          'position': 1,
-          'name': 'IPO Allotment Status Checker',
-          'url': `${siteUrl}/allotment-status`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 2,
-          'name': 'IPO Blog & Analysis',
-          'url': `${siteUrl}/blog`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 3,
-          'name': 'Complete IPO Guide',
-          'url': `${siteUrl}/ipo-guide`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 4,
-          'name': 'About pkctechs',
-          'url': `${siteUrl}/about`,
-        },
-        {
-          '@type': 'ListItem',
-          'position': 5,
-          'name': 'Contact Us',
-          'url': `${siteUrl}/contact`,
-        },
-      ],
     },
   ],
 };
