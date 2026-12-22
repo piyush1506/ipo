@@ -59,6 +59,8 @@ export default function Navbar({ searchQuery, onSearchChange, onSelectTab, activ
     { id: 'CLOSED', label: 'Recently Listed', hasPulse: false },
     { id: 'SME', label: 'SME Platform', hasPulse: false },
     { id: 'ALLOTMENT', label: 'Allotment Status', hasPulse: false, href: '/allotment-status' },
+    { id: 'GUIDE', label: 'IPO Guide', hasPulse: false, href: '/ipo-guide' },
+    { id: 'BLOG', label: 'Blog', hasPulse: false, href: '/blog' },
   ];
 
   return (
