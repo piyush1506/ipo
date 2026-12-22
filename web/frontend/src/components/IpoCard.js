@@ -21,20 +21,20 @@ import CompanyLogo from './CompanyLogo';
 const STATUS_STYLES = {
   OPEN: {
     cardAccent: 'border-l-4 border-l-emerald-500 hover:border-emerald-300',
-    headerBg: 'bg-gradient-to-r from-emerald-50/90 via-white to-rose-50/70',
+    headerBg: 'bg-gradient-to-r from-emerald-50/90 via-white to-emerald-50/70',
     badge: 'bg-emerald-600 border-emerald-600 text-white shadow-2xs',
     dot: 'bg-white animate-pulse',
-    priceText: 'text-red-600',
-    dateIcon: 'bg-red-50 text-red-600 border border-red-100',
-    progress: 'bg-gradient-to-r from-red-500 to-rose-500',
-    button: 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 focus-visible:ring-red-500',
+    priceText: 'text-emerald-600',
+    dateIcon: 'bg-emerald-50 text-emerald-600 border border-emerald-100',
+    progress: 'bg-gradient-to-r from-emerald-500 to-emerald-500',
+    button: 'bg-gradient-to-r from-emerald-600 to-emerald-600 hover:from-emerald-700 hover:to-emerald-700 focus-visible:ring-emerald-500',
   },
   UPCOMING: {
     cardAccent: 'border-l-4 border-l-amber-500 hover:border-amber-300',
     headerBg: 'bg-gradient-to-r from-amber-50/90 via-white to-orange-50/60',
     badge: 'bg-amber-100 border-amber-300 text-amber-900',
     dot: 'bg-amber-600',
-    priceText: 'text-red-600',
+    priceText: 'text-emerald-600',
     dateIcon: 'bg-amber-50 text-amber-700 border border-amber-200',
     progress: 'bg-gradient-to-r from-amber-500 to-orange-500',
     button: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus-visible:ring-blue-500',
@@ -64,10 +64,10 @@ const STATUS_STYLES = {
     headerBg: 'bg-gradient-to-r from-blue-50/85 via-white to-emerald-50/60',
     badge: 'bg-blue-50 border-blue-200 text-blue-700',
     dot: 'bg-emerald-500',
-    priceText: 'text-red-600',
+    priceText: 'text-emerald-600',
     dateIcon: 'bg-blue-50 text-blue-600 border border-blue-100',
     progress: 'bg-gradient-to-r from-emerald-500 to-blue-600',
-    button: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-red-600 hover:to-rose-600 focus-visible:ring-blue-600',
+    button: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-emerald-600 hover:to-emerald-600 focus-visible:ring-blue-600',
   },
 };
 
@@ -160,7 +160,7 @@ export default function IpoCard({ ipo, onViewDetails, onShare }) {
               <span
                 className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-bold ${
                   isNegativeGain
-                    ? 'border-red-200 bg-red-50 text-red-600'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
                     : 'border-emerald-200 bg-emerald-50 text-emerald-700'
                 }`}
               >
@@ -201,7 +201,7 @@ export default function IpoCard({ ipo, onViewDetails, onShare }) {
                 }}
                 title="Share offering"
                 aria-label={`Share ${companyName}`}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 shadow-2xs transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 shadow-2xs transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               >
                 <ShareNetwork size={13} weight="bold" aria-hidden="true" />
               </button>
@@ -218,7 +218,7 @@ export default function IpoCard({ ipo, onViewDetails, onShare }) {
             roundedClass="rounded-md"
           />
           <div className="min-w-0 flex-1">
-            <h3 className="line-clamp-1 text-sm font-bold leading-snug tracking-[-0.01em] text-slate-900 group-hover:text-red-600 transition-colors">
+            <h3 className="line-clamp-1 text-sm font-bold leading-snug tracking-[-0.01em] text-slate-900 group-hover:text-emerald-600 transition-colors">
               {companyName}
             </h3>
             <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-slate-500">
@@ -235,11 +235,11 @@ export default function IpoCard({ ipo, onViewDetails, onShare }) {
             <>
               <div>
                 <p className="text-[11px] font-semibold text-slate-500">Current Price (CMP)</p>
-                <p className={`mt-0.5 text-lg font-extrabold leading-tight tracking-[-0.02em] ${currentGainPercent >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                <p className={`mt-0.5 text-lg font-extrabold leading-tight tracking-[-0.02em] ${currentGainPercent >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                   ₹{currentPrice.toLocaleString('en-IN')}
                 </p>
               </div>
-              <p className={`text-[11px] font-bold text-right ${currentGainPercent >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+              <p className={`text-[11px] font-bold text-right ${currentGainPercent >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                 {currentGainPercent !== null ? `${currentGainPercent >= 0 ? '+' : ''}${currentGainPercent}% vs Issue` : ''}
               </p>
             </>
@@ -275,7 +275,7 @@ export default function IpoCard({ ipo, onViewDetails, onShare }) {
               </div>
               <div className="pl-2">
                 <p className="text-[9px] font-bold uppercase tracking-wide text-slate-500">Listing Gain</p>
-                <p className={`mt-0.5 text-xs font-extrabold leading-snug ${listingGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                <p className={`mt-0.5 text-xs font-extrabold leading-snug ${listingGain >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                   {`${listingGainPercent >= 0 ? '+' : ''}${listingGainPercent}%`}
                 </p>
               </div>
@@ -351,16 +351,16 @@ export default function IpoCard({ ipo, onViewDetails, onShare }) {
                     : 'Schedule'}
             </span>
             {isListed && (actualListingPrice || hasListingGain) && subscriptionNum <= 0 ? (
-              <span className={`font-extrabold ${listingGain >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+              <span className={`font-extrabold ${listingGain >= 0 ? 'text-emerald-600' : 'text-emerald-600'}`}>
                 {`${listingGain >= 0 ? '+' : ''}₹${listingGain} (${listingGainPercent >= 0 ? '+' : ''}${listingGainPercent}%)`}
               </span>
             ) : subscriptionNum > 0 ? (
-              <span className="font-extrabold text-red-600">{subscriptionNum.toFixed(2)}x Subscribed</span>
+              <span className="font-extrabold text-emerald-600">{subscriptionNum.toFixed(2)}x Subscribed</span>
             ) : (
               <span
                 className={`inline-flex items-center gap-1 font-bold ${
                   daysBadge.type === 'urgent'
-                    ? 'text-red-600'
+                    ? 'text-emerald-600'
                     : daysBadge.type === 'active'
                       ? 'text-emerald-700'
                       : 'text-amber-700'
