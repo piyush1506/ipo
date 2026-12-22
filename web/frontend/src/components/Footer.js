@@ -5,7 +5,7 @@ import BrandLogo from './BrandLogo';
 export default function Footer() {
   return (
     <footer className="hidden md:block bg-white border-t border-slate-200 mt-20 text-slate-600" role="contentinfo">
-      <div className="h-[3px] w-full bg-gradient-to-r from-red-600 via-blue-600 to-emerald-500" />
+      <div className="h-[3px] w-full bg-gradient-to-r from-emerald-600 via-blue-600 to-emerald-500" />
       <div className="px-6 pt-12 pb-8">
       <nav aria-label="Footer navigation" className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 mb-10">
         {/* Brand Col */}
@@ -30,10 +30,10 @@ export default function Footer() {
             IPO Market
           </h4>
           <ul className="list-none flex flex-col gap-2.5 text-xs font-normal">
-            <li><Link href="/?tab=OPEN" className="text-slate-600 hover:text-red-600 transition-colors">Open for Bidding</Link></li>
-            <li><Link href="/?tab=UPCOMING" className="text-slate-600 hover:text-red-600 transition-colors">Upcoming Pipeline</Link></li>
-            <li><Link href="/?tab=CLOSED" className="text-slate-600 hover:text-red-600 transition-colors">Recently Listed</Link></li>
-            <li><Link href="/?tab=SME" className="text-slate-600 hover:text-red-600 transition-colors">SME Platform Issues</Link></li>
+            <li><Link href="/?tab=OPEN" className="text-slate-600 hover:text-emerald-600 transition-colors">Open for Bidding</Link></li>
+            <li><Link href="/?tab=UPCOMING" className="text-slate-600 hover:text-emerald-600 transition-colors">Upcoming Pipeline</Link></li>
+            <li><Link href="/?tab=CLOSED" className="text-slate-600 hover:text-emerald-600 transition-colors">Recently Listed</Link></li>
+            <li><Link href="/?tab=SME" className="text-slate-600 hover:text-emerald-600 transition-colors">SME Platform Issues</Link></li>
           </ul>
         </div>
 
@@ -43,9 +43,9 @@ export default function Footer() {
             Official Registrars
           </h4>
           <ul className="list-none flex flex-col gap-2.5 text-xs font-normal">
-            <li><Link href="/allotment-status" className="text-blue-600 font-semibold hover:text-red-600 transition-colors">All Registrars Directory ➔</Link></li>
-            <li><Link href="/ipo-guide" className="text-slate-600 hover:text-red-600 transition-colors">Indian IPO Investor Guide</Link></li>
-            <li><Link href="/blog" className="text-slate-600 hover:text-red-600 transition-colors">IPO Guides &amp; Market Articles</Link></li>
+            <li><Link href="/allotment-status" className="text-blue-600 font-semibold hover:text-emerald-600 transition-colors">All Registrars Directory ➔</Link></li>
+            <li><Link href="/ipo-guide" className="text-slate-600 hover:text-emerald-600 transition-colors">Indian IPO Investor Guide</Link></li>
+            <li><Link href="/blog" className="text-slate-600 hover:text-emerald-600 transition-colors">IPO Guides &amp; Market Articles</Link></li>
             <li><a href="https://linkintime.co.in/initial_offer/public-issues.html" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-slate-900 transition-colors">Link Intime India ↗</a></li>
             <li><a href="https://ris.kfintech.com/ipostatus/" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-slate-900 transition-colors">KFin Technologies ↗</a></li>
             <li><a href="https://www.bigshareonline.com/ipo_Allotment.html" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-slate-900 transition-colors">Bigshare Services ↗</a></li>
@@ -63,7 +63,7 @@ export default function Footer() {
             <li><Link href="/terms" className="text-slate-600 hover:text-slate-900 transition-colors">Terms & Conditions</Link></li>
             <li><Link href="/disclaimer" className="text-slate-600 hover:text-slate-900 transition-colors">Financial Disclaimer</Link></li>
             <li><Link href="/cookie-policy" className="text-slate-600 hover:text-slate-900 transition-colors">Cookie Policy</Link></li>
-            <li><Link href="/delete-account" className="text-rose-600 hover:text-rose-700 font-medium transition-colors">Delete Account</Link></li>
+            <li><Link href="/delete-account" className="text-emerald-600 hover:text-emerald-700 font-medium transition-colors">Delete Account</Link></li>
             <li><Link href="/about" className="text-slate-600 hover:text-slate-900 transition-colors">About Us</Link></li>
             <li><Link href="/contact" className="text-slate-600 hover:text-slate-900 transition-colors">Contact Us</Link></li>
           </ul>
@@ -84,7 +84,7 @@ export default function Footer() {
           <Link href="/privacy-policy" className="text-slate-500 hover:text-slate-800 transition-colors">Privacy</Link>
           <Link href="/terms" className="text-slate-500 hover:text-slate-800 transition-colors">Terms</Link>
           <Link href="/disclaimer" className="text-slate-500 hover:text-slate-800 transition-colors">Disclaimer</Link>
-          <Link href="/delete-account" className="hover:text-rose-600 transition-colors">Delete Account</Link>
+          <Link href="/delete-account" className="hover:text-emerald-600 transition-colors">Delete Account</Link>
           <Link href="/contact" className="text-slate-500 hover:text-slate-800 transition-colors">Contact</Link>
         </div>
       </div>
