@@ -51,6 +51,23 @@ async function getInitialIPOs() {
   return normalizeIpoList(FALLBACK_IPOS);
 }
 
+export const metadata = {
+  title: 'Live IPO Dashboard: Open, Upcoming & Recently Listed IPOs',
+  description: 'Track Indian IPOs with live subscription data, issue price bands, bidding dates, allotment updates and listing details. Explore Mainboard and SME IPOs on pkctechs.',
+  alternates: { canonical: 'https://pkctechs.in' },
+  openGraph: {
+    title: 'Live IPO Dashboard: Open, Upcoming & Recently Listed IPOs | pkctechs',
+    description: 'Track Indian IPOs with live subscription data, issue price bands, bidding dates, allotment updates and listing details.',
+    url: 'https://pkctechs.in',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Live IPO Dashboard | pkctechs',
+    description: 'Track open, upcoming and recently listed Indian IPOs with dates, price bands and allotment updates.',
+  },
+};
+
 export default async function HomePage() {
   const initialIpos = await getInitialIPOs();
   return <HomeClient initialIpos={initialIpos} />;
